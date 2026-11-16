@@ -50,6 +50,8 @@ oracle generation. Native builds also require the existing DedupBench checkout
 and OpenSSL headers/library, as its unchanged common code references hashing.
 `CXX` selects the compiler. No downloaded packages or modified dependencies are
 needed on the recorded local machine.
+The evaluator's optional `--runner PATH` reuses an unsanitized executable and
+its adjacent `.build.json`, rejecting mismatched binary or source hashes.
 
 ```sh
 python3 cpp-eval/build.py
@@ -132,7 +134,8 @@ corpus; a later study must calibrate on separate files and audit held-out means.
 Fixed-minimum sweep rows are reported separately and are not mean matched.
 
 The untimed quality pass saves every chunk length and SHA-256, population size
-histograms/variance, total and unique bytes, incremental unique bytes per file,
+histograms/variance, standard deviation, coefficient of variation, total and
+unique bytes, incremental unique bytes per file,
 and exact global dedup savings. Fingerprints use input bytes in manifest order,
 reset boundaries per file, and dedup across all measured files. Savings are
 `1 - unique chunk bytes / total input bytes`, excluding index/storage overhead.

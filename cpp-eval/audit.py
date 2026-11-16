@@ -86,6 +86,10 @@ def main():
         variance = sum(count*(size-mean)**2 for size, count in histogram.items())/chunks
         if abs(variance-q["variance_bytes_squared"]) > max(1e-9, variance*1e-12):
             raise RuntimeError("Variance mismatch")
+        if "stddev_bytes" in q and not math.isclose(q["stddev_bytes"], math.sqrt(variance), rel_tol=1e-12, abs_tol=1e-12):
+            raise RuntimeError("Standard deviation mismatch")
+        if "coefficient_of_variation" in q and not math.isclose(q["coefficient_of_variation"], math.sqrt(variance)/mean, rel_tol=1e-12, abs_tol=1e-12):
+            raise RuntimeError("Coefficient of variation mismatch")
         if r["series"] == "matched-mean":
             passed = abs(mean/result["target_mean_bytes"]-1) <= result["mean_tolerance"]
             if passed != r["mean_match_pass"] or mean != r["calibration_mean_bytes"]:

@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import math
 import platform
 from pathlib import Path
 import random
@@ -115,7 +116,9 @@ def quality(binary, c, inputs, output, max_entries):
                       "fingerprints_sha256": sha(fingerprint_file)})
     mean = total/chunks if chunks else None
     variance = sum(count*(size-mean)**2 for size, count in histogram.items())/chunks if chunks else None
+    stddev = math.sqrt(variance) if variance is not None else None
     return {"bytes": total, "chunks": chunks, "mean_bytes": mean, "variance_bytes_squared": variance,
+            "stddev_bytes": stddev, "coefficient_of_variation": stddev/mean if mean else None,
             "unique_bytes": unique, "saving_fraction": 1-unique/total if total else None,
             "unique_chunks": len(seen), "histogram": sorted(histogram.items()), "files": files}
 
@@ -125,6 +128,7 @@ def main():
     p.add_argument("--manifest", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--dedupbench", type=Path, required=True)
+    p.add_argument("--runner", type=Path, help="Reuse a built runner with adjacent .build.json and matching source hashes")
     p.add_argument("--prefix-bytes", type=int, default=1024*1024, help="0 uses full files; default is a smoke evaluation of real prefixes")
     p.add_argument("--target", type=int, default=8192)
     p.add_argument("--repeats", type=int, default=5)
@@ -167,8 +171,13 @@ def main():
         raise RuntimeError("Expected 256 literal Gear values")
     gear_path = (args.out / "go-default-gear.bin").resolve()
     gear_path.write_bytes(struct.pack("<256Q", *table))
-    binary = build(dedupbench=args.dedupbench)
+    binary = args.runner.resolve() if args.runner else build(dedupbench=args.dedupbench)
     build_metadata = json.loads(binary.with_suffix(".build.json").read_text())
+    if build_metadata["sanitize"] or sha(binary) != build_metadata["binary_sha256"]:
+        raise RuntimeError("Runner is sanitized or differs from its build record")
+    for path, checksum in build_metadata["sources"].items():
+        if sha(path) != checksum:
+            raise RuntimeError("Runner source changed: " + path)
     history, selected = [], []
     policies = [("repmax-optimized", h) for h in ("zero", "n", "sync", "8n")]
     policies += [("native-"+a, "none") for a in ("ae", "ram", "fastcdc", "rabin")]
@@ -294,11 +303,13 @@ def main():
     lines = ["# C++ local evaluation", "", "Real-file prefix smoke evaluation; same-corpus mean matching." if args.prefix_bytes else "Full manifest evaluation; same-corpus mean matching.", "",
              f"Target mean: {args.target} B; tolerance: {args.mean_tolerance:.1%}; input bytes: {total_bytes:,}.", "",
              "Resident loop throughput is decimal MB/s. Fixed-minimum sweep rows are not mean matched.", "",
-             "| Case | Series | Mean B | Match | Saving % | Median MB/s | Min–max MB/s |", "| --- | --- | ---: | --- | ---: | ---: | ---: |"]
+             "Population size variance counts every emitted chunk before deduplication, including duplicates and file tails.", "",
+             "| Case | Series | Mean B | Match | Variance B² | Std. dev. B | CV | Saving % | Median MB/s | Min–max MB/s |", "| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for r in records:
         rates = r["throughput_MB_s"]
         match = ("pass" if r.get("mean_match_pass") else "FAIL") if r["series"] == "matched-mean" else "n/a"
-        lines.append(f"| {r['label']} | {r['series']} | {r['quality']['mean_bytes']:.2f} | {match} | {100*r['quality']['saving_fraction']:.3f} | {statistics.median(rates):.2f} | {min(rates):.2f}–{max(rates):.2f} |")
+        q = r["quality"]
+        lines.append(f"| {r['label']} | {r['series']} | {q['mean_bytes']:.2f} | {match} | {q['variance_bytes_squared']:.2f} | {q['stddev_bytes']:.2f} | {q['coefficient_of_variation']:.4f} | {100*q['saving_fraction']:.3f} | {statistics.median(rates):.2f} | {min(rates):.2f}–{max(rates):.2f} |")
     lines += ["", "These are comparisons of named C++ implementations. Native FastCDC uses its shipped table/masks/cut convention; it is not boundary-equivalent to Go FastCDC. Rows failing the mean audit are excluded from matched-mean conclusions.", "",
               "Throughput divides logical input bytes by loop time. Fixed-size and h=0 controls skip most or all byte inspection, so their rates are not memory-scan bandwidth.", "",
               "The RepMax reference is a correctness/implementation control. Prefix dedup savings do not establish full-workload quality. Full Go/C++ parity, held-out calibration and remote measurements remain separate acceptance stages.", ""]
