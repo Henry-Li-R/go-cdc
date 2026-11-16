@@ -160,6 +160,42 @@ memory bandwidth. Inputs are resident and warmed; OS cache, CPU scheduling,
 frequency and thermal state are uncontrolled. Report repeat spread and avoid
 using this small local pilot as a stable cross-machine ranking.
 
+## Requirements recorded in the 2026-11-16 meeting
+
+See [the meeting notes](EXPERIMENTS.md). Future comparisons
+must sweep common measured-mean targets at 512 B, 1, 2, 4, 8, 16 and 32 KiB,
+with reference RepMax in the primary regular/scalar algorithm comparison and optimized RepMax
+shown separately. Apply the same `-O3` settings and record implementation-level
+differences; a shared language/compiler does not isolate algorithmic speed.
+
+Every target must report chunk count, observed mean, population size variance
+(B²), standard deviation (B), and coefficient of variation. Count all emitted
+chunks before deduplication, including duplicates and EOF tails. The evaluator
+now exposes standard deviation and CV as well as the existing raw variance;
+this is separate from timing-repeat variation. New reports must include figures
+against observed means, supported by tables and raw distributions.
+Include empirical chunk-size CDFs from the exact histograms at every target,
+using all emitted chunks (duplicates and EOF tails included). Plot sizes in
+bytes and use size divided by measured mean for cross-target comparisons.
+For the quality figure, x is average chunk size **before deduplication**:
+total input bytes divided by all emitted chunks, including duplicates and EOF
+tails. Y is deduplication ratio using the original MaxCDC paper's definition
+and units, to be verified against that explicitly identified paper. The pilot's
+`saving_fraction = 1 - unique/input` must not be silently relabeled as that
+ratio. Mean size among only the unique retained chunks is not the x-axis metric.
+
+Keep the current resident chunking timing scope, with I/O, fingerprints, dedup
+indexing and output outside the interval. Investigate diminishing horizon
+returns using fixed-minimum boundary overlap and marginal savings/cost, while
+keeping those experiments separate from matched-mean algorithm comparisons.
+The optimal horizon remains an open question whose objective must be stated.
+
+Compare later measurements with the original paper after aligning workload,
+parameters, implementation assumptions and metric/timer definitions. Explicitly
+classify each claim as reproduced, contrasting, or not directly comparable.
+The original 8 KiB pilot remains frozen; recording this matrix does not claim
+the multi-target sweep or a paper reproduction has been completed.
+
 ## Reproduce on a remote machine
 
 Keep this source tree and the read-only DedupBench checkout at the recorded
