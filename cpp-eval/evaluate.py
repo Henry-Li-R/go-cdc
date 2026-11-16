@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""Small native C++ evaluation with measured-mean matching and separate quality/timing passes."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+import platform
+from pathlib import Path
+import random
+import statistics
+import struct
+import subprocess
+import sys
+import time
+
+from build import HERE, ROOT, build, sha
+
+
+def unpack(data):
+    if len(data) % 8:
+        raise RuntimeError("Truncated cut output")
+    return [v[0] for v in struct.iter_unpack("<Q", data)]
+
+
+def config(algorithm, parameter, horizon, target, directory, gear_path, native_min=None):
+    n = int(parameter)
+    h = {"zero": 0, "n": n, "sync": 2*(n-1), "8n": 8*n}.get(horizon, 0)
+    c = {"algorithm": algorithm, "n": n, "h": h, "horizon_policy": horizon,
+         "peek": 2*n+h if algorithm.startswith("repmax") else 4*target,
+         "config_path": str(gear_path)}
+    if algorithm.startswith("native-"):
+        values = {"simd_mode": "none", "ae_extreme_mode": "max", "ae_avg_block_size": n,
+                  "ram_avg_block_size": n, "ram_max_block_size": 4*n,
+                  "fastcdc_min_block_size": max(1, n//4), "fastcdc_avg_block_size": n,
+                  "fastcdc_max_block_size": 4*n, "fastcdc_normalization_level": 1,
+                  "fastcdc_disable_normalization": "false", "rabinc_window_size": 64,
+                  "rabinc_min_block_size": max(1, n//4), "rabinc_avg_block_size": n,
+                  "rabinc_max_block_size": 4*n}
+        if native_min is not None:
+            prefix = "fastcdc" if algorithm == "native-fastcdc" else "rabinc"
+            values[prefix + "_min_block_size"] = native_min
+        path = directory / (f"{algorithm}-{n}" + (f"-min-{native_min}" if native_min is not None else "") + ".conf")
+        path.write_text("".join(f"{k}={v}\n" for k, v in values.items()))
+        c["config_path"] = str(path)
+        c["native_config"] = values
+    if algorithm == "fixed":
+        c["peek"] = max(n, 4*target)
+    return c
+
+
+def command(binary, mode, c, path, repeats=1, capacity=None, block=None):
+    return [str(binary), mode, c["algorithm"], str(c["n"]), str(c["h"]), c["config_path"],
+            str(path), str(c["peek"]), str(capacity or c["peek"]), str(block or c["peek"]), str(repeats)]
+
+
+def cuts(binary, c, path, **kwargs):
+    return unpack(subprocess.check_output(command(binary, "cuts", c, path, **kwargs)))
+
+
+def check_lengths(lengths, size, c):
+    if sum(lengths) != size or any(v <= 0 or v > c["peek"] for v in lengths):
+        raise RuntimeError("Invalid coverage/length")
+    if c["algorithm"].startswith("repmax") and any(v >= 2*c["n"] or (size >= c["n"] and v < c["n"]) for v in lengths):
+        raise RuntimeError("RepMax size-bound failure")
+
+
+def boundary_digest(lengths):
+    digest, offset = 0, 0
+    for length in lengths:
+        offset += length
+        digest = (digest*0x100000001b3 + offset) % (1 << 64)
+    return digest
+
+
+def quality(binary, c, inputs, output, max_entries):
+    seen, histogram = set(), Counter()
+    total, unique, chunks = 0, 0, 0
+    files = []
+    for i, entry in enumerate(inputs):
+        data = Path(entry["path"]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+            raise RuntimeError("Input changed")
+        lengths = cuts(binary, c, entry["path"])
+        check_lengths(lengths, len(data), c)
+        # Logical buffer and short-read changes must preserve cuts. Native AE's
+        # logical window stays fixed; changing that window changes the policy.
+        other = cuts(binary, c, entry["path"], block=7)
+        if other != lengths:
+            raise RuntimeError("Short-read boundary mismatch")
+        if c["algorithm"].startswith("repmax"):
+            other = cuts(binary, c, entry["path"], capacity=2*c["peek"]+1)
+            if other != lengths:
+                raise RuntimeError("Physical buffer changed RepMax boundaries")
+        output.mkdir(exist_ok=True)
+        (output / f"{i}.lengths.bin").write_bytes(struct.pack(f"<{len(lengths)}Q", *lengths))
+        fingerprint_file = output / f"{i}.sha256.txt"
+        offset, added = 0, 0
+        with fingerprint_file.open("w") as fingerprints:
+            for length in lengths:
+                digest = hashlib.sha256(data[offset:offset+length]).hexdigest()
+                fingerprints.write(f"{digest},{length}\n")
+                key = (digest, length)
+                if key not in seen:
+                    if len(seen) >= max_entries:
+                        raise RuntimeError("Exact dedup index cap exceeded")
+                    seen.add(key)
+                    unique += length
+                    added += length
+                histogram[length] += 1
+                offset += length
+        total += offset
+        chunks += len(lengths)
+        files.append({"input_index": i, "bytes": offset, "chunks": len(lengths), "incremental_unique_bytes": added,
+                      "boundary_digest": boundary_digest(lengths), "lengths_sha256": sha(output / f"{i}.lengths.bin"),
+                      "fingerprints_sha256": sha(fingerprint_file)})
+    mean = total/chunks if chunks else None
+    variance = sum(count*(size-mean)**2 for size, count in histogram.items())/chunks if chunks else None
+    return {"bytes": total, "chunks": chunks, "mean_bytes": mean, "variance_bytes_squared": variance,
+            "unique_bytes": unique, "saving_fraction": 1-unique/total if total else None,
+            "unique_chunks": len(seen), "histogram": sorted(histogram.items()), "files": files}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--manifest", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--dedupbench", type=Path, required=True)
+    p.add_argument("--prefix-bytes", type=int, default=1024*1024, help="0 uses full files; default is a smoke evaluation of real prefixes")
+    p.add_argument("--target", type=int, default=8192)
+    p.add_argument("--repeats", type=int, default=5)
+    p.add_argument("--max-index-entries", type=int, default=1000000)
+    p.add_argument("--mean-tolerance", type=float, default=0.01)
+    p.add_argument("--machine-note", default="", help="Recorded CPU model, RAM, and other machine details")
+    args = p.parse_args()
+    if args.out.exists():
+        raise SystemExit("Choose a new --out directory; results are immutable")
+    if args.target < 512 or args.target > 65536 or args.prefix_bytes < 0 or args.repeats < 1 or args.max_index_entries < 1 or not 0 < args.mean_tolerance < 1:
+        raise SystemExit("Invalid evaluation parameters (target must be 512..65536)")
+    args.out.mkdir(parents=True)
+    input_dir, configs = args.out / "inputs", args.out / "configs"
+    input_dir.mkdir()
+    configs.mkdir()
+    inputs = []
+    manifest = json.loads(args.manifest.read_text())
+    for i, entry in enumerate(manifest["inputs"]):
+        source = Path(entry["path"])
+        if source.stat().st_size != entry["size_bytes"]:
+            raise RuntimeError("Source size differs from manifest")
+        with source.open("rb") as stream:
+            data = stream.read(args.prefix_bytes) if args.prefix_bytes else stream.read()
+        digest = hashlib.sha256(data).hexdigest()
+        if not args.prefix_bytes and digest != entry["sha256"]:
+            raise RuntimeError("Full input checksum differs from manifest")
+        path = input_dir / f"{i}.bin"
+        path.write_bytes(data)
+        inputs.append({"name": entry["name"], "path": str(path.resolve()), "size_bytes": len(data), "sha256": digest,
+                       "source_path": str(source), "source_manifest_sha256": entry["sha256"],
+                       "full_source_verified": not args.prefix_bytes})
+    total_bytes = sum(v["size_bytes"] for v in inputs)
+    if not inputs or not total_bytes:
+        raise RuntimeError("No nonempty input")
+    (args.out / "inputs.json").write_text(json.dumps(inputs, indent=2) + "\n")
+    # Literal default table extracted from the authoritative Go source.
+    import re
+    table = [int(v, 16) for v in re.findall(r"0x[0-9a-f]+", (ROOT / "gear_table.go").read_text())]
+    if len(table) != 256:
+        raise RuntimeError("Expected 256 literal Gear values")
+    gear_path = (args.out / "go-default-gear.bin").resolve()
+    gear_path.write_bytes(struct.pack("<256Q", *table))
+    binary = build(dedupbench=args.dedupbench)
+    build_metadata = json.loads(binary.with_suffix(".build.json").read_text())
+    history, selected = [], []
+    policies = [("repmax-optimized", h) for h in ("zero", "n", "sync", "8n")]
+    policies += [("native-"+a, "none") for a in ("ae", "ram", "fastcdc", "rabin")]
+    policies += [("fixed", "none")]
+    for algorithm, horizon in policies:
+        cache = {}
+
+        def measure(parameter):
+            if parameter in cache:
+                return cache[parameter]
+            c = config(algorithm, parameter, horizon, args.target, configs.resolve(), gear_path)
+            count = 0
+            for entry in inputs:
+                lengths = cuts(binary, c, entry["path"])
+                check_lengths(lengths, entry["size_bytes"], c)
+                count += len(lengths)
+            mean = total_bytes/count
+            history.append({"config": c, "bytes": total_bytes, "chunks": count, "mean_bytes": mean})
+            cache[parameter] = (mean, c)
+            return mean, c
+
+        # Search is descriptive same-corpus normalization. Mask transitions may
+        # be discontinuous: retain every trial and explicitly audit the result.
+        lower = 64 if algorithm.startswith("repmax") or algorithm == "native-rabin" else 257 if algorithm in ("native-ae", "native-ram") else 512 if algorithm == "native-fastcdc" else max(1, args.target//4)
+        low, high = lower, 2*args.target
+        candidates = [measure(low), measure(high), measure(args.target)]
+        for _ in range(16):
+            if low > high:
+                break
+            mid = (low+high)//2
+            mean, c = measure(mid)
+            candidates.append((mean, c))
+            if mean < args.target:
+                low = mid+1
+            else:
+                high = mid-1
+        mean, c = min(candidates, key=lambda pair: abs(pair[0]/args.target-1))
+        if algorithm in ("native-fastcdc", "native-rabin") and abs(mean/args.target-1) > args.mean_tolerance:
+            # Freeze the selected average/masks and maximum. Adjust the explicit
+            # minimum to bridge discontinuities in log2-based mask selection.
+            average = c["n"]
+            low_min, high_min = max(1, args.target//16), average
+            refinements = [(mean, c)]
+            for _ in range(16):
+                if low_min > high_min:
+                    break
+                minimum = (low_min+high_min)//2
+                trial = config(algorithm, average, horizon, args.target, configs.resolve(), gear_path, native_min=minimum)
+                count = 0
+                for entry in inputs:
+                    lengths = cuts(binary, trial, entry["path"])
+                    check_lengths(lengths, entry["size_bytes"], trial)
+                    count += len(lengths)
+                trial_mean = total_bytes/count
+                history.append({"config": trial, "bytes": total_bytes, "chunks": count, "mean_bytes": trial_mean, "stage": "minimum-refinement"})
+                refinements.append((trial_mean, trial))
+                if trial_mean < args.target:
+                    low_min = minimum+1
+                else:
+                    high_min = minimum-1
+            mean, c = min(refinements, key=lambda pair: abs(pair[0]/args.target-1))
+        label = algorithm + ("-h-"+horizon if horizon != "none" else "")
+        selected.append({"label": label, "series": "matched-mean", "config": c,
+                         "calibration_mean_bytes": mean, "relative_mean_error": mean/args.target-1,
+                         "mean_match_pass": abs(mean/args.target-1) <= args.mean_tolerance})
+        if algorithm == "repmax-optimized":
+            ref = dict(c, algorithm="repmax-reference")
+            selected.append(dict(selected[-1], label=label.replace("optimized", "reference"), config=ref))
+        print(f"Selected {label}: mean {mean:.2f}, parameter {c['n']}", flush=True)
+    # A separate fixed-minimum sweep must include h=n as well.
+    minimum = 3*args.target//4
+    for policy in ("zero", "n", "sync", "8n"):
+        c = config("repmax-optimized", minimum, policy, args.target, configs.resolve(), gear_path)
+        selected.append({"label": "repmax-fixed-min-h-"+policy, "series": "fixed-minimum", "config": c})
+    (args.out / "calibration.json").write_text(json.dumps(history, indent=2) + "\n")
+    records = []
+    for case in selected:
+        print(f"Quality pass {case['label']}", flush=True)
+        result = quality(binary, case["config"], inputs, args.out / case["label"], args.max_index_entries)
+        records.append(dict(case, quality=result, timing=[]))
+    # Compare exact lengths and fingerprints, not just equal chunk counts.
+    by_label = {r["label"]: r for r in records}
+    for policy in ("zero", "n", "sync", "8n"):
+        a, b = (by_label[f"repmax-{method}-h-{policy}"]["quality"] for method in ("reference", "optimized"))
+        if a != b:
+            raise RuntimeError("Reference/optimized corpus quality disagreement")
+    rng = random.Random(20261115)
+    order = []
+    for repeat in range(args.repeats):
+        shuffled = list(range(len(records)))
+        rng.shuffle(shuffled)
+        order.append(shuffled)
+        for index in shuffled:
+            record = records[index]
+            total_seconds = 0
+            for i, entry in enumerate(inputs):
+                cmd = command(binary, "bench", record["config"], entry["path"])
+                result = json.loads(subprocess.check_output(cmd, text=True))
+                expected = record["quality"]["files"][i]
+                if result["bytes"] != entry["size_bytes"] or result["chunks"] != expected["chunks"] or result["boundary_digest"] != expected["boundary_digest"]:
+                    raise RuntimeError("Timed pass differs from quality boundaries")
+                total_seconds += result["seconds"]
+                record["timing"].append({**result, "process_repeat": result["repeat"], "repeat": repeat, "input_index": i, "command": cmd})
+            record.setdefault("throughput_MB_s", []).append(total_bytes/total_seconds/1e6)
+        print(f"Timing repeat {repeat+1}/{args.repeats} complete", flush=True)
+    whole_seen, whole_unique = set(), 0
+    for entry in inputs:
+        if entry["sha256"] not in whole_seen:
+            whole_seen.add(entry["sha256"])
+            whole_unique += entry["size_bytes"]
+    results = {"schema": 1, "created_unix": time.time(), "command": sys.argv, "platform": platform.platform(),
+               "machine": platform.machine(), "machine_note": args.machine_note, "processor": platform.processor(), "cpu_count": __import__("os").cpu_count(),
+               "python": sys.version, "build": build_metadata, "source_manifest_sha256": sha(args.manifest),
+               "input_manifest_sha256": sha(args.out / "inputs.json"), "inputs": inputs,
+               "target_mean_bytes": args.target, "mean_tolerance": args.mean_tolerance, "prefix_bytes": args.prefix_bytes,
+               "gear_table_sha256": sha(gear_path), "max_index_entries": args.max_index_entries,
+               "timing_scope": "resident C++ next-cut loop, virtual dispatch, bounds checks and boundary digest; excludes I/O, buffering copies, construction/reset, SHA256, dedup map and output; one warmup then at least 20 ms cumulative timed loops per file/process, reported seconds averaged over iterations",
+               "cache_conditions": "resident input; untimed warmup; OS cache uncontrolled; no CPU pinning; no cold-cache claims",
+               "order_seed": 20261115, "order": order, "whole_file_unique_bytes": whole_unique,
+               "whole_file_saving_fraction": 1-whole_unique/total_bytes, "records": records,
+               "source_sha256": {str(p.relative_to(ROOT)): sha(p) for p in [HERE / "evaluate.py", HERE / "repmax.hpp", HERE / "runner.cpp", HERE / "build.py", ROOT / "gear_table.go"]}}
+    (args.out / "results.json").write_text(json.dumps(results, indent=2) + "\n")
+    lines = ["# C++ local evaluation", "", "Real-file prefix smoke evaluation; same-corpus mean matching." if args.prefix_bytes else "Full manifest evaluation; same-corpus mean matching.", "",
+             f"Target mean: {args.target} B; tolerance: {args.mean_tolerance:.1%}; input bytes: {total_bytes:,}.", "",
+             "Resident loop throughput is decimal MB/s. Fixed-minimum sweep rows are not mean matched.", "",
+             "| Case | Series | Mean B | Match | Saving % | Median MB/s | Min–max MB/s |", "| --- | --- | ---: | --- | ---: | ---: | ---: |"]
+    for r in records:
+        rates = r["throughput_MB_s"]
+        match = ("pass" if r.get("mean_match_pass") else "FAIL") if r["series"] == "matched-mean" else "n/a"
+        lines.append(f"| {r['label']} | {r['series']} | {r['quality']['mean_bytes']:.2f} | {match} | {100*r['quality']['saving_fraction']:.3f} | {statistics.median(rates):.2f} | {min(rates):.2f}–{max(rates):.2f} |")
+    lines += ["", "These are comparisons of named C++ implementations. Native FastCDC uses its shipped table/masks/cut convention; it is not boundary-equivalent to Go FastCDC. Rows failing the mean audit are excluded from matched-mean conclusions.", "",
+              "Throughput divides logical input bytes by loop time. Fixed-size and h=0 controls skip most or all byte inspection, so their rates are not memory-scan bandwidth.", "",
+              "The RepMax reference is a correctness/implementation control. Prefix dedup savings do not establish full-workload quality. Full Go/C++ parity, held-out calibration and remote measurements remain separate acceptance stages.", ""]
+    (args.out / "summary.md").write_text("\n".join(lines))
+    print(args.out / "summary.md")
+
+
+if __name__ == "__main__":
+    main()

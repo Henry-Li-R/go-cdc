@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source_manifest_sha256": "a44d0bc8309d18f8a69da3b097578bafc00721577355950dca75f32f68333f19",
+  "source_dataset": "sreeharshau/vm-deb-fast25",
+  "source_version": 1,
+  "semantics": "six packaged VMDK files, as stored in OVAs; no raw-sector conversion; original manifest order; reset at each file; global dedup across all six appliances",
+  "inputs": [
+    {
+      "dataset": "kaggle-six-vmdk",
+      "name": "images/bitnami-etcd-3.5.9-r1-debian-11-amd64/bitnami-etcd-3.5-3.5.9-r1-debian-11-amd64-disk-0.vmdk",
+      "path": "../dedup-bench/data/vm-deb-fast25/images/bitnami-etcd-3.5.9-r1-debian-11-amd64/bitnami-etcd-3.5-3.5.9-r1-debian-11-amd64-disk-0.vmdk",
+      "size_bytes": 310898176,
+      "sha256": "fda49636f4de397759a831906194602985e1d821fde35ee389ea580285995499"
+    },
+    {
+      "dataset": "kaggle-six-vmdk",
+      "name": "images/bitnami-mariadb-10.10.5-r1-debian-11-amd64/bitnami-mariadb-10.10-10.10.5-r1-debian-11-amd64-disk-0.vmdk",
+      "path": "../dedup-bench/data/vm-deb-fast25/images/bitnami-mariadb-10.10.5-r1-debian-11-amd64/bitnami-mariadb-10.10-10.10.5-r1-debian-11-amd64-disk-0.vmdk",
+      "size_bytes": 358382592,
+      "sha256": "7f8d003bcdeba4ea9c539d4b37c4ee2a137ea620ecc8fa7b7ff877acff941aa9"
+    },
+    {
+      "dataset": "kaggle-six-vmdk",
+      "name": "images/bitnami-memcached-1.6.21-r1-debian-11-amd64/bitnami-memcached-1-1.6.21-r1-debian-11-amd64-disk-0.vmdk",
+      "path": "../dedup-bench/data/vm-deb-fast25/images/bitnami-memcached-1.6.21-r1-debian-11-amd64/bitnami-memcached-1-1.6.21-r1-debian-11-amd64-disk-0.vmdk",
+      "size_bytes": 290224640,
+      "sha256": "f6e4dbad380ac354413983b911d84afeaec18c313b87b82bee2ebd85e4f1abe7"
+    },
+    {
+      "dataset": "kaggle-six-vmdk",
+      "name": "images/bitnami-nginx-1.24.0-r1-debian-11-amd64/bitnami-nginx-1.24-1.24.0-r1-debian-11-amd64-disk-0.vmdk",
+      "path": "../dedup-bench/data/vm-deb-fast25/images/bitnami-nginx-1.24.0-r1-debian-11-amd64/bitnami-nginx-1.24-1.24.0-r1-debian-11-amd64-disk-0.vmdk",
+      "size_bytes": 551817728,
+      "sha256": "71e7727c11d81d318c27874fa8251aaed8fbd6e0c362d40a939413f520fcad28"
+    },
+    {
+      "dataset": "kaggle-six-vmdk",
+      "name": "images/bitnami-postgresql-11.20.0-r1-debian-11-amd64/bitnami-postgresql-11-11.20.0-r1-debian-11-amd64-disk-0.vmdk",
+      "path": "../dedup-bench/data/vm-deb-fast25/images/bitnami-postgresql-11.20.0-r1-debian-11-amd64/bitnami-postgresql-11-11.20.0-r1-debian-11-amd64-disk-0.vmdk",
+      "size_bytes": 322632192,
+      "sha256": "ccdd87bccda30b5e46c4894291972dfe53acba7fca0c28ec7f159630ea3a5a0c"
+    },
+    {
+      "dataset": "kaggle-six-vmdk",
+      "name": "images/bitnami-wordpress-6.2.2-r1-debian-11-amd64/bitnami-wordpress-6-6.2.2-r1-debian-11-amd64-disk-0.vmdk",
+      "path": "../dedup-bench/data/vm-deb-fast25/images/bitnami-wordpress-6.2.2-r1-debian-11-amd64/bitnami-wordpress-6-6.2.2-r1-debian-11-amd64-disk-0.vmdk",
+      "size_bytes": 647657984,
+      "sha256": "29e80d42b10c74231134290b4551d547bb8b5b3408846d7d71ca38a124ae51a9"
+    }
+  ],
+  "path_resolution": "Paths are relative to the go-cdc repository root; run the documented commands there."
+}
