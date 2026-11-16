@@ -1,0 +1,3817 @@
+[
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 64,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 128,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 98304,
+    "mean_bytes": 64.0
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 384,
+    "mean_bytes": 16384.0
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8192,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 16384,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8224,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 16448,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 762,
+    "mean_bytes": 8256.503937007874
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 4143,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 8286,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 1518,
+    "mean_bytes": 4144.569169960474
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6183,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 12366,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 1014,
+    "mean_bytes": 6204.591715976331
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 7203,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 14406,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 870,
+    "mean_bytes": 7231.558620689655
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 7713,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 15426,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 810,
+    "mean_bytes": 7767.22962962963
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 7968,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 15936,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 786,
+    "mean_bytes": 8004.396946564885
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8096,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 16192,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 774,
+    "mean_bytes": 8128.496124031008
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8160,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 16320,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8128,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 16256,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 774,
+    "mean_bytes": 8128.496124031008
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8144,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 16288,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8136,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 16272,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8132,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 16264,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8130,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 16260,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8129,
+      "h": 0,
+      "horizon_policy": "zero",
+      "peek": 16258,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 64,
+      "h": 64,
+      "horizon_policy": "n",
+      "peek": 192,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 69075,
+    "mean_bytes": 91.08152008686211
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 16384,
+      "h": 16384,
+      "horizon_policy": "n",
+      "peek": 49152,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 264,
+    "mean_bytes": 23831.272727272728
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8192,
+      "h": 8192,
+      "horizon_policy": "n",
+      "peek": 24576,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 538,
+    "mean_bytes": 11694.156133828996
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8224,
+      "h": 8224,
+      "horizon_policy": "n",
+      "peek": 24672,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 521,
+    "mean_bytes": 12075.731285988484
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 4143,
+      "h": 4143,
+      "horizon_policy": "n",
+      "peek": 12429,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 1033,
+    "mean_bytes": 6090.470474346564
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6183,
+      "h": 6183,
+      "horizon_policy": "n",
+      "peek": 18549,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 693,
+    "mean_bytes": 9078.580086580087
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5163,
+      "h": 5163,
+      "horizon_policy": "n",
+      "peek": 15489,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 847,
+    "mean_bytes": 7427.929161747344
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5673,
+      "h": 5673,
+      "horizon_policy": "n",
+      "peek": 17019,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 765,
+    "mean_bytes": 8224.125490196078
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5418,
+      "h": 5418,
+      "horizon_policy": "n",
+      "peek": 16254,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 807,
+    "mean_bytes": 7796.1040892193305
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5545,
+      "h": 5545,
+      "horizon_policy": "n",
+      "peek": 16635,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 781,
+    "mean_bytes": 8055.641485275288
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5609,
+      "h": 5609,
+      "horizon_policy": "n",
+      "peek": 16827,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 777,
+    "mean_bytes": 8097.111969111969
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5641,
+      "h": 5641,
+      "horizon_policy": "n",
+      "peek": 16923,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 771,
+    "mean_bytes": 8160.124513618677
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5657,
+      "h": 5657,
+      "horizon_policy": "n",
+      "peek": 16971,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 765,
+    "mean_bytes": 8224.125490196078
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5649,
+      "h": 5649,
+      "horizon_policy": "n",
+      "peek": 16947,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 771,
+    "mean_bytes": 8160.124513618677
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5653,
+      "h": 5653,
+      "horizon_policy": "n",
+      "peek": 16959,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 765,
+    "mean_bytes": 8224.125490196078
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5651,
+      "h": 5651,
+      "horizon_policy": "n",
+      "peek": 16953,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 765,
+    "mean_bytes": 8224.125490196078
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5650,
+      "h": 5650,
+      "horizon_policy": "n",
+      "peek": 16950,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 771,
+    "mean_bytes": 8160.124513618677
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 64,
+      "h": 126,
+      "horizon_policy": "sync",
+      "peek": 254,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 76109,
+    "mean_bytes": 82.66375855680668
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 16384,
+      "h": 32766,
+      "horizon_policy": "sync",
+      "peek": 65534,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 300,
+    "mean_bytes": 20971.52
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8192,
+      "h": 16382,
+      "horizon_policy": "sync",
+      "peek": 32766,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 606,
+    "mean_bytes": 10381.940594059406
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8224,
+      "h": 16446,
+      "horizon_policy": "sync",
+      "peek": 32894,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 590,
+    "mean_bytes": 10663.484745762711
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 4143,
+      "h": 8284,
+      "horizon_policy": "sync",
+      "peek": 16570,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 1157,
+    "mean_bytes": 5437.732065687122
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6183,
+      "h": 12364,
+      "horizon_policy": "sync",
+      "peek": 24730,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 763,
+    "mean_bytes": 8245.682830930537
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5163,
+      "h": 10324,
+      "horizon_policy": "sync",
+      "peek": 20650,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 935,
+    "mean_bytes": 6728.829946524064
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5673,
+      "h": 11344,
+      "horizon_policy": "sync",
+      "peek": 22690,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 833,
+    "mean_bytes": 7552.768307322929
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5928,
+      "h": 11854,
+      "horizon_policy": "sync",
+      "peek": 23710,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 809,
+    "mean_bytes": 7776.83065512979
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6055,
+      "h": 12108,
+      "horizon_policy": "sync",
+      "peek": 24218,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 789,
+    "mean_bytes": 7973.961977186312
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6119,
+      "h": 12236,
+      "horizon_policy": "sync",
+      "peek": 24474,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 774,
+    "mean_bytes": 8128.496124031008
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6151,
+      "h": 12300,
+      "horizon_policy": "sync",
+      "peek": 24602,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 765,
+    "mean_bytes": 8224.125490196078
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6135,
+      "h": 12268,
+      "horizon_policy": "sync",
+      "peek": 24538,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6127,
+      "h": 12252,
+      "horizon_policy": "sync",
+      "peek": 24506,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 773,
+    "mean_bytes": 8139.011642949547
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6131,
+      "h": 12260,
+      "horizon_policy": "sync",
+      "peek": 24522,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6129,
+      "h": 12256,
+      "horizon_policy": "sync",
+      "peek": 24514,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 773,
+    "mean_bytes": 8139.011642949547
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6130,
+      "h": 12258,
+      "horizon_policy": "sync",
+      "peek": 24518,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 773,
+    "mean_bytes": 8139.011642949547
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 64,
+      "h": 512,
+      "horizon_policy": "8n",
+      "peek": 640,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 75911,
+    "mean_bytes": 82.87937189603615
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 16384,
+      "h": 131072,
+      "horizon_policy": "8n",
+      "peek": 163840,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 299,
+    "mean_bytes": 21041.658862876255
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8192,
+      "h": 65536,
+      "horizon_policy": "8n",
+      "peek": 81920,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 608,
+    "mean_bytes": 10347.78947368421
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 8224,
+      "h": 65792,
+      "horizon_policy": "8n",
+      "peek": 82240,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 594,
+    "mean_bytes": 10591.676767676769
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 4143,
+      "h": 33144,
+      "horizon_policy": "8n",
+      "peek": 41430,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 1149,
+    "mean_bytes": 5475.592689295039
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6183,
+      "h": 49464,
+      "horizon_policy": "8n",
+      "peek": 61830,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 761,
+    "mean_bytes": 8267.353482260183
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5163,
+      "h": 41304,
+      "horizon_policy": "8n",
+      "peek": 51630,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 935,
+    "mean_bytes": 6728.829946524064
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5673,
+      "h": 45384,
+      "horizon_policy": "8n",
+      "peek": 56730,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 826,
+    "mean_bytes": 7616.774818401937
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 5928,
+      "h": 47424,
+      "horizon_policy": "8n",
+      "peek": 59280,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 800,
+    "mean_bytes": 7864.32
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6055,
+      "h": 48440,
+      "horizon_policy": "8n",
+      "peek": 60550,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 785,
+    "mean_bytes": 8014.593630573248
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6119,
+      "h": 48952,
+      "horizon_policy": "8n",
+      "peek": 61190,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 771,
+    "mean_bytes": 8160.124513618677
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6151,
+      "h": 49208,
+      "horizon_policy": "8n",
+      "peek": 61510,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 763,
+    "mean_bytes": 8245.682830930537
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6135,
+      "h": 49080,
+      "horizon_policy": "8n",
+      "peek": 61350,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 765,
+    "mean_bytes": 8224.125490196078
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6127,
+      "h": 49016,
+      "horizon_policy": "8n",
+      "peek": 61270,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 770,
+    "mean_bytes": 8170.722077922078
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6131,
+      "h": 49048,
+      "horizon_policy": "8n",
+      "peek": 61310,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 765,
+    "mean_bytes": 8224.125490196078
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6129,
+      "h": 49032,
+      "horizon_policy": "8n",
+      "peek": 61290,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 770,
+    "mean_bytes": 8170.722077922078
+  },
+  {
+    "config": {
+      "algorithm": "repmax-optimized",
+      "n": 6130,
+      "h": 49040,
+      "horizon_policy": "8n",
+      "peek": 61300,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 770,
+    "mean_bytes": 8170.722077922078
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 257,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-257.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 257,
+        "ram_avg_block_size": 257,
+        "ram_max_block_size": 1028,
+        "fastcdc_min_block_size": 64,
+        "fastcdc_avg_block_size": 257,
+        "fastcdc_max_block_size": 1028,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 64,
+        "rabinc_avg_block_size": 257,
+        "rabinc_max_block_size": 1028
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 3440711,
+    "mean_bytes": 1.8285336955065392
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-16384.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4096,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 388,
+    "mean_bytes": 16215.092783505155
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 8192,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-8192.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8192,
+        "ram_avg_block_size": 8192,
+        "ram_max_block_size": 32768,
+        "fastcdc_min_block_size": 2048,
+        "fastcdc_avg_block_size": 8192,
+        "fastcdc_max_block_size": 32768,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2048,
+        "rabinc_avg_block_size": 8192,
+        "rabinc_max_block_size": 32768
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 771,
+    "mean_bytes": 8160.124513618677
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 8320,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-8320.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8320,
+        "ram_avg_block_size": 8320,
+        "ram_max_block_size": 33280,
+        "fastcdc_min_block_size": 2080,
+        "fastcdc_avg_block_size": 8320,
+        "fastcdc_max_block_size": 33280,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2080,
+        "rabinc_avg_block_size": 8320,
+        "rabinc_max_block_size": 33280
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 761,
+    "mean_bytes": 8267.353482260183
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 4288,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-4288.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 4288,
+        "ram_avg_block_size": 4288,
+        "ram_max_block_size": 17152,
+        "fastcdc_min_block_size": 1072,
+        "fastcdc_avg_block_size": 4288,
+        "fastcdc_max_block_size": 17152,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1072,
+        "rabinc_avg_block_size": 4288,
+        "rabinc_max_block_size": 17152
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 1484,
+    "mean_bytes": 4239.525606469003
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 6304,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-6304.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 6304,
+        "ram_avg_block_size": 6304,
+        "ram_max_block_size": 25216,
+        "fastcdc_min_block_size": 1576,
+        "fastcdc_avg_block_size": 6304,
+        "fastcdc_max_block_size": 25216,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1576,
+        "rabinc_avg_block_size": 6304,
+        "rabinc_max_block_size": 25216
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 1004,
+    "mean_bytes": 6266.390438247012
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 7312,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-7312.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 7312,
+        "ram_avg_block_size": 7312,
+        "ram_max_block_size": 29248,
+        "fastcdc_min_block_size": 1828,
+        "fastcdc_avg_block_size": 7312,
+        "fastcdc_max_block_size": 29248,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1828,
+        "rabinc_avg_block_size": 7312,
+        "rabinc_max_block_size": 29248
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 865,
+    "mean_bytes": 7273.359537572254
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 7816,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-7816.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 7816,
+        "ram_avg_block_size": 7816,
+        "ram_max_block_size": 31264,
+        "fastcdc_min_block_size": 1954,
+        "fastcdc_avg_block_size": 7816,
+        "fastcdc_max_block_size": 31264,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1954,
+        "rabinc_avg_block_size": 7816,
+        "rabinc_max_block_size": 31264
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 808,
+    "mean_bytes": 7786.455445544554
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 8068,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-8068.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8068,
+        "ram_avg_block_size": 8068,
+        "ram_max_block_size": 32272,
+        "fastcdc_min_block_size": 2017,
+        "fastcdc_avg_block_size": 8068,
+        "fastcdc_max_block_size": 32272,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2017,
+        "rabinc_avg_block_size": 8068,
+        "rabinc_max_block_size": 32272
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 785,
+    "mean_bytes": 8014.593630573248
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 8194,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-8194.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8194,
+        "ram_avg_block_size": 8194,
+        "ram_max_block_size": 32776,
+        "fastcdc_min_block_size": 2048,
+        "fastcdc_avg_block_size": 8194,
+        "fastcdc_max_block_size": 32776,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2048,
+        "rabinc_avg_block_size": 8194,
+        "rabinc_max_block_size": 32776
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 771,
+    "mean_bytes": 8160.124513618677
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 8257,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-8257.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8257,
+        "ram_avg_block_size": 8257,
+        "ram_max_block_size": 33028,
+        "fastcdc_min_block_size": 2064,
+        "fastcdc_avg_block_size": 8257,
+        "fastcdc_max_block_size": 33028,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2064,
+        "rabinc_avg_block_size": 8257,
+        "rabinc_max_block_size": 33028
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 766,
+    "mean_bytes": 8213.389033942558
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 8225,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-8225.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8225,
+        "ram_avg_block_size": 8225,
+        "ram_max_block_size": 32900,
+        "fastcdc_min_block_size": 2056,
+        "fastcdc_avg_block_size": 8225,
+        "fastcdc_max_block_size": 32900,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2056,
+        "rabinc_avg_block_size": 8225,
+        "rabinc_max_block_size": 32900
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 769,
+    "mean_bytes": 8181.347204161249
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 8241,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-8241.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8241,
+        "ram_avg_block_size": 8241,
+        "ram_max_block_size": 32964,
+        "fastcdc_min_block_size": 2060,
+        "fastcdc_avg_block_size": 8241,
+        "fastcdc_max_block_size": 32964,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2060,
+        "rabinc_avg_block_size": 8241,
+        "rabinc_max_block_size": 32964
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 767,
+    "mean_bytes": 8202.680573663625
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 8233,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-8233.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8233,
+        "ram_avg_block_size": 8233,
+        "ram_max_block_size": 32932,
+        "fastcdc_min_block_size": 2058,
+        "fastcdc_avg_block_size": 8233,
+        "fastcdc_max_block_size": 32932,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2058,
+        "rabinc_avg_block_size": 8233,
+        "rabinc_max_block_size": 32932
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 767,
+    "mean_bytes": 8202.680573663625
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 8229,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-8229.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8229,
+        "ram_avg_block_size": 8229,
+        "ram_max_block_size": 32916,
+        "fastcdc_min_block_size": 2057,
+        "fastcdc_avg_block_size": 8229,
+        "fastcdc_max_block_size": 32916,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2057,
+        "rabinc_avg_block_size": 8229,
+        "rabinc_max_block_size": 32916
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 769,
+    "mean_bytes": 8181.347204161249
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 8231,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-8231.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8231,
+        "ram_avg_block_size": 8231,
+        "ram_max_block_size": 32924,
+        "fastcdc_min_block_size": 2057,
+        "fastcdc_avg_block_size": 8231,
+        "fastcdc_max_block_size": 32924,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2057,
+        "rabinc_avg_block_size": 8231,
+        "rabinc_max_block_size": 32924
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 767,
+    "mean_bytes": 8202.680573663625
+  },
+  {
+    "config": {
+      "algorithm": "native-ae",
+      "n": 8230,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ae-8230.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8230,
+        "ram_avg_block_size": 8230,
+        "ram_max_block_size": 32920,
+        "fastcdc_min_block_size": 2057,
+        "fastcdc_avg_block_size": 8230,
+        "fastcdc_max_block_size": 32920,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2057,
+        "rabinc_avg_block_size": 8230,
+        "rabinc_max_block_size": 32920
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 769,
+    "mean_bytes": 8181.347204161249
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 257,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-257.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 257,
+        "ram_avg_block_size": 257,
+        "ram_max_block_size": 1028,
+        "fastcdc_min_block_size": 64,
+        "fastcdc_avg_block_size": 257,
+        "fastcdc_max_block_size": 1028,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 64,
+        "rabinc_avg_block_size": 257,
+        "rabinc_max_block_size": 1028
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 465990,
+    "mean_bytes": 13.50126826755939
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-16384.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4096,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 382,
+    "mean_bytes": 16469.78010471204
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 8192,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-8192.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8192,
+        "ram_avg_block_size": 8192,
+        "ram_max_block_size": 32768,
+        "fastcdc_min_block_size": 2048,
+        "fastcdc_avg_block_size": 8192,
+        "fastcdc_max_block_size": 32768,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2048,
+        "rabinc_avg_block_size": 8192,
+        "rabinc_max_block_size": 32768
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 755,
+    "mean_bytes": 8333.054304635762
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 8320,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-8320.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8320,
+        "ram_avg_block_size": 8320,
+        "ram_max_block_size": 33280,
+        "fastcdc_min_block_size": 2080,
+        "fastcdc_avg_block_size": 8320,
+        "fastcdc_max_block_size": 33280,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2080,
+        "rabinc_avg_block_size": 8320,
+        "rabinc_max_block_size": 33280
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 744,
+    "mean_bytes": 8456.258064516129
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 4288,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-4288.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 4288,
+        "ram_avg_block_size": 4288,
+        "ram_max_block_size": 17152,
+        "fastcdc_min_block_size": 1072,
+        "fastcdc_avg_block_size": 4288,
+        "fastcdc_max_block_size": 17152,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1072,
+        "rabinc_avg_block_size": 4288,
+        "rabinc_max_block_size": 17152
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 1466,
+    "mean_bytes": 4291.579809004093
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 6304,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-6304.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 6304,
+        "ram_avg_block_size": 6304,
+        "ram_max_block_size": 25216,
+        "fastcdc_min_block_size": 1576,
+        "fastcdc_avg_block_size": 6304,
+        "fastcdc_max_block_size": 25216,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1576,
+        "rabinc_avg_block_size": 6304,
+        "rabinc_max_block_size": 25216
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 991,
+    "mean_bytes": 6348.5933400605445
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 7312,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-7312.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 7312,
+        "ram_avg_block_size": 7312,
+        "ram_max_block_size": 29248,
+        "fastcdc_min_block_size": 1828,
+        "fastcdc_avg_block_size": 7312,
+        "fastcdc_max_block_size": 29248,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1828,
+        "rabinc_avg_block_size": 7312,
+        "rabinc_max_block_size": 29248
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 849,
+    "mean_bytes": 7410.43109540636
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 7816,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-7816.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 7816,
+        "ram_avg_block_size": 7816,
+        "ram_max_block_size": 31264,
+        "fastcdc_min_block_size": 1954,
+        "fastcdc_avg_block_size": 7816,
+        "fastcdc_max_block_size": 31264,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1954,
+        "rabinc_avg_block_size": 7816,
+        "rabinc_max_block_size": 31264
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 794,
+    "mean_bytes": 7923.748110831234
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 8068,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-8068.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8068,
+        "ram_avg_block_size": 8068,
+        "ram_max_block_size": 32272,
+        "fastcdc_min_block_size": 2017,
+        "fastcdc_avg_block_size": 8068,
+        "fastcdc_max_block_size": 32272,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2017,
+        "rabinc_avg_block_size": 8068,
+        "rabinc_max_block_size": 32272
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 7942,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-7942.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 7942,
+        "ram_avg_block_size": 7942,
+        "ram_max_block_size": 31768,
+        "fastcdc_min_block_size": 1985,
+        "fastcdc_avg_block_size": 7942,
+        "fastcdc_max_block_size": 31768,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1985,
+        "rabinc_avg_block_size": 7942,
+        "rabinc_max_block_size": 31768
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 781,
+    "mean_bytes": 8055.641485275288
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 8005,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-8005.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8005,
+        "ram_avg_block_size": 8005,
+        "ram_max_block_size": 32020,
+        "fastcdc_min_block_size": 2001,
+        "fastcdc_avg_block_size": 8005,
+        "fastcdc_max_block_size": 32020,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2001,
+        "rabinc_avg_block_size": 8005,
+        "rabinc_max_block_size": 32020
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 775,
+    "mean_bytes": 8118.007741935484
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 8036,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-8036.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8036,
+        "ram_avg_block_size": 8036,
+        "ram_max_block_size": 32144,
+        "fastcdc_min_block_size": 2009,
+        "fastcdc_avg_block_size": 8036,
+        "fastcdc_max_block_size": 32144,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2009,
+        "rabinc_avg_block_size": 8036,
+        "rabinc_max_block_size": 32144
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 769,
+    "mean_bytes": 8181.347204161249
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 8052,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-8052.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8052,
+        "ram_avg_block_size": 8052,
+        "ram_max_block_size": 32208,
+        "fastcdc_min_block_size": 2013,
+        "fastcdc_avg_block_size": 8052,
+        "fastcdc_max_block_size": 32208,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2013,
+        "rabinc_avg_block_size": 8052,
+        "rabinc_max_block_size": 32208
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 769,
+    "mean_bytes": 8181.347204161249
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 8060,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-8060.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8060,
+        "ram_avg_block_size": 8060,
+        "ram_max_block_size": 32240,
+        "fastcdc_min_block_size": 2015,
+        "fastcdc_avg_block_size": 8060,
+        "fastcdc_max_block_size": 32240,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2015,
+        "rabinc_avg_block_size": 8060,
+        "rabinc_max_block_size": 32240
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 769,
+    "mean_bytes": 8181.347204161249
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 8064,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-8064.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8064,
+        "ram_avg_block_size": 8064,
+        "ram_max_block_size": 32256,
+        "fastcdc_min_block_size": 2016,
+        "fastcdc_avg_block_size": 8064,
+        "fastcdc_max_block_size": 32256,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2016,
+        "rabinc_avg_block_size": 8064,
+        "rabinc_max_block_size": 32256
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 8062,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-8062.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8062,
+        "ram_avg_block_size": 8062,
+        "ram_max_block_size": 32248,
+        "fastcdc_min_block_size": 2015,
+        "fastcdc_avg_block_size": 8062,
+        "fastcdc_max_block_size": 32248,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2015,
+        "rabinc_avg_block_size": 8062,
+        "rabinc_max_block_size": 32248
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 769,
+    "mean_bytes": 8181.347204161249
+  },
+  {
+    "config": {
+      "algorithm": "native-ram",
+      "n": 8063,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-ram-8063.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8063,
+        "ram_avg_block_size": 8063,
+        "ram_max_block_size": 32252,
+        "fastcdc_min_block_size": 2015,
+        "fastcdc_avg_block_size": 8063,
+        "fastcdc_max_block_size": 32252,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2015,
+        "rabinc_avg_block_size": 8063,
+        "rabinc_max_block_size": 32252
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 512,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-512.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 512,
+        "ram_avg_block_size": 512,
+        "ram_max_block_size": 2048,
+        "fastcdc_min_block_size": 128,
+        "fastcdc_avg_block_size": 512,
+        "fastcdc_max_block_size": 2048,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 128,
+        "rabinc_avg_block_size": 512,
+        "rabinc_max_block_size": 2048
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 9813,
+    "mean_bytes": 641.1348211556099
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-16384.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4096,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 330,
+    "mean_bytes": 19065.01818181818
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 8192,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-8192.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8192,
+        "ram_avg_block_size": 8192,
+        "ram_max_block_size": 32768,
+        "fastcdc_min_block_size": 2048,
+        "fastcdc_avg_block_size": 8192,
+        "fastcdc_max_block_size": 32768,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2048,
+        "rabinc_avg_block_size": 8192,
+        "rabinc_max_block_size": 32768
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 638,
+    "mean_bytes": 9861.21630094044
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 8448,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-8448.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8448,
+        "ram_avg_block_size": 8448,
+        "ram_max_block_size": 33792,
+        "fastcdc_min_block_size": 2112,
+        "fastcdc_avg_block_size": 8448,
+        "fastcdc_max_block_size": 33792,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2112,
+        "rabinc_avg_block_size": 8448,
+        "rabinc_max_block_size": 33792
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 619,
+    "mean_bytes": 10163.903069466882
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 4479,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-4479.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 4479,
+        "ram_avg_block_size": 4479,
+        "ram_max_block_size": 17916,
+        "fastcdc_min_block_size": 1119,
+        "fastcdc_avg_block_size": 4479,
+        "fastcdc_max_block_size": 17916,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1119,
+        "rabinc_avg_block_size": 4479,
+        "rabinc_max_block_size": 17916
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 1172,
+    "mean_bytes": 5368.136518771331
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 6463,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-6463.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 6463,
+        "ram_avg_block_size": 6463,
+        "ram_max_block_size": 25852,
+        "fastcdc_min_block_size": 1615,
+        "fastcdc_avg_block_size": 6463,
+        "fastcdc_max_block_size": 25852,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1615,
+        "rabinc_avg_block_size": 6463,
+        "rabinc_max_block_size": 25852
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 729,
+    "mean_bytes": 8630.255144032923
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5471,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5471.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5471,
+        "ram_avg_block_size": 5471,
+        "ram_max_block_size": 21884,
+        "fastcdc_min_block_size": 1367,
+        "fastcdc_avg_block_size": 5471,
+        "fastcdc_max_block_size": 21884,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1367,
+        "rabinc_avg_block_size": 5471,
+        "rabinc_max_block_size": 21884
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 1056,
+    "mean_bytes": 5957.818181818182
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5967,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5967.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5967,
+        "ram_avg_block_size": 5967,
+        "ram_max_block_size": 23868,
+        "fastcdc_min_block_size": 1491,
+        "fastcdc_avg_block_size": 5967,
+        "fastcdc_max_block_size": 23868,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1491,
+        "rabinc_avg_block_size": 5967,
+        "rabinc_max_block_size": 23868
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 753,
+    "mean_bytes": 8355.187250996016
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5719,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5719.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5719,
+        "ram_avg_block_size": 5719,
+        "ram_max_block_size": 22876,
+        "fastcdc_min_block_size": 1429,
+        "fastcdc_avg_block_size": 5719,
+        "fastcdc_max_block_size": 22876,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1429,
+        "rabinc_avg_block_size": 5719,
+        "rabinc_max_block_size": 22876
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 1045,
+    "mean_bytes": 6020.532057416268
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5843,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5843.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5843,
+        "ram_avg_block_size": 5843,
+        "ram_max_block_size": 23372,
+        "fastcdc_min_block_size": 1460,
+        "fastcdc_avg_block_size": 5843,
+        "fastcdc_max_block_size": 23372,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1460,
+        "rabinc_avg_block_size": 5843,
+        "rabinc_max_block_size": 23372
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 754,
+    "mean_bytes": 8344.106100795756
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5781,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5781.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5781,
+        "ram_avg_block_size": 5781,
+        "ram_max_block_size": 23124,
+        "fastcdc_min_block_size": 1445,
+        "fastcdc_avg_block_size": 5781,
+        "fastcdc_max_block_size": 23124,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1445,
+        "rabinc_avg_block_size": 5781,
+        "rabinc_max_block_size": 23124
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 1015,
+    "mean_bytes": 6198.478817733991
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5812,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5812.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5812,
+        "ram_avg_block_size": 5812,
+        "ram_max_block_size": 23248,
+        "fastcdc_min_block_size": 1453,
+        "fastcdc_avg_block_size": 5812,
+        "fastcdc_max_block_size": 23248,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1453,
+        "rabinc_avg_block_size": 5812,
+        "rabinc_max_block_size": 23248
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 755,
+    "mean_bytes": 8333.054304635762
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5796,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5796.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5796,
+        "ram_avg_block_size": 5796,
+        "ram_max_block_size": 23184,
+        "fastcdc_min_block_size": 1449,
+        "fastcdc_avg_block_size": 5796,
+        "fastcdc_max_block_size": 23184,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1449,
+        "rabinc_avg_block_size": 5796,
+        "rabinc_max_block_size": 23184
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 756,
+    "mean_bytes": 8322.031746031746
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5788,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5788.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5788,
+        "ram_avg_block_size": 5788,
+        "ram_max_block_size": 23152,
+        "fastcdc_min_block_size": 1447,
+        "fastcdc_avg_block_size": 5788,
+        "fastcdc_max_block_size": 23152,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1447,
+        "rabinc_avg_block_size": 5788,
+        "rabinc_max_block_size": 23152
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 1015,
+    "mean_bytes": 6198.478817733991
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5792,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5792.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5792,
+        "ram_avg_block_size": 5792,
+        "ram_max_block_size": 23168,
+        "fastcdc_min_block_size": 1448,
+        "fastcdc_avg_block_size": 5792,
+        "fastcdc_max_block_size": 23168,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5792,
+        "rabinc_max_block_size": 23168
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 1020,
+    "mean_bytes": 6168.094117647059
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 1448,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 759,
+    "mean_bytes": 8289.138339920948
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5793,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5793.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5793,
+        "ram_avg_block_size": 5793,
+        "ram_max_block_size": 23172,
+        "fastcdc_min_block_size": 1448,
+        "fastcdc_avg_block_size": 5793,
+        "fastcdc_max_block_size": 23172,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5793,
+        "rabinc_max_block_size": 23172
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 759,
+    "mean_bytes": 8289.138339920948
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794-min-3153.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 3153,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 687,
+    "mean_bytes": 9157.868995633187,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794-min-1832.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 1832,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 743,
+    "mean_bytes": 8467.63930013459,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794-min-1171.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 1171,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 764,
+    "mean_bytes": 8234.89005235602,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794-min-841.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 841,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 801,
+    "mean_bytes": 7854.501872659176,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794-min-1006.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 1006,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 796,
+    "mean_bytes": 7903.839195979899,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794-min-1088.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 1088,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 765,
+    "mean_bytes": 8224.125490196078,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794-min-1047.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 1047,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 765,
+    "mean_bytes": 8224.125490196078,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794-min-1026.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 1026,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 766,
+    "mean_bytes": 8213.389033942558,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794-min-1016.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 1016,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 766,
+    "mean_bytes": 8213.389033942558,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794-min-1011.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 1011,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 796,
+    "mean_bytes": 7903.839195979899,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794-min-1013.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 1013,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 766,
+    "mean_bytes": 8213.389033942558,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-fastcdc",
+      "n": 5794,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-fastcdc-5794-min-1012.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 5794,
+        "ram_avg_block_size": 5794,
+        "ram_max_block_size": 23176,
+        "fastcdc_min_block_size": 1012,
+        "fastcdc_avg_block_size": 5794,
+        "fastcdc_max_block_size": 23176,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 1448,
+        "rabinc_avg_block_size": 5794,
+        "rabinc_max_block_size": 23176
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 766,
+    "mean_bytes": 8213.389033942558,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 64,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-64.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 64,
+        "ram_avg_block_size": 64,
+        "ram_max_block_size": 256,
+        "fastcdc_min_block_size": 16,
+        "fastcdc_avg_block_size": 64,
+        "fastcdc_max_block_size": 256,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 16,
+        "rabinc_avg_block_size": 64,
+        "rabinc_max_block_size": 256
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 83223,
+    "mean_bytes": 75.5975631736419
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4096,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 720,
+    "mean_bytes": 8738.133333333333
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 8192,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-8192.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8192,
+        "ram_avg_block_size": 8192,
+        "ram_max_block_size": 32768,
+        "fastcdc_min_block_size": 2048,
+        "fastcdc_avg_block_size": 8192,
+        "fastcdc_max_block_size": 32768,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2048,
+        "rabinc_avg_block_size": 8192,
+        "rabinc_max_block_size": 32768
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 1267,
+    "mean_bytes": 4965.632202052092
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 8224,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-8224.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 8224,
+        "ram_avg_block_size": 8224,
+        "ram_max_block_size": 32896,
+        "fastcdc_min_block_size": 2056,
+        "fastcdc_avg_block_size": 8224,
+        "fastcdc_max_block_size": 32896,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2056,
+        "rabinc_avg_block_size": 8224,
+        "rabinc_max_block_size": 32896
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 1254,
+    "mean_bytes": 5017.11004784689
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 12304,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-12304.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 12304,
+        "ram_avg_block_size": 12304,
+        "ram_max_block_size": 49216,
+        "fastcdc_min_block_size": 3076,
+        "fastcdc_avg_block_size": 12304,
+        "fastcdc_max_block_size": 49216,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3076,
+        "rabinc_avg_block_size": 12304,
+        "rabinc_max_block_size": 49216
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 978,
+    "mean_bytes": 6432.981595092025
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 14344,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-14344.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 14344,
+        "ram_avg_block_size": 14344,
+        "ram_max_block_size": 57376,
+        "fastcdc_min_block_size": 3586,
+        "fastcdc_avg_block_size": 14344,
+        "fastcdc_max_block_size": 57376,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3586,
+        "rabinc_avg_block_size": 14344,
+        "rabinc_max_block_size": 57376
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 881,
+    "mean_bytes": 7141.266742338252
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 15364,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-15364.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 15364,
+        "ram_avg_block_size": 15364,
+        "ram_max_block_size": 61456,
+        "fastcdc_min_block_size": 3841,
+        "fastcdc_avg_block_size": 15364,
+        "fastcdc_max_block_size": 61456,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3841,
+        "rabinc_avg_block_size": 15364,
+        "rabinc_max_block_size": 61456
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 859,
+    "mean_bytes": 7324.162980209546
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 15874,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-15874.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 15874,
+        "ram_avg_block_size": 15874,
+        "ram_max_block_size": 63496,
+        "fastcdc_min_block_size": 3968,
+        "fastcdc_avg_block_size": 15874,
+        "fastcdc_max_block_size": 63496,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3968,
+        "rabinc_avg_block_size": 15874,
+        "rabinc_max_block_size": 63496
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 837,
+    "mean_bytes": 7516.673835125448
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16129,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16129.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16129,
+        "ram_avg_block_size": 16129,
+        "ram_max_block_size": 64516,
+        "fastcdc_min_block_size": 4032,
+        "fastcdc_avg_block_size": 16129,
+        "fastcdc_max_block_size": 64516,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4032,
+        "rabinc_avg_block_size": 16129,
+        "rabinc_max_block_size": 64516
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 834,
+    "mean_bytes": 7543.712230215828
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16257,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16257.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16257,
+        "ram_avg_block_size": 16257,
+        "ram_max_block_size": 65028,
+        "fastcdc_min_block_size": 4064,
+        "fastcdc_avg_block_size": 16257,
+        "fastcdc_max_block_size": 65028,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4064,
+        "rabinc_avg_block_size": 16257,
+        "rabinc_max_block_size": 65028
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 834,
+    "mean_bytes": 7543.712230215828
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16321,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16321.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16321,
+        "ram_avg_block_size": 16321,
+        "ram_max_block_size": 65284,
+        "fastcdc_min_block_size": 4080,
+        "fastcdc_avg_block_size": 16321,
+        "fastcdc_max_block_size": 65284,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4080,
+        "rabinc_avg_block_size": 16321,
+        "rabinc_max_block_size": 65284
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 834,
+    "mean_bytes": 7543.712230215828
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16353,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16353.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16353,
+        "ram_avg_block_size": 16353,
+        "ram_max_block_size": 65412,
+        "fastcdc_min_block_size": 4088,
+        "fastcdc_avg_block_size": 16353,
+        "fastcdc_max_block_size": 65412,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4088,
+        "rabinc_avg_block_size": 16353,
+        "rabinc_max_block_size": 65412
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 834,
+    "mean_bytes": 7543.712230215828
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16369,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16369.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16369,
+        "ram_avg_block_size": 16369,
+        "ram_max_block_size": 65476,
+        "fastcdc_min_block_size": 4092,
+        "fastcdc_avg_block_size": 16369,
+        "fastcdc_max_block_size": 65476,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4092,
+        "rabinc_avg_block_size": 16369,
+        "rabinc_max_block_size": 65476
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 834,
+    "mean_bytes": 7543.712230215828
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16377,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16377.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16377,
+        "ram_avg_block_size": 16377,
+        "ram_max_block_size": 65508,
+        "fastcdc_min_block_size": 4094,
+        "fastcdc_avg_block_size": 16377,
+        "fastcdc_max_block_size": 65508,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4094,
+        "rabinc_avg_block_size": 16377,
+        "rabinc_max_block_size": 65508
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 834,
+    "mean_bytes": 7543.712230215828
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16381,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16381.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16381,
+        "ram_avg_block_size": 16381,
+        "ram_max_block_size": 65524,
+        "fastcdc_min_block_size": 4095,
+        "fastcdc_avg_block_size": 16381,
+        "fastcdc_max_block_size": 65524,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4095,
+        "rabinc_avg_block_size": 16381,
+        "rabinc_max_block_size": 65524
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 834,
+    "mean_bytes": 7543.712230215828
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16383,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16383.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16383,
+        "ram_avg_block_size": 16383,
+        "ram_max_block_size": 65532,
+        "fastcdc_min_block_size": 4095,
+        "fastcdc_avg_block_size": 16383,
+        "fastcdc_max_block_size": 65532,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4095,
+        "rabinc_avg_block_size": 16383,
+        "rabinc_max_block_size": 65532
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 834,
+    "mean_bytes": 7543.712230215828
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-8448.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 8448,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 464,
+    "mean_bytes": 13559.172413793103,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-4479.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 4479,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 662,
+    "mean_bytes": 9503.70996978852,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-2495.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2495,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 917,
+    "mean_bytes": 6860.911668484187,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-3487.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3487,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 753,
+    "mean_bytes": 8355.187250996016,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-2991.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 2991,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 847,
+    "mean_bytes": 7427.929161747344,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-3239.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3239,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 797,
+    "mean_bytes": 7893.922208281054,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-3363.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3363,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 782,
+    "mean_bytes": 8045.340153452686,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-3425.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3425,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 766,
+    "mean_bytes": 8213.389033942558,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-3394.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3394,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 772,
+    "mean_bytes": 8149.554404145078,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-3409.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3409,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 767,
+    "mean_bytes": 8202.680573663625,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-3401.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3401,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-3397.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3397,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 772,
+    "mean_bytes": 8149.554404145078,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-3399.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3399,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 772,
+    "mean_bytes": 8149.554404145078,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "native-rabin",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/configs/native-rabin-16384-min-3400.conf",
+      "native_config": {
+        "simd_mode": "none",
+        "ae_extreme_mode": "max",
+        "ae_avg_block_size": 16384,
+        "ram_avg_block_size": 16384,
+        "ram_max_block_size": 65536,
+        "fastcdc_min_block_size": 4096,
+        "fastcdc_avg_block_size": 16384,
+        "fastcdc_max_block_size": 65536,
+        "fastcdc_normalization_level": 1,
+        "fastcdc_disable_normalization": "false",
+        "rabinc_window_size": 64,
+        "rabinc_min_block_size": 3400,
+        "rabinc_avg_block_size": 16384,
+        "rabinc_max_block_size": 65536
+      }
+    },
+    "bytes": 6291456,
+    "chunks": 772,
+    "mean_bytes": 8149.554404145078,
+    "stage": "minimum-refinement"
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 2048,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 3072,
+    "mean_bytes": 2048.0
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 16384,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 384,
+    "mean_bytes": 16384.0
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 8192,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 9216,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 684,
+    "mean_bytes": 9198.035087719298
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 5631,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 1122,
+    "mean_bytes": 5607.358288770053
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 7423,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 852,
+    "mean_bytes": 7384.338028169014
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 8319,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 762,
+    "mean_bytes": 8256.503937007874
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 7871,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 804,
+    "mean_bytes": 7825.194029850746
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 8095,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 780,
+    "mean_bytes": 8065.969230769231
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 8207,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 8151,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 774,
+    "mean_bytes": 8128.496124031008
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 8179,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 774,
+    "mean_bytes": 8128.496124031008
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 8193,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 768,
+    "mean_bytes": 8192.0
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 8186,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 774,
+    "mean_bytes": 8128.496124031008
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 8189,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 774,
+    "mean_bytes": 8128.496124031008
+  },
+  {
+    "config": {
+      "algorithm": "fixed",
+      "n": 8191,
+      "h": 0,
+      "horizon_policy": "none",
+      "peek": 32768,
+      "config_path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/vmdk-prefix-final/go-default-gear.bin"
+    },
+    "bytes": 6291456,
+    "chunks": 774,
+    "mean_bytes": 8128.496124031008
+  }
+]

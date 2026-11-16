@@ -7,7 +7,8 @@ scopes; do not combine their rates with these measurements.
 
 This is a standalone evaluation harness in this repository. It links the sibling
 DedupBench checkout read-only when requested; it does not register RepMaxCDC
-there or change its stream driver. Pilot measurements and reports are recorded separately from this harness.
+there or change its stream driver. See [RESULTS.md](RESULTS.md) for the frozen
+8 KiB prefix pilot, validation evidence and implementation limitations.
 
 ## Implementations
 

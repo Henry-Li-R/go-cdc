@@ -1,0 +1,671 @@
+{
+  "seed": 20261115,
+  "inputs": [
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/0-random.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/0-zero.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/0-ff.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/0-periodic.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/1-random.bin",
+      "size": 1,
+      "sha256": "08f271887ce94707da822d5263bae19d5519cb3614e0daedc4c7ce5dab7473f1"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/1-zero.bin",
+      "size": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/1-ff.bin",
+      "size": 1,
+      "sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/1-periodic.bin",
+      "size": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/63-random.bin",
+      "size": 63,
+      "sha256": "2a54437a5a6bfad10350399735cec714bb99468c3a9a0eff8551685eadafa52a"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/63-zero.bin",
+      "size": 63,
+      "sha256": "c7723fa1e0127975e49e62e753db53924c1bd84b8ac1ac08df78d09270f3d971"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/63-ff.bin",
+      "size": 63,
+      "sha256": "d12449c8124182545ae91924286cc6af13528bcf62a5ddbd5e00b891fffc1b48"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/63-periodic.bin",
+      "size": 63,
+      "sha256": "29af2686fd53374a36b0846694cc342177e428d1647515f078784d69cdb9e488"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/64-random.bin",
+      "size": 64,
+      "sha256": "ebaf903c8c36285eddddee91934a23a9628cfb3e9a57cdaaa7b55ec300688829"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/64-zero.bin",
+      "size": 64,
+      "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/64-ff.bin",
+      "size": 64,
+      "sha256": "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/64-periodic.bin",
+      "size": 64,
+      "sha256": "fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/255-random.bin",
+      "size": 255,
+      "sha256": "44470539a22f8c2384571bee1f9815bb1d9206f58c459b6789f2bf98b8c4a7fb"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/255-zero.bin",
+      "size": 255,
+      "sha256": "80bd5cb5a9ca35dcdea1d59b5f1778f4114f6215af38004a02a99a1d37383648"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/255-ff.bin",
+      "size": 255,
+      "sha256": "299e8a432bfff7d46b9af5796a3114bbd7562c266b8dc14691ed763fe1bb8d23"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/255-periodic.bin",
+      "size": 255,
+      "sha256": "3f8591112c6bbe5c963965954e293108b7208ed2af893e500d859368c654eabe"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/256-random.bin",
+      "size": 256,
+      "sha256": "012b5e9a8d2a872f5fa76b7d9e1724d2c6c8d171e0d3c505f579dcdbd47afe1a"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/256-zero.bin",
+      "size": 256,
+      "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/256-ff.bin",
+      "size": 256,
+      "sha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/256-periodic.bin",
+      "size": 256,
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/257-random.bin",
+      "size": 257,
+      "sha256": "d312dd6a63fc96f92f226843fe7019f1624cabdfd44176394ae6c1a452bebde7"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/257-zero.bin",
+      "size": 257,
+      "sha256": "6c934d0cdf9dba94b474d6d1929f16739bd9a8ed31d0c3bcaf82c283fb7a3568"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/257-ff.bin",
+      "size": 257,
+      "sha256": "4212c75089aa25b5734dd67583cd3952fb35492d3c38285225e66a2d70403600"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/257-periodic.bin",
+      "size": 257,
+      "sha256": "54acfbfedc4d8da40f76f275e1a98f10af8ef1fb9fb39e5a67a00aabcbe6597c"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/511-random.bin",
+      "size": 511,
+      "sha256": "24056fff9fe6956e6c766454961fc98b6031f3691fc45e0e9e429aa9d5fd7cf2"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/511-zero.bin",
+      "size": 511,
+      "sha256": "117985087e92cba0e8fdd6b35599d4ef451dda3ed40c865cad00b01708721666"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/511-ff.bin",
+      "size": 511,
+      "sha256": "a43ffd40b86e5b7a99742c686e125397311da9bc88552103f2d0ae0edac5b4a3"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/511-periodic.bin",
+      "size": 511,
+      "sha256": "8a6b2159bcb392e9050f093d7cea1010993973eb3164d0099d2961c3610fb4d7"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/512-random.bin",
+      "size": 512,
+      "sha256": "ec285f58964ad047ef4adc5746e479061a154eed65044deccad010f99d91b2a1"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/512-zero.bin",
+      "size": 512,
+      "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/512-ff.bin",
+      "size": 512,
+      "sha256": "9f56cda75fefeab90f6fa5d5ddc9601544b121732c5ecccab32e631060453a5d"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/512-periodic.bin",
+      "size": 512,
+      "sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/513-random.bin",
+      "size": 513,
+      "sha256": "4bcbe5b86d43b637f20ee4d8b0e8a2bb03a204c919d8527cd84ac9c46252f2fb"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/513-zero.bin",
+      "size": 513,
+      "sha256": "8ae7498b01f40e9d2a04df8a8a91cc0b180eb9eb64b78129f59a6d6ab547816b"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/513-ff.bin",
+      "size": 513,
+      "sha256": "ea032debaa72c17dae01588597abe1bf263f08612fe41bd4a599e6b3480f0bec"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/513-periodic.bin",
+      "size": 513,
+      "sha256": "2ac6d9e2b50bdd65511fb4dc0f24b7f6a0c1b2e92d1cf6901df565802e380234"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/2047-random.bin",
+      "size": 2047,
+      "sha256": "bbf4175748c6f39ded5b92f84f5370c3dd578b04e649ca12a7c4053b28151c7f"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/2047-zero.bin",
+      "size": 2047,
+      "sha256": "48c58cb7e4833bdaaf08e6ff3b78343eab33a3098b01e27aa6396d9a82cb4442"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/2047-ff.bin",
+      "size": 2047,
+      "sha256": "4bdcbb0837901a4c26f68c923e5b3c9d609da866cb5f0ceb51413b99988c3dd7"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/2047-periodic.bin",
+      "size": 2047,
+      "sha256": "8afaa104e42f837861f4b4861417e289afa82d550d4b43a8aa2671916fda9e4e"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/2048-random.bin",
+      "size": 2048,
+      "sha256": "1ce23ace7a38f2623073298e7c53c2aa0981d26c6773df88294dc4d9143d8cb8"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/2048-zero.bin",
+      "size": 2048,
+      "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/2048-ff.bin",
+      "size": 2048,
+      "sha256": "d0ff1b294b5288d1ae1421eadf5b2d38a8752b76d472ff30bed9028e25b1c5b8"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/2048-periodic.bin",
+      "size": 2048,
+      "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/4095-random.bin",
+      "size": 4095,
+      "sha256": "7a1c7e32458899e0397e60fc7e34dc5d21f1272b7bf0a67b242967f73a94cd37"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/4095-zero.bin",
+      "size": 4095,
+      "sha256": "2cae68411db14d6b340e650cd7e512a0d604379425f48e5a8ba846336777ff5c"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/4095-ff.bin",
+      "size": 4095,
+      "sha256": "a0631471e083ff5b0d37b9971a126cf4285a3e2a4b4f417c360a168bfea8b70e"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/4095-periodic.bin",
+      "size": 4095,
+      "sha256": "02eb925ab7d50a3333adc330ce64d365f863e21a4c9605b5455211c65f600cb1"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/4096-random.bin",
+      "size": 4096,
+      "sha256": "768626791d79d1adb9cef40658662733cf8bf492b4a0d9775ff0becddee691f5"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/4096-zero.bin",
+      "size": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/4096-ff.bin",
+      "size": 4096,
+      "sha256": "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/4096-periodic.bin",
+      "size": 4096,
+      "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/4097-random.bin",
+      "size": 4097,
+      "sha256": "899d84a1bd7e9ce8d9a05a92b7c5da8d0e491521ecf489c55b8e16b00deb44d4"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/4097-zero.bin",
+      "size": 4097,
+      "sha256": "b587fa297299ce9c602e58292b51379402bf7b1074f6b18679c2fb871c917ca8"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/4097-ff.bin",
+      "size": 4097,
+      "sha256": "ea9c097317ba6d33927a94480040f58d128b94831dfb1873a31bf50b305acab1"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/4097-periodic.bin",
+      "size": 4097,
+      "sha256": "1e973d029df2b2c66cb42a942c5edb45966f02abaff29fe99410e44d271d0efc"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/16383-random.bin",
+      "size": 16383,
+      "sha256": "810cfc0f106407b86740cfaff7528c07cd02c1bed646652d7d1faf88c4ef9fa7"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/16383-zero.bin",
+      "size": 16383,
+      "sha256": "3202cc6a8c4ac4b66337a899428e1bc94f2ab7695c2ac7271c91324010f1c452"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/16383-ff.bin",
+      "size": 16383,
+      "sha256": "f364b80a33183d12b1cf1462be568bb1f760eafcb54eff7feb709c1476e20257"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/16383-periodic.bin",
+      "size": 16383,
+      "sha256": "fab82f1352405c22ca2953ff80a508e5567c51e1a9aeb57cf9a56447e40ba066"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/16384-random.bin",
+      "size": 16384,
+      "sha256": "49845cc3e2d472d9d18e887a55d1f3f8c5414349553308f246d064e339142d59"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/16384-zero.bin",
+      "size": 16384,
+      "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/16384-ff.bin",
+      "size": 16384,
+      "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/16384-periodic.bin",
+      "size": 16384,
+      "sha256": "a1f259d4365ed4320c377ce26f5c8c56dcdc9a89e7b641bfd8eabfbbeac86654"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/16385-random.bin",
+      "size": 16385,
+      "sha256": "2e64b945eda4f06ee88ee60df6bc82006906d6c70e2df8838e1e060c096b5c0a"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/16385-zero.bin",
+      "size": 16385,
+      "sha256": "4465d89da4f7f71b0ce211c9a63e834aa9c869358b85a9a64a9988eea3d6b7f0"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/16385-ff.bin",
+      "size": 16385,
+      "sha256": "7abfdb0169408da9f0fc88b5b531f77bd0747eabb1ec7087bc76f1af4d848aff"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/16385-periodic.bin",
+      "size": 16385,
+      "sha256": "0000baf2684790c1122339755831010d032e896ce376a38e20106fcdd0a5517c"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/65543-random.bin",
+      "size": 65543,
+      "sha256": "94ba0f78dc21464aa9cf7979ee3b919f553b174e6ddc6f838682f68f3a7adb89"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/65543-zero.bin",
+      "size": 65543,
+      "sha256": "6838c26c537f2155755195d63eff31980792e95ea99f4c62be555cf629f08baa"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/65543-ff.bin",
+      "size": 65543,
+      "sha256": "98d636d7648b968413930188e51ca5ddcd85ccfab9088ec7a91e8e6887434044"
+    },
+    {
+      "path": "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/artifacts/native-conformance-final/65543-periodic.bin",
+      "size": 65543,
+      "sha256": "99b50bf01509f34d743721be4c0021c6deaad4e19465a6a686e13e86e2bb8793"
+    }
+  ],
+  "builds": [
+    {
+      "build": {
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-O3",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-fsigned-char",
+          "-DWITH_DEDUPBENCH",
+          "-Wno-unused-parameter",
+          "-U__ARM_NEON",
+          "-U__ARM_NEON__",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-I",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking",
+          "-I",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/config",
+          "-I",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing",
+          "-I",
+          "/opt/homebrew/opt/openssl@3/include",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/runner.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/chunking_common.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/avx_chunking_common.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/ae_chunking.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/ram_chunking.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/fastcdc.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/rabins_chunking.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/config.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/config_error.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/parser.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/hashing/hash.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/hashing/sha256_hashing.cpp",
+          "-L",
+          "/opt/homebrew/opt/openssl@3/lib",
+          "-lcrypto",
+          "-o",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build/runner-native"
+        ],
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+        "sanitize": false,
+        "unsigned_char": false,
+        "binary_sha256": "418c3e7dabf5a1d8bd34a03db04b5c42792d9b15f0e54b1f8d996b8b948168d4",
+        "sources": {
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/runner.cpp": "c39769def36cfcf5ebce65b80dd0cb220d81c0c27e627468e628303ac56228a3",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/chunking_common.cpp": "2c11b3dad637f551c79c73a8bea2454b578359f5fd1a003627d755bd2c16b66a",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/avx_chunking_common.cpp": "dcb0a8fbfef03fd9c74e11b27b78c18ad2c379198ccb64d699b132c79dedf200",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/ae_chunking.cpp": "91eac7b6f7398da5726a7e0265ac6b81870bbb264131cf674a636a2c88b84ad8",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/ram_chunking.cpp": "2f81484de19a516fa027010c861e0bdab3d00df07cfadf8de5b7fc8dae71d4a6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/fastcdc.cpp": "0ca0596ff6d4a7af448700b025f6f629b9e8b592f9f0f43dc1cc83691c6901f2",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/rabins_chunking.cpp": "d055371fe21af13e40d267edfec03a81efc8a43a27ac43b3a12571c884f644a6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/config.cpp": "8c2e77616230dfb4c98878b3b28e88786fe2088a6759c385f31a49a98d949168",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/config_error.cpp": "300773c837c0cd3e0eee76e5568e231456a71130d52e6f5e53d456fd2e0ec0a1",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/parser.cpp": "36490123c75015096c8eec87bc5959bb44fa13539164bd6c4991ed27e49cb8a4",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/hashing/hash.cpp": "1e67fbae848f34d3a87f48074d7ce7cd8b39f26c3a76b57fce7200134d34d083",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/hashing/sha256_hashing.cpp": "b09ed47f266f9fdda9f5ccd6da81db481113f91ba52e67d1d2f56736bbc472f6",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/repmax.hpp": "d2c9d90699eec74ebe610a770a092969d97fb8f455eec57a1305eb3ebfdfe9e4",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build.py": "fa9ec2418eff6e88fd07efcb092fcf75ccf9aae37b13b481465e2a37c79e3e8e",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/ae_chunking.hpp": "098e76697e330f9d637086bf34bff448857535ad87d8432b5d99b5726d6d0c16",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/avx_chunking_common.hpp": "8951edad896800392b272b5fc33c4c679a569028d54b1a87aa08054e61da78d4",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/chunking_common.hpp": "5dc57cde357f7f37d4692f13d6e0c282801f965757097625f8421a78c8a5208c",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/crc_chunking.hpp": "8ae6f50e8eedd49ee0c1635dbc784dbcebcaa53288dfa110b31d7a7b236d2bea",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/fastcdc.hpp": "c706bcae2adb24e105b093068fc9b463e2d3129e575df50768b8c082c1e2c053",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/file_chunk.hpp": "75f6d17409a99717399e477dc48eb12f84fe36b5597b19e6f6e7fa71582c62ab",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/fixed_chunking.hpp": "dcc306380ee073c7b0b30470406fa48a4642f6c2af08a65b0b631624af094ac6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/gear_chunking.hpp": "10684c5c13a86f79bdfdbaa30553f7dd3a305f8bab795ac7f1488dc2726c57a9",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/maxp_chunking.hpp": "ff2d9db73693920493078b34cfd852a438650fd538bb39a6bf869655f4f876ea",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/rabins_chunking.hpp": "90f5f323d225830e8143350aeb2c6b3526bd2a8c663fcfa4858cac5e7349c71c",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/ram_chunking.hpp": "ab847813863d019c56a10ac9fc26ffce7ab50dcd76c7305aed92dcc4de9a700e",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/seq_chunking.hpp": "ff654d7f948a9e008fe9d24ebdec47ddcbeae12becfe8a1f764ea7e447f3bdb6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/tttd_chunking.hpp": "f42939ca32ee0d15bb81b996a35a6e6fd05356cf769c98797a6ec28fc5df735a",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/config/config.hpp": "c74062791151507d9586ec7a6619ff9028befe8dd51d6baa522c77b569c11fc6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/config/config_error.hpp": "b5d523900294a4a1ee0a4db27121f033b6af1d1e0e5342caffde8f6d25514b95",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/config/parser.hpp": "0952c26e5ca56a2d55a44f14c174539f2ec083cd3bdaf656462bd9a5ef83245c",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/hash.hpp": "dd916d2b193ad62ea2f072d68afe0fd45d6c5601ce8c1c00c3bf38fb1c2da305",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/hashing_common.hpp": "8151d892dac48d7b41932584d95040da519b98c17d989dfd22551c7a4d056c01",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/md5_hashing.hpp": "77324e1cbda0b45d7eddb864c6ff9fd5a29a870e658024aaf764e3c66c57036d",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/murmurhash3_hashing.hpp": "7d2125c122de387a06137024c66fbe0220c0102eb4bc74d506aaa18c2922e2ed",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/rabins_hashing.hpp": "e05fe59d6c9539c5abdb3aa325c5fc39e2d7c0b1cc9bb7371772452cbf3ba851",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/sha1_hashing.hpp": "7922afe27aa9adb8ca93383fcb00b0e45db35cff7c5f4b37d2dac454fbdff428",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/sha256_hashing.hpp": "284f7a4b1e4829131bd1b645e368f78825768fbe3f222cf36c33d4749f6e4830",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/sha512_hashing.hpp": "dd46bea1898e5e09e7ccab0bed324865d0bd54b85df9cdaa105200732bf24456",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/xxhash_hashing.hpp": "20b0b0d83caab1b4a96c4f3e45fcc4ce639ffa3e4036adb6ef680192dd21550a"
+        },
+        "go_commit": "f3b0cb982147122d0457ffddf3dc17841734d02a",
+        "dedupbench_commit": "0f9f3bf46e604eb7c6956f46e73021e0d833f2f1",
+        "dedupbench_status": ""
+      },
+      "cases": 304
+    },
+    {
+      "build": {
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-O3",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-funsigned-char",
+          "-DWITH_DEDUPBENCH",
+          "-Wno-unused-parameter",
+          "-U__ARM_NEON",
+          "-U__ARM_NEON__",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-I",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking",
+          "-I",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/config",
+          "-I",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing",
+          "-I",
+          "/opt/homebrew/opt/openssl@3/include",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/runner.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/chunking_common.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/avx_chunking_common.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/ae_chunking.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/ram_chunking.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/fastcdc.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/rabins_chunking.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/config.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/config_error.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/parser.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/hashing/hash.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/hashing/sha256_hashing.cpp",
+          "-L",
+          "/opt/homebrew/opt/openssl@3/lib",
+          "-lcrypto",
+          "-o",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build/runner-native-unsigned"
+        ],
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+        "sanitize": false,
+        "unsigned_char": true,
+        "binary_sha256": "737d70a3194173142dc1449d7c7f92c1a0d510eb0d6990b9553c808b705bac77",
+        "sources": {
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/runner.cpp": "c39769def36cfcf5ebce65b80dd0cb220d81c0c27e627468e628303ac56228a3",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/chunking_common.cpp": "2c11b3dad637f551c79c73a8bea2454b578359f5fd1a003627d755bd2c16b66a",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/avx_chunking_common.cpp": "dcb0a8fbfef03fd9c74e11b27b78c18ad2c379198ccb64d699b132c79dedf200",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/ae_chunking.cpp": "91eac7b6f7398da5726a7e0265ac6b81870bbb264131cf674a636a2c88b84ad8",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/ram_chunking.cpp": "2f81484de19a516fa027010c861e0bdab3d00df07cfadf8de5b7fc8dae71d4a6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/fastcdc.cpp": "0ca0596ff6d4a7af448700b025f6f629b9e8b592f9f0f43dc1cc83691c6901f2",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/rabins_chunking.cpp": "d055371fe21af13e40d267edfec03a81efc8a43a27ac43b3a12571c884f644a6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/config.cpp": "8c2e77616230dfb4c98878b3b28e88786fe2088a6759c385f31a49a98d949168",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/config_error.cpp": "300773c837c0cd3e0eee76e5568e231456a71130d52e6f5e53d456fd2e0ec0a1",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/parser.cpp": "36490123c75015096c8eec87bc5959bb44fa13539164bd6c4991ed27e49cb8a4",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/hashing/hash.cpp": "1e67fbae848f34d3a87f48074d7ce7cd8b39f26c3a76b57fce7200134d34d083",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/hashing/sha256_hashing.cpp": "b09ed47f266f9fdda9f5ccd6da81db481113f91ba52e67d1d2f56736bbc472f6",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/repmax.hpp": "d2c9d90699eec74ebe610a770a092969d97fb8f455eec57a1305eb3ebfdfe9e4",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build.py": "fa9ec2418eff6e88fd07efcb092fcf75ccf9aae37b13b481465e2a37c79e3e8e",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/ae_chunking.hpp": "098e76697e330f9d637086bf34bff448857535ad87d8432b5d99b5726d6d0c16",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/avx_chunking_common.hpp": "8951edad896800392b272b5fc33c4c679a569028d54b1a87aa08054e61da78d4",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/chunking_common.hpp": "5dc57cde357f7f37d4692f13d6e0c282801f965757097625f8421a78c8a5208c",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/crc_chunking.hpp": "8ae6f50e8eedd49ee0c1635dbc784dbcebcaa53288dfa110b31d7a7b236d2bea",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/fastcdc.hpp": "c706bcae2adb24e105b093068fc9b463e2d3129e575df50768b8c082c1e2c053",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/file_chunk.hpp": "75f6d17409a99717399e477dc48eb12f84fe36b5597b19e6f6e7fa71582c62ab",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/fixed_chunking.hpp": "dcc306380ee073c7b0b30470406fa48a4642f6c2af08a65b0b631624af094ac6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/gear_chunking.hpp": "10684c5c13a86f79bdfdbaa30553f7dd3a305f8bab795ac7f1488dc2726c57a9",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/maxp_chunking.hpp": "ff2d9db73693920493078b34cfd852a438650fd538bb39a6bf869655f4f876ea",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/rabins_chunking.hpp": "90f5f323d225830e8143350aeb2c6b3526bd2a8c663fcfa4858cac5e7349c71c",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/ram_chunking.hpp": "ab847813863d019c56a10ac9fc26ffce7ab50dcd76c7305aed92dcc4de9a700e",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/seq_chunking.hpp": "ff654d7f948a9e008fe9d24ebdec47ddcbeae12becfe8a1f764ea7e447f3bdb6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/tttd_chunking.hpp": "f42939ca32ee0d15bb81b996a35a6e6fd05356cf769c98797a6ec28fc5df735a",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/config/config.hpp": "c74062791151507d9586ec7a6619ff9028befe8dd51d6baa522c77b569c11fc6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/config/config_error.hpp": "b5d523900294a4a1ee0a4db27121f033b6af1d1e0e5342caffde8f6d25514b95",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/config/parser.hpp": "0952c26e5ca56a2d55a44f14c174539f2ec083cd3bdaf656462bd9a5ef83245c",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/hash.hpp": "dd916d2b193ad62ea2f072d68afe0fd45d6c5601ce8c1c00c3bf38fb1c2da305",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/hashing_common.hpp": "8151d892dac48d7b41932584d95040da519b98c17d989dfd22551c7a4d056c01",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/md5_hashing.hpp": "77324e1cbda0b45d7eddb864c6ff9fd5a29a870e658024aaf764e3c66c57036d",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/murmurhash3_hashing.hpp": "7d2125c122de387a06137024c66fbe0220c0102eb4bc74d506aaa18c2922e2ed",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/rabins_hashing.hpp": "e05fe59d6c9539c5abdb3aa325c5fc39e2d7c0b1cc9bb7371772452cbf3ba851",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/sha1_hashing.hpp": "7922afe27aa9adb8ca93383fcb00b0e45db35cff7c5f4b37d2dac454fbdff428",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/sha256_hashing.hpp": "284f7a4b1e4829131bd1b645e368f78825768fbe3f222cf36c33d4749f6e4830",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/sha512_hashing.hpp": "dd46bea1898e5e09e7ccab0bed324865d0bd54b85df9cdaa105200732bf24456",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/xxhash_hashing.hpp": "20b0b0d83caab1b4a96c4f3e45fcc4ce639ffa3e4036adb6ef680192dd21550a"
+        },
+        "go_commit": "f3b0cb982147122d0457ffddf3dc17841734d02a",
+        "dedupbench_commit": "0f9f3bf46e604eb7c6956f46e73021e0d833f2f1",
+        "dedupbench_status": ""
+      },
+      "cases": 304
+    },
+    {
+      "build": {
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-O3",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-fsigned-char",
+          "-DWITH_DEDUPBENCH",
+          "-Wno-unused-parameter",
+          "-U__ARM_NEON",
+          "-U__ARM_NEON__",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-O1",
+          "-g",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking",
+          "-I",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/config",
+          "-I",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing",
+          "-I",
+          "/opt/homebrew/opt/openssl@3/include",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/runner.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/chunking_common.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/avx_chunking_common.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/ae_chunking.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/ram_chunking.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/fastcdc.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/rabins_chunking.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/config.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/config_error.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/parser.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/hashing/hash.cpp",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/hashing/sha256_hashing.cpp",
+          "-L",
+          "/opt/homebrew/opt/openssl@3/lib",
+          "-lcrypto",
+          "-o",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build/runner-native-sanitized"
+        ],
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+        "sanitize": true,
+        "unsigned_char": false,
+        "binary_sha256": "740762a77a1774974bab71cac14295b1cf2a2a8034931dbbc553272eb37c235e",
+        "sources": {
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/runner.cpp": "c39769def36cfcf5ebce65b80dd0cb220d81c0c27e627468e628303ac56228a3",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/chunking_common.cpp": "2c11b3dad637f551c79c73a8bea2454b578359f5fd1a003627d755bd2c16b66a",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/avx_chunking_common.cpp": "dcb0a8fbfef03fd9c74e11b27b78c18ad2c379198ccb64d699b132c79dedf200",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/ae_chunking.cpp": "91eac7b6f7398da5726a7e0265ac6b81870bbb264131cf674a636a2c88b84ad8",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/ram_chunking.cpp": "2f81484de19a516fa027010c861e0bdab3d00df07cfadf8de5b7fc8dae71d4a6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/fastcdc.cpp": "0ca0596ff6d4a7af448700b025f6f629b9e8b592f9f0f43dc1cc83691c6901f2",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/chunking/rabins_chunking.cpp": "d055371fe21af13e40d267edfec03a81efc8a43a27ac43b3a12571c884f644a6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/config.cpp": "8c2e77616230dfb4c98878b3b28e88786fe2088a6759c385f31a49a98d949168",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/config_error.cpp": "300773c837c0cd3e0eee76e5568e231456a71130d52e6f5e53d456fd2e0ec0a1",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/config/parser.cpp": "36490123c75015096c8eec87bc5959bb44fa13539164bd6c4991ed27e49cb8a4",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/hashing/hash.cpp": "1e67fbae848f34d3a87f48074d7ce7cd8b39f26c3a76b57fce7200134d34d083",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/src/hashing/sha256_hashing.cpp": "b09ed47f266f9fdda9f5ccd6da81db481113f91ba52e67d1d2f56736bbc472f6",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/repmax.hpp": "d2c9d90699eec74ebe610a770a092969d97fb8f455eec57a1305eb3ebfdfe9e4",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build.py": "fa9ec2418eff6e88fd07efcb092fcf75ccf9aae37b13b481465e2a37c79e3e8e",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/ae_chunking.hpp": "098e76697e330f9d637086bf34bff448857535ad87d8432b5d99b5726d6d0c16",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/avx_chunking_common.hpp": "8951edad896800392b272b5fc33c4c679a569028d54b1a87aa08054e61da78d4",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/chunking_common.hpp": "5dc57cde357f7f37d4692f13d6e0c282801f965757097625f8421a78c8a5208c",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/crc_chunking.hpp": "8ae6f50e8eedd49ee0c1635dbc784dbcebcaa53288dfa110b31d7a7b236d2bea",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/fastcdc.hpp": "c706bcae2adb24e105b093068fc9b463e2d3129e575df50768b8c082c1e2c053",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/file_chunk.hpp": "75f6d17409a99717399e477dc48eb12f84fe36b5597b19e6f6e7fa71582c62ab",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/fixed_chunking.hpp": "dcc306380ee073c7b0b30470406fa48a4642f6c2af08a65b0b631624af094ac6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/gear_chunking.hpp": "10684c5c13a86f79bdfdbaa30553f7dd3a305f8bab795ac7f1488dc2726c57a9",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/maxp_chunking.hpp": "ff2d9db73693920493078b34cfd852a438650fd538bb39a6bf869655f4f876ea",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/rabins_chunking.hpp": "90f5f323d225830e8143350aeb2c6b3526bd2a8c663fcfa4858cac5e7349c71c",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/ram_chunking.hpp": "ab847813863d019c56a10ac9fc26ffce7ab50dcd76c7305aed92dcc4de9a700e",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/seq_chunking.hpp": "ff654d7f948a9e008fe9d24ebdec47ddcbeae12becfe8a1f764ea7e447f3bdb6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/chunking/tttd_chunking.hpp": "f42939ca32ee0d15bb81b996a35a6e6fd05356cf769c98797a6ec28fc5df735a",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/config/config.hpp": "c74062791151507d9586ec7a6619ff9028befe8dd51d6baa522c77b569c11fc6",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/config/config_error.hpp": "b5d523900294a4a1ee0a4db27121f033b6af1d1e0e5342caffde8f6d25514b95",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/config/parser.hpp": "0952c26e5ca56a2d55a44f14c174539f2ec083cd3bdaf656462bd9a5ef83245c",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/hash.hpp": "dd916d2b193ad62ea2f072d68afe0fd45d6c5601ce8c1c00c3bf38fb1c2da305",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/hashing_common.hpp": "8151d892dac48d7b41932584d95040da519b98c17d989dfd22551c7a4d056c01",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/md5_hashing.hpp": "77324e1cbda0b45d7eddb864c6ff9fd5a29a870e658024aaf764e3c66c57036d",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/murmurhash3_hashing.hpp": "7d2125c122de387a06137024c66fbe0220c0102eb4bc74d506aaa18c2922e2ed",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/rabins_hashing.hpp": "e05fe59d6c9539c5abdb3aa325c5fc39e2d7c0b1cc9bb7371772452cbf3ba851",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/sha1_hashing.hpp": "7922afe27aa9adb8ca93383fcb00b0e45db35cff7c5f4b37d2dac454fbdff428",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/sha256_hashing.hpp": "284f7a4b1e4829131bd1b645e368f78825768fbe3f222cf36c33d4749f6e4830",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/sha512_hashing.hpp": "dd46bea1898e5e09e7ccab0bed324865d0bd54b85df9cdaa105200732bf24456",
+          "/Users/lirunheng/Desktop/Projects/dedup-bench/dedup/include/hashing/xxhash_hashing.hpp": "20b0b0d83caab1b4a96c4f3e45fcc4ce639ffa3e4036adb6ef680192dd21550a"
+        },
+        "go_commit": "f3b0cb982147122d0457ffddf3dc17841734d02a",
+        "dedupbench_commit": "0f9f3bf46e604eb7c6956f46e73021e0d833f2f1",
+        "dedupbench_status": ""
+      },
+      "cases": 304
+    }
+  ],
+  "test_source_sha256": "775ce39589aca352cd0b64d7bfb07c60a8126257c966a1690ace7c7e0fcad011"
+}

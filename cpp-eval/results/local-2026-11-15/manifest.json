@@ -1,0 +1,14 @@
+{
+  "archive_path": "cpp-eval/artifacts/native-local-2026-11-15.tar.gz",
+  "archive_sha256": "f5f929283077ac922191491db15ebea21b2ea74f8e90df4c85b81cc3453f2e93",
+  "archive_size_bytes": 67893077,
+  "snapshot_files": {
+    "native-conformance.json": "23deb3f9e9ec6f622e471de5a670cb3bc225603ddca75d3e95afd55cc8fddb64",
+    "calibration.json": "95302618e36dfe4fcd16a9261e566453494b8d5c357c9de89650ebce4d54c114",
+    "summary.md": "641c2b77068f5e40e9184cf182d66a99ca630510b73fb662f2612cc65d5f6fd4",
+    "audit-go.json": "eed40f1211ac1b721eddb360035e06e9526431b8e42e0fe863d8f615a2d6f103",
+    "repmax-conformance.json": "0e517ecf8146944031d97e7910562f7fce90182e4dc61818d87cbd4de263847b",
+    "results.json": "621c6872c4e96f15c7224e95f97ca630f29d4e953c08ea8ae3f1cf53dc60e967",
+    "final-validation.json": "2e6b6964b3883e38224d12cf0b062b9b6696f6cdad5f93d6a2ebabe7a0fadf49"
+  }
+}

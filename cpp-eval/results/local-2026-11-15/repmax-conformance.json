@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "seed": "0x5245504d4158",
+  "cases": 2933,
+  "oracle_command": [
+    "go",
+    "run",
+    "./cpp-eval/oracle"
+  ],
+  "go_version": "go version go1.27.3 darwin/arm64",
+  "oracle_sha256": "277c98faad3ceba27dd564a644e6140de2a7a382ccf197e30138d5963b9064e5",
+  "fixtures_sha256": "47ab22e1dbe62ae7d9c7ff257246ed1c73dcf05902932822edf6191fe2eee738",
+  "real_prefixes": [
+    {
+      "source": "/Users/lirunheng/Desktop/Projects/dedup-bench/data/vm-deb-fast25/images/bitnami-etcd-3.5.9-r1-debian-11-amd64/bitnami-etcd-3.5-3.5.9-r1-debian-11-amd64-disk-0.vmdk",
+      "source_size_bytes": 310898176,
+      "prefix_size_bytes": 1048576,
+      "prefix_sha256": "d7cbd481a4919d8bfba86d4a58536811bf41efc7c579a4b10cfea802c7bdb014"
+    },
+    {
+      "source": "/Users/lirunheng/Desktop/Projects/dedup-bench/data/vm-deb-fast25/images/bitnami-mariadb-10.10.5-r1-debian-11-amd64/bitnami-mariadb-10.10-10.10.5-r1-debian-11-amd64-disk-0.vmdk",
+      "source_size_bytes": 358382592,
+      "prefix_size_bytes": 1048576,
+      "prefix_sha256": "0c1ea375c39f07084c3042eb719a8b79d5c7e8bd3be9e6df8dc73880da8acd89"
+    },
+    {
+      "source": "/Users/lirunheng/Desktop/Projects/dedup-bench/data/vm-deb-fast25/images/bitnami-memcached-1.6.21-r1-debian-11-amd64/bitnami-memcached-1-1.6.21-r1-debian-11-amd64-disk-0.vmdk",
+      "source_size_bytes": 290224640,
+      "prefix_size_bytes": 1048576,
+      "prefix_sha256": "e7dc1f04c723eed56e403394b1c2aa61ffa60ab8085925a599ce1125d9eab07f"
+    },
+    {
+      "source": "/Users/lirunheng/Desktop/Projects/dedup-bench/data/vm-deb-fast25/images/bitnami-nginx-1.24.0-r1-debian-11-amd64/bitnami-nginx-1.24-1.24.0-r1-debian-11-amd64-disk-0.vmdk",
+      "source_size_bytes": 551817728,
+      "prefix_size_bytes": 1048576,
+      "prefix_sha256": "257b385c9c6d49a03e308443882a96b45e27722aabe7b5ca2a980c30d97a857a"
+    },
+    {
+      "source": "/Users/lirunheng/Desktop/Projects/dedup-bench/data/vm-deb-fast25/images/bitnami-postgresql-11.20.0-r1-debian-11-amd64/bitnami-postgresql-11-11.20.0-r1-debian-11-amd64-disk-0.vmdk",
+      "source_size_bytes": 322632192,
+      "prefix_size_bytes": 1048576,
+      "prefix_sha256": "4ae98adadd279df422f130d9a534ce5ea87400e5a8ebc0d26947a3386229b7db"
+    },
+    {
+      "source": "/Users/lirunheng/Desktop/Projects/dedup-bench/data/vm-deb-fast25/images/bitnami-wordpress-6.2.2-r1-debian-11-amd64/bitnami-wordpress-6-6.2.2-r1-debian-11-amd64-disk-0.vmdk",
+      "source_size_bytes": 647657984,
+      "prefix_size_bytes": 1048576,
+      "prefix_sha256": "79aa3e5cffdb897ded297c2dd7d3339cd999a3738c175c24bf47756280c890cb"
+    }
+  ],
+  "elapsed_seconds": 24.42941904067993,
+  "builds": [
+    {
+      "command": [
+        "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build/runner",
+        "verify",
+        "cpp-eval/artifacts/conformance-v2/fixtures.bin"
+      ],
+      "build": {
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-O3",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-fsigned-char",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/runner.cpp",
+          "-o",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build/runner"
+        ],
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+        "sanitize": false,
+        "unsigned_char": false,
+        "binary_sha256": "f1eec36758bf9054b0efddfc50ddc972dff1a7e2ee479419e91eef0bc593a2f7",
+        "sources": {
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/runner.cpp": "7d00ceb84632c8a18c54542b0d4eb0083f45d2ebbb71d00f016828231c583944",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/repmax.hpp": "d2c9d90699eec74ebe610a770a092969d97fb8f455eec57a1305eb3ebfdfe9e4",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build.py": "fa9ec2418eff6e88fd07efcb092fcf75ccf9aae37b13b481465e2a37c79e3e8e"
+        },
+        "go_commit": "f3b0cb982147122d0457ffddf3dc17841734d02a"
+      },
+      "result": {
+        "cases": 2933,
+        "layouts": 3,
+        "queued": 13545,
+        "completed": 25908,
+        "forced": 29481,
+        "recomputed": 2643
+      }
+    },
+    {
+      "command": [
+        "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build/runner-unsigned",
+        "verify",
+        "cpp-eval/artifacts/conformance-v2/fixtures.bin"
+      ],
+      "build": {
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-O3",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-funsigned-char",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/runner.cpp",
+          "-o",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build/runner-unsigned"
+        ],
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+        "sanitize": false,
+        "unsigned_char": true,
+        "binary_sha256": "6245312fe33d939106448bed5729b3007f7b5ed0580c482f0bc07a468174caba",
+        "sources": {
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/runner.cpp": "7d00ceb84632c8a18c54542b0d4eb0083f45d2ebbb71d00f016828231c583944",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/repmax.hpp": "d2c9d90699eec74ebe610a770a092969d97fb8f455eec57a1305eb3ebfdfe9e4",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build.py": "fa9ec2418eff6e88fd07efcb092fcf75ccf9aae37b13b481465e2a37c79e3e8e"
+        },
+        "go_commit": "f3b0cb982147122d0457ffddf3dc17841734d02a"
+      },
+      "result": {
+        "cases": 2933,
+        "layouts": 3,
+        "queued": 13545,
+        "completed": 25908,
+        "forced": 29481,
+        "recomputed": 2643
+      }
+    },
+    {
+      "command": [
+        "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build/runner-sanitized",
+        "verify",
+        "cpp-eval/artifacts/conformance-v2/fixtures.bin"
+      ],
+      "build": {
+        "command": [
+          "c++",
+          "-std=c++17",
+          "-O3",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-fsigned-char",
+          "-O1",
+          "-g",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/runner.cpp",
+          "-o",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build/runner-sanitized"
+        ],
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+        "sanitize": true,
+        "unsigned_char": false,
+        "binary_sha256": "57b64d952268bade453c389cb56007d64f729b5bd6064d656ff82db6131f5ac6",
+        "sources": {
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/runner.cpp": "7d00ceb84632c8a18c54542b0d4eb0083f45d2ebbb71d00f016828231c583944",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/repmax.hpp": "d2c9d90699eec74ebe610a770a092969d97fb8f455eec57a1305eb3ebfdfe9e4",
+          "/Users/lirunheng/Desktop/Projects/go-cdc/cpp-eval/build.py": "fa9ec2418eff6e88fd07efcb092fcf75ccf9aae37b13b481465e2a37c79e3e8e"
+        },
+        "go_commit": "f3b0cb982147122d0457ffddf3dc17841734d02a"
+      },
+      "result": {
+        "cases": 2933,
+        "layouts": 3,
+        "queued": 13545,
+        "completed": 25908,
+        "forced": 29481,
+        "recomputed": 2643
+      }
+    }
+  ],
+  "source_sha256": {
+    "rep_max_content_defined_chunker.go": "cdc3ad0439d3aff3a2ee31cae94e41d8990ca14064bdfc699cca5db300b67668",
+    "simple_rep_max_content_defined_chunker.go": "ba76dd2611dc7ffb0ea874f454d13dbfe43711afd7ed03bcd416d7d05df3d8f5",
+    "gear_table.go": "16a958d126ece353bd575559df94427244e224832aeda68785f7df78ac6132f3",
+    "cpp-eval/oracle/main.go": "ee3f79031185a1f75322a2c0abf56da1f9e11065e0dca8d724ba907e73263412",
+    "cpp-eval/verify.py": "9b67d807cb92b33c56740f8ed5dced4c09912e1f32bcfb0d8b8fe1d3d618485b"
+  }
+}

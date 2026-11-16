@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "results_sha256": "621c6872c4e96f15c7224e95f97ca630f29d4e953c08ea8ae3f1cf53dc60e967",
+  "rows": 17,
+  "repeats": 5,
+  "mean_matches": 13,
+  "selected_go_cases": 48,
+  "selected_go_oracles_sha256": "bf5cb9faa4c525afbd07bf4cd2066ff8038e3d925fb8fa564c1eec031b04f022",
+  "source_sha256": "73ba2dc8b362b5b7dd9244b9df4e479e59a44ec2bbbb4d6bdc0aa4fa39bae569"
+}
