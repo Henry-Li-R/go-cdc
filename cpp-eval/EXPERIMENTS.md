@@ -3,6 +3,22 @@
 These are experiment requirements and research questions captured during the
 meeting. They do not claim that the proposed experiments have been completed.
 
+## Remote follow-up — 2026-11-23
+
+The user confirmed both existing workloads: the six packaged VMDKs and the four
+official Linux source-release tars. **A key goal is to reproduce results from
+the RepMax paper bundled in this repository**, Ed Schouten's *Content-Defined
+Chunking with tight chunk size bounds* (August 2026). Use reference RepMax in
+the main native comparison. The frozen remote protocol is in
+[REMOTE.md](REMOTE.md); execution status and evidence belong to its run artifacts.
+The user subsequently specified a noon host-access deadline. See the explicit
+deadline amendment there: the broad sweep is incomplete; prioritize audited
+full-workload evidence for both inputs and local artifact retrieval.
+Check workload, RecMax versus finite-horizon RepMax, baseline settings,
+implementation effort, metrics and timing before labeling any result reproduced
+or contrasting. Native reference C++ on EPYC is a separate performance study
+from the paper's unrolled Go/M3 Pro throughput experiment.
+
 ## Comparison requirements
 
 - Use C++ for new performance measurements, with Go as the correctness oracle.
@@ -44,6 +60,42 @@ meeting. They do not claim that the proposed experiments have been completed.
   metric definitions before calling a result a reproduction or contradiction.
   Label each claim reproduced, contrasting, or not directly comparable, with
   evidence. The bundled `papers/cdc.pdf` is the primary algorithm source.
+
+## Feedback for the next CloudLab run — 2026-11-23
+
+Record these requirements for the next reservation; this note does not start a
+new run or claim additional completed measurements.
+
+- Cover all four dataset categories used by the paper: CODE (source-release
+  tarballs), DEB (Debian VM images), LNX (Linux distribution ISO images), and
+  WEB (website snapshots). Four Linux source tars belong to CODE, not LNX.
+  Aim to use the paper's actual collections and representations, recording
+  pinned versions, full input checksums and any coverage or preprocessing
+  differences. Verify download availability before reserving the machine;
+  document unavailable collections or substitutions rather than claiming a
+  four-dataset reproduction from related smaller inputs. This is a requirement
+  for the next run, not authorization to begin new downloads now.
+- Vary and calibrate configurations across the evaluation generally, not just
+  the CDF plots. Cover the common observed-mean targets of 512 B, 1, 2, 4, 8,
+  16 and 32 KiB for each workload. Sweep relevant algorithm parameters,
+  including RepMax minimum/horizon and supported baseline size settings;
+  identify settings such as normalization separately if varied, preserving
+  the meaning of each baseline.
+- Calibrate per workload and target, using the planned separate source
+  calibration and held-out inputs. Record constructor parameters, observed
+  means and tolerance failures for every configuration. Keep matched-mean
+  comparisons separate from fixed-minimum horizon diagnostics.
+- Carry the configuration sweeps through quality, throughput, size dispersion
+  and CDF comparisons. Do not generalize from one mean or one configuration.
+- Use algorithms on the x-axis for the throughput bar chart, retaining timing
+  spread. This presentation change is already applied to page 3 of the current
+  figures PDF.
+- Avoid two near-duplicate CDF pages in the main PDF that differ primarily in
+  x-axis scale. Use one primary CDF view, preferably mean-normalized for
+  cross-target comparisons, with actual observed means available. Retain the
+  byte-valued alternative as a separate supporting export rather than another
+  main-PDF page. Both representations still derive from exact all-chunk
+  histograms, including duplicates and EOF tails.
 
 ## Horizon research question
 

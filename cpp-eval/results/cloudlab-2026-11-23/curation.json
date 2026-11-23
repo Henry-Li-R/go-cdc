@@ -1,0 +1,26 @@
+{
+  "original_report_sha256": "cfa2dd91a375000ad5b53141aa886076d364ec283a2bf539150163605b30c5de",
+  "curated_report_sha256": "ffaf5f9b13b27dbfeeb4efefc07ff5bc0839b089a12753e42cf95354c68ee23f",
+  "changes": "Rebased raw-artifact and machine-metadata links; changed page 3 throughput to vertical bars with algorithms on x and five-repeat min\u2013max error bars.",
+  "export_integrity_pass": true,
+  "rendering_python": "Python 3.15.0",
+  "matplotlib": "3.11.2",
+  "plot_dependencies": "plot-requirements.txt",
+  "raw_export_files_verified": 288,
+  "figure_revision": {
+    "generator": "cpp-eval/deadline_report.py",
+    "generator_sha256": "ee5d96abb6d14ab7be0c1d530ef88b9bad4e0eed0ae43bddf0149240b4476193",
+    "page": 3,
+    "previous_sha256": {
+      "throughput.png": "87561ddce89dbd1203a35c84004134235dd866493829ee9d7fd31aa230753987",
+      "throughput.svg": "6bca0008862f9d0e256605317a28563c774c09075639ae8e51874fb4eee3bdfc",
+      "figures.pdf": "b48b4a08e130f7979a1fd82509386b6465e59f4ae7e8517c5466e9b75b06aa3d"
+    },
+    "updated_sha256": {
+      "throughput.png": "cae3e3478cf99373d299ee0a89a63ee0042f34f4508294ea54053de61d3a7de8",
+      "throughput.svg": "be95cb6bb000a5105d401cf3c56e1651caf05c3c4bf7bb03c6d6db448eb5eefc",
+      "figures.pdf": "edd1830f41d0f3d56016db500be88cebc14b8785c45a80e61f59dc6696c47745"
+    },
+    "reproduction": "python cpp-eval/deadline_report.py cpp-eval/artifacts/cloudlab-2026-11-23/remote-results --output <new-output-directory> --figures-only"
+  }
+}

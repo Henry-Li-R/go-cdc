@@ -1,0 +1,108 @@
+{
+  "goal": "Reproduce and assess the bundled RepMaxCDC paper's results; explicitly separate aligned properties from workload/implementation extensions",
+  "paper": "Ed Schouten, Content-Defined Chunking with tight chunk size bounds, August 2026",
+  "paper_sha256": "e2cfc4eb538fecc8a761181f48c93775f54881cc96f6dcf0ee005c3c82fe23e6",
+  "targets": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+  ],
+  "horizons": [
+    "zero",
+    "n",
+    "sync",
+    "4n",
+    "8n",
+    "16n"
+  ],
+  "repeats": 5,
+  "primary_repmax": "reference",
+  "native_baselines": [
+    "AE-Max",
+    "RAM",
+    "FastCDC",
+    "Rabin"
+  ],
+  "controls": [
+    "conventional fixed-size",
+    "reserved-tail RepMax h=0",
+    "whole-file"
+  ],
+  "calibration": {
+    "vmdk": "same-corpus descriptive",
+    "source": "first two official tars; freeze for four-release history; separately audit held-out pair"
+  },
+  "calibration_engine": "count-only resident next-cut; selected counts checked against complete quality cuts",
+  "mean_tolerance": 0.01,
+  "index_entry_cap": 16000000,
+  "paper_prediction": "Untuned reference h=8n, n=round(target*0.7475979202534114); test mean drift separately from calibrated settings",
+  "refill_checks": "Supplemental 1 MiB prefixes only; complete quality cuts and full-input Go parity at all selected settings",
+  "timing": "Full-file resident loops; one warmup; five shuffled repeats; exclude I/O, buffering, SHA256, dedup and output; include dispatch, bounds checks, boundary digest",
+  "cpu_affinity": [
+    2
+  ],
+  "cache": "warm resident; OS page cache uncontrolled; frequency and SMT not disabled",
+  "resource_budget": "One evaluator/audit at a time; 16 million exact-index entries; 125 GiB host RAM; shared inputs; local root filesystem; no raw expansion",
+  "order": [
+    [
+      "vmdk",
+      512
+    ],
+    [
+      "source",
+      512
+    ],
+    [
+      "vmdk",
+      1024
+    ],
+    [
+      "source",
+      1024
+    ],
+    [
+      "vmdk",
+      2048
+    ],
+    [
+      "source",
+      2048
+    ],
+    [
+      "vmdk",
+      4096
+    ],
+    [
+      "source",
+      4096
+    ],
+    [
+      "vmdk",
+      8192
+    ],
+    [
+      "source",
+      8192
+    ],
+    [
+      "vmdk",
+      16384
+    ],
+    [
+      "source",
+      16384
+    ],
+    [
+      "vmdk",
+      32768
+    ],
+    [
+      "source",
+      32768
+    ]
+  ]
+}

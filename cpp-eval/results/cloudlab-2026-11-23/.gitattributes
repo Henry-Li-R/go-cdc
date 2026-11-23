@@ -1,0 +1,5 @@
+# Preserve exported bytes used by audit/provenance checksums.
+*.json -text
+*.csv -text whitespace=cr-at-eol
+# Matplotlib emits trailing spaces inside SVG path data.
+figures/*.svg -text -whitespace

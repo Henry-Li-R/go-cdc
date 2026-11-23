@@ -1,0 +1,187 @@
+{
+  "goal": "Assess the bundled RepMax paper using full real data before the user-supplied noon host deadline",
+  "amendment": "The seven-target full calibration matrix cannot finish in the remaining <25 minutes. Preserve its partial/full VMDK evidence; use the nine already frozen 8 KiB pilot configurations for full source quality. Audit observed means; no matched-mean claim from frozen nominal settings.",
+  "paper_sha256": "e2cfc4eb538fecc8a761181f48c93775f54881cc96f6dcf0ee005c3c82fe23e6",
+  "pilot_results_sha256": "621c6872c4e96f15c7224e95f97ca630f29d4e953c08ea8ae3f1cf53dc60e967",
+  "selected": [
+    {
+      "label": "repmax-reference-h-zero",
+      "series": "frozen-parameters",
+      "config": {
+        "algorithm": "repmax-reference",
+        "n": 8192,
+        "h": 0,
+        "horizon_policy": "zero",
+        "peek": 16384,
+        "config_path": "/local/repmax-eval/results/vmdk-512/go-default-gear.bin"
+      }
+    },
+    {
+      "label": "repmax-reference-h-n",
+      "series": "frozen-parameters",
+      "config": {
+        "algorithm": "repmax-reference",
+        "n": 5641,
+        "h": 5641,
+        "horizon_policy": "n",
+        "peek": 16923,
+        "config_path": "/local/repmax-eval/results/vmdk-512/go-default-gear.bin"
+      }
+    },
+    {
+      "label": "repmax-reference-h-sync",
+      "series": "frozen-parameters",
+      "config": {
+        "algorithm": "repmax-reference",
+        "n": 6135,
+        "h": 12268,
+        "horizon_policy": "sync",
+        "peek": 24538,
+        "config_path": "/local/repmax-eval/results/vmdk-512/go-default-gear.bin"
+      }
+    },
+    {
+      "label": "repmax-reference-h-8n",
+      "series": "frozen-parameters",
+      "config": {
+        "algorithm": "repmax-reference",
+        "n": 6127,
+        "h": 49016,
+        "horizon_policy": "8n",
+        "peek": 61270,
+        "config_path": "/local/repmax-eval/results/vmdk-512/go-default-gear.bin"
+      }
+    },
+    {
+      "label": "native-ae",
+      "series": "frozen-parameters",
+      "config": {
+        "algorithm": "native-ae",
+        "n": 8225,
+        "h": 0,
+        "horizon_policy": "none",
+        "peek": 32768,
+        "config_path": "/local/repmax-eval/results/source-deadline-8192/configs/native-ae-8225.conf",
+        "native_config": {
+          "simd_mode": "none",
+          "ae_extreme_mode": "max",
+          "ae_avg_block_size": 8225,
+          "ram_avg_block_size": 8225,
+          "ram_max_block_size": 32900,
+          "fastcdc_min_block_size": 2056,
+          "fastcdc_avg_block_size": 8225,
+          "fastcdc_max_block_size": 32900,
+          "fastcdc_normalization_level": 1,
+          "fastcdc_disable_normalization": "false",
+          "rabinc_window_size": 64,
+          "rabinc_min_block_size": 2056,
+          "rabinc_avg_block_size": 8225,
+          "rabinc_max_block_size": 32900
+        }
+      }
+    },
+    {
+      "label": "native-ram",
+      "series": "frozen-parameters",
+      "config": {
+        "algorithm": "native-ram",
+        "n": 8068,
+        "h": 0,
+        "horizon_policy": "none",
+        "peek": 32768,
+        "config_path": "/local/repmax-eval/results/source-deadline-8192/configs/native-ram-8068.conf",
+        "native_config": {
+          "simd_mode": "none",
+          "ae_extreme_mode": "max",
+          "ae_avg_block_size": 8068,
+          "ram_avg_block_size": 8068,
+          "ram_max_block_size": 32272,
+          "fastcdc_min_block_size": 2017,
+          "fastcdc_avg_block_size": 8068,
+          "fastcdc_max_block_size": 32272,
+          "fastcdc_normalization_level": 1,
+          "fastcdc_disable_normalization": "false",
+          "rabinc_window_size": 64,
+          "rabinc_min_block_size": 2017,
+          "rabinc_avg_block_size": 8068,
+          "rabinc_max_block_size": 32272
+        }
+      }
+    },
+    {
+      "label": "native-fastcdc",
+      "series": "frozen-parameters",
+      "config": {
+        "algorithm": "native-fastcdc",
+        "n": 5794,
+        "h": 0,
+        "horizon_policy": "none",
+        "peek": 32768,
+        "config_path": "/local/repmax-eval/results/source-deadline-8192/configs/native-fastcdc-5794-min-1026.conf",
+        "native_config": {
+          "simd_mode": "none",
+          "ae_extreme_mode": "max",
+          "ae_avg_block_size": 5794,
+          "ram_avg_block_size": 5794,
+          "ram_max_block_size": 23176,
+          "fastcdc_min_block_size": 1026,
+          "fastcdc_avg_block_size": 5794,
+          "fastcdc_max_block_size": 23176,
+          "fastcdc_normalization_level": 1,
+          "fastcdc_disable_normalization": "false",
+          "rabinc_window_size": 64,
+          "rabinc_min_block_size": 1448,
+          "rabinc_avg_block_size": 5794,
+          "rabinc_max_block_size": 23176
+        }
+      }
+    },
+    {
+      "label": "native-rabin",
+      "series": "frozen-parameters",
+      "config": {
+        "algorithm": "native-rabin",
+        "n": 16384,
+        "h": 0,
+        "horizon_policy": "none",
+        "peek": 32768,
+        "config_path": "/local/repmax-eval/results/source-deadline-8192/configs/native-rabin-16384-min-3401.conf",
+        "native_config": {
+          "simd_mode": "none",
+          "ae_extreme_mode": "max",
+          "ae_avg_block_size": 16384,
+          "ram_avg_block_size": 16384,
+          "ram_max_block_size": 65536,
+          "fastcdc_min_block_size": 4096,
+          "fastcdc_avg_block_size": 16384,
+          "fastcdc_max_block_size": 65536,
+          "fastcdc_normalization_level": 1,
+          "fastcdc_disable_normalization": "false",
+          "rabinc_window_size": 64,
+          "rabinc_min_block_size": 3401,
+          "rabinc_avg_block_size": 16384,
+          "rabinc_max_block_size": 65536
+        }
+      }
+    },
+    {
+      "label": "fixed",
+      "series": "frozen-parameters",
+      "config": {
+        "algorithm": "fixed",
+        "n": 8192,
+        "h": 0,
+        "horizon_policy": "none",
+        "peek": 32768,
+        "config_path": "/local/repmax-eval/results/vmdk-512/go-default-gear.bin"
+      }
+    }
+  ],
+  "target": 8192,
+  "timing_sampling": "Three 4 MiB crops per tar: start, centered, end; each crop independent EOF; all algorithms use identical crops",
+  "limitations": "Deadline execution and artifact transfer may overlap other host work. Timing is descriptive and sampled; full-file quality and sample timing are separate. Not a full paper reproduction.",
+  "created_unix": 1795451912.8005545,
+  "cpu_affinity": [
+    4
+  ]
+}

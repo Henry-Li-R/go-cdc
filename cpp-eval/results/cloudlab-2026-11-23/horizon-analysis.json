@@ -1,0 +1,76 @@
+[
+  {
+    "policy": "zero",
+    "n": 384,
+    "h": 0,
+    "mean_bytes": 384.00009903237634,
+    "deduplication_ratio": 0.29992979018964905,
+    "median_MB_s": 3324.666879637483,
+    "internal_boundaries": 6462527
+  },
+  {
+    "policy": "n",
+    "n": 384,
+    "h": 384,
+    "mean_bytes": 574.6559717378966,
+    "deduplication_ratio": 0.49687419109073505,
+    "median_MB_s": 1214.1428413845683,
+    "internal_boundaries": 4318427,
+    "previous_policy": "zero",
+    "common_internal_boundaries": 10996,
+    "boundary_jaccard": 0.0010209881969827552,
+    "marginal_ratio_percentage_points": 19.6944400901086
+  },
+  {
+    "policy": "sync",
+    "n": 384,
+    "h": 766,
+    "mean_bytes": 511.37509046279035,
+    "deduplication_ratio": 0.5003053678815856,
+    "median_MB_s": 714.3770533206813,
+    "internal_boundaries": 4852818,
+    "previous_policy": "n",
+    "common_internal_boundaries": 2809062,
+    "boundary_jaccard": 0.441524866543449,
+    "marginal_ratio_percentage_points": 0.34311767908505875
+  },
+  {
+    "policy": "4n",
+    "n": 384,
+    "h": 1536,
+    "mean_bytes": 512.8878103201585,
+    "deduplication_ratio": 0.5003984351611989,
+    "median_MB_s": 657.417023889569,
+    "internal_boundaries": 4838505,
+    "previous_policy": "sync",
+    "common_internal_boundaries": 4665865,
+    "boundary_jaccard": 0.9284457257428079,
+    "marginal_ratio_percentage_points": 0.00930672796132237
+  },
+  {
+    "policy": "8n",
+    "n": 384,
+    "h": 3072,
+    "mean_bytes": 512.883570308549,
+    "deduplication_ratio": 0.5004010181583036,
+    "median_MB_s": 656.6309513109575,
+    "internal_boundaries": 4838545,
+    "previous_policy": "4n",
+    "common_internal_boundaries": 4837176,
+    "boundary_jaccard": 0.9994425474712771,
+    "marginal_ratio_percentage_points": 0.00025829971047608424
+  },
+  {
+    "policy": "16n",
+    "n": 384,
+    "h": 6144,
+    "mean_bytes": 512.883570308549,
+    "deduplication_ratio": 0.5004010181583036,
+    "median_MB_s": 656.6971302807164,
+    "internal_boundaries": 4838545,
+    "previous_policy": "8n",
+    "common_internal_boundaries": 4838545,
+    "boundary_jaccard": 1.0,
+    "marginal_ratio_percentage_points": 0.0
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "report_source_sha256": "d1499cd48d97c506cef3e41421b25932ac358aec0d61293a54b06c239d013c21",
+  "results": {
+    "vmdk-512": "a6dd88028f403cd5681f3f57ebb146a4570841fe99ea13331b994d4cb4e447eb",
+    "source-deadline-8192": "fbf099c66ae1704a3b35c73bc1f8124073384a43bfe9dbdd729c1d94fb7873a0"
+  }
+}

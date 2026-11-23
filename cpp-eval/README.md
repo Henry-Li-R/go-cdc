@@ -1,5 +1,22 @@
 # Native C++ evaluation
 
+The [2026-11-23 remote protocol](REMOTE.md) uses both full existing workloads,
+reference RepMax, seven targets, separate source calibration/held-out audits,
+six horizons and an untuned paper-mean row. A key goal is reproduction of the
+bundled RepMax paper, with explicit comparability limits. `remote.py` runs the
+matrix on a prepared host; `report.py` creates figures only from passing full
+independent/Go audits. The frozen local pilot below retains its original scope.
+The figure generator additionally requires Matplotlib; evaluation and auditing
+continue to use Python's standard library.
+
+The [completed CloudLab deadline pilot](results/cloudlab-2026-11-23/REPORT.md)
+contains audited full-corpus quality at VMDK target 512 B and frozen nominal
+8 KiB Linux settings. The planned seven-target matrix did not finish; Linux
+settings were not recalibrated and its timings use recorded samples. Its page 3
+throughput chart uses algorithm bars with five-repeat min–max error bars.
+Additional configuration sweeps and the revised CDF presentation are recorded
+in [the next-run feedback](EXPERIMENTS.md#feedback-for-the-next-cloudlab-run--2026-11-23).
+
 New algorithm performance evaluations run in C++17, the language of the
 DedupBench integration target. Go supplies correctness oracles only. Existing
 Go pilots under `docs/` remain historical results with their original timing

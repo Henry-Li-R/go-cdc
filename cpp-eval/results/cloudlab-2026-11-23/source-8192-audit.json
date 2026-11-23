@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "results_sha256": "fbf099c66ae1704a3b35c73bc1f8124073384a43bfe9dbdd729c1d94fb7873a0",
+  "rows": 9,
+  "repeats": 5,
+  "mean_matches": 4,
+  "selected_go_cases": 16,
+  "selected_go_oracles_sha256": "2de763bb45db0c551d9a38777b1730f40d479f5205b95c67f95624b924e88426",
+  "source_sha256": "7750abff42f9a25a9e7ad1d65fd3f2e48bbf498f59dedcddff201eb92bfc8879",
+  "oracle_source_sha256": "27fff23a701bd69a9c8f251238d5099640cfd3c695a28a93dae115f4df6a0900",
+  "go_version": "go version go1.27.3 linux/amd64"
+}
