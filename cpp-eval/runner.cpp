@@ -194,6 +194,22 @@ int main(int argc,char** argv) {
             for (auto size:cuts) write64(std::cout,static_cast<std::uint64_t>(size));
             if (!std::cout) throw std::runtime_error("Output failed");
         }
+        else if (mode=="count") {
+            // Calibration needs counts, not millions of serialized lengths.
+            // Use the resident view also exercised by the timed digest checks.
+            Index offset=0;
+            std::uint64_t count=0,digest=0;
+            method->reset();
+            while (offset<static_cast<Index>(data.size())) {
+                const auto available=std::min(peek,static_cast<Index>(data.size())-offset);
+                const auto size=method->next(data.data()+offset,available,static_cast<Index>(data.size())-offset<=peek);
+                if (size<=0 || size>available || (rep && (size>=2*n || (data.size()>=static_cast<std::size_t>(n) && size<n))))
+                    throw std::logic_error("Invalid calibration cut");
+                offset+=size; ++count;
+                digest=digest*0x100000001b3ULL+static_cast<std::uint64_t>(offset);
+            }
+            std::cout<<"{\"bytes\":"<<data.size()<<",\"chunks\":"<<count<<",\"boundary_digest\":"<<digest<<"}\n";
+        }
 #ifdef WITH_DEDUPBENCH
         else if (mode=="native-stream") {
             auto* native=dynamic_cast<Native*>(method.get());

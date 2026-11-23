@@ -8,7 +8,7 @@ import random
 import subprocess
 
 from build import HERE, build, sha
-from evaluate import command, config, cuts, check_lengths, unpack
+from evaluate import command, config, cuts, check_lengths, unpack, boundary_digest
 
 
 def main():
@@ -38,6 +38,9 @@ def main():
                 path = sample["path"]
                 actual = cuts(binary, c, path, block=7)
                 check_lengths(actual, sample["size"], c)
+                counted = json.loads(subprocess.check_output(command(binary, "count", c, path), text=True))
+                if counted != {"bytes": sample["size"], "chunks": len(actual), "boundary_digest": boundary_digest(actual)}:
+                    raise RuntimeError("Resident calibration count differs from buffered native cuts")
                 shipped = unpack(subprocess.check_output(command(binary, "native-stream", c, path)))
                 if actual != shipped:
                     raise RuntimeError(f"Harness/native stream mismatch: {algorithm}, {path}")

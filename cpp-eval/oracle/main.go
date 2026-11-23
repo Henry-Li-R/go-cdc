@@ -10,6 +10,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"hash"
 	"io"
 	"os"
 	"regexp"
@@ -19,12 +20,13 @@ import (
 )
 
 type request struct {
-	Path   string  `json:"path"`
-	N      int     `json:"n"`
-	H      int     `json:"h"`
-	Seed   *string `json:"seed"`
-	Buffer int     `json:"buffer"`
-	Block  int     `json:"block"`
+	Path        string  `json:"path"`
+	N           int     `json:"n"`
+	H           int     `json:"h"`
+	Seed        *string `json:"seed"`
+	Buffer      int     `json:"buffer"`
+	Block       int     `json:"block"`
+	SummaryOnly bool    `json:"summary_only,omitempty"`
 }
 
 type shortReader struct {
@@ -37,11 +39,14 @@ func (r shortReader) Read(p []byte) (int, error) {
 }
 
 type response struct {
-	Request request  `json:"request"`
-	SHA256  string   `json:"sha256"`
-	Gear    []string `json:"gear"`
-	Lengths []int    `json:"lengths"`
-	Hashes  []string `json:"chunk_sha256"`
+	Request            request  `json:"request"`
+	SHA256             string   `json:"sha256"`
+	Gear               []string `json:"gear"`
+	Lengths            []int    `json:"lengths"`
+	Hashes             []string `json:"chunk_sha256"`
+	LengthsSHA256      string   `json:"lengths_sha256,omitempty"`
+	FingerprintsSHA256 string   `json:"fingerprints_sha256,omitempty"`
+	Chunks             int      `json:"chunks,omitempty"`
 }
 
 func generate(q request) response {
@@ -98,6 +103,10 @@ func generate(q request) response {
 	}
 	var expected []int
 	for implementation, constructor := range constructors {
+		var lengthsHash, fingerprintsHash hash.Hash
+		if q.SummaryOnly {
+			lengthsHash, fingerprintsHash = sha256.New(), sha256.New()
+		}
 		var input io.Reader = bytes.NewReader(data)
 		if q.Block > 0 {
 			input = shortReader{bytes.NewReader(data), q.Block}
@@ -117,7 +126,13 @@ func generate(q request) response {
 				panic("Independent Go reconstruction/bounds check failed")
 			}
 			lengths = append(lengths, len(chunk))
-			if implementation == 0 {
+			if q.SummaryOnly {
+				var encoded [8]byte
+				binary.LittleEndian.PutUint64(encoded[:], uint64(len(chunk)))
+				lengthsHash.Write(encoded[:])
+				chunkHash := sha256.Sum256(chunk)
+				fmt.Fprintf(fingerprintsHash, "%x,%d\n", chunkHash, len(chunk))
+			} else if implementation == 0 {
 				hash := sha256.Sum256(chunk)
 				r.Hashes = append(r.Hashes, hex.EncodeToString(hash[:]))
 			}
@@ -128,11 +143,20 @@ func generate(q request) response {
 		}
 		if implementation == 0 {
 			expected = lengths
+			if q.SummaryOnly {
+				r.LengthsSHA256 = hex.EncodeToString(lengthsHash.Sum(nil))
+				r.FingerprintsSHA256 = hex.EncodeToString(fingerprintsHash.Sum(nil))
+				r.Chunks = len(lengths)
+			}
 		} else if !equal(expected, lengths) {
 			panic("Go simple/optimized disagree")
+		} else if q.SummaryOnly && (r.LengthsSHA256 != hex.EncodeToString(lengthsHash.Sum(nil)) || r.FingerprintsSHA256 != hex.EncodeToString(fingerprintsHash.Sum(nil))) {
+			panic("Go simple/optimized summary hashes disagree")
 		}
 	}
-	r.Lengths = expected
+	if !q.SummaryOnly {
+		r.Lengths = expected
+	}
 	return r
 }
 
