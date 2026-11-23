@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "dataset": "CODE",
+  "representation": "Official uncompressed Linux release tars, publisher metadata preserved",
+  "scope": "Related four-release Linux-only subset; needs other source projects before broad CODE claims",
+  "source": "https://cdn.kernel.org/pub/linux/kernel/v6.x/",
+  "families": [
+    "Linux"
+  ],
+  "source_manifest": "../../artifacts/cloudlab-2026-11-23/remote-kit/original-source-history.json",
+  "source_manifest_sha256": "c02f7001a446fa247585760bc05cbe3a0c2bdfed2f71d2f59f057535f698933e",
+  "calibration_indices": [
+    0,
+    1
+  ],
+  "selection": "Predeclared file selection; counts-only calibration, no evaluation-quality tuning",
+  "inputs": [
+    {
+      "dataset": "history",
+      "name": "linux-6.6.102.tar",
+      "path": "../../../docs/meeting-eval/data/tars/linux-6.6.102.tar",
+      "size_bytes": 1421946880,
+      "sha256": "f583840d3c6ef985d4c07a80d0558d942c6dd59e45e5bf5f45baf6d3fda00468"
+    },
+    {
+      "dataset": "history",
+      "name": "linux-6.6.103.tar",
+      "path": "../../../docs/meeting-eval/data/tars/linux-6.6.103.tar",
+      "size_bytes": 1422039040,
+      "sha256": "5e4bcbeb9a98825499cea555bf006af45057351f1b7383a2c2b082ef09e635da"
+    }
+  ],
+  "calibration_inputs": [
+    {
+      "dataset": "history",
+      "name": "linux-6.6.100.tar",
+      "path": "../../../docs/meeting-eval/data/tars/linux-6.6.100.tar",
+      "size_bytes": 1421895680,
+      "sha256": "7957eaf2fc29466f80c143bb0c9e5ce307f552246b4b0a88cf55950b58767b3c"
+    },
+    {
+      "dataset": "history",
+      "name": "linux-6.6.101.tar",
+      "path": "../../../docs/meeting-eval/data/tars/linux-6.6.101.tar",
+      "size_bytes": 1421905920,
+      "sha256": "7de510dfcce3c49d80dbf2c41d5f2e89987013989b1ce27e8d8a1616672f6bda"
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 # Native C++ evaluation
 
+For the next reservation, use [NEXT_SESSION.md](NEXT_SESSION.md),
+[the four-workload plan](preparation/session-plan.json) and `session.py`.
+The plan includes bounded, resumable configuration jobs, MaxCDC, fixed policy
+calibration, optional SQLite quality indexing, and independent audits. LNX/WEB
+inputs and actual-host runtime pilots are still missing; preparation is not a
+completed four-workload comparison. See the additional
+[historical native-window limitation](INTERPRETATION-NOTES.md) before interpreting
+the archived pilot.
+
 The [2026-11-23 remote protocol](REMOTE.md) uses both full existing workloads,
 reference RepMax, seven targets, separate source calibration/held-out audits,
 six horizons and an untuned paper-mean row. A key goal is reproduction of the
@@ -49,9 +58,11 @@ Neither C++ implementation ports synchronization or parallel partitioning.
 The native build links actual DedupBench AE-Max, RAM, FastCDC and Rabin source
 files, using `simd_mode=none`. This is the baseline set in DedupBench's existing
 VM runner. Fixed-size chunks and whole-file dedup are separate controls. The
-other registered DedupBench methods (Gear, MAXP, CRC, SeqCDC, TTTD) and Go
-MaxCDC/RepLexCDC remain candidates for a later expanded study; MAXP is not
-MaxCDC.
+other registered DedupBench methods (Gear, MAXP, CRC, SeqCDC, TTTD) and
+RepLexCDC remain candidates for a later expanded study; MAXP is not MaxCDC.
+The new `maxcdc.hpp` scalar reference is available as `maxcdc-reference`, tested
+against both existing Go MaxCDC implementations. It is included in the new
+session plan and not retroactively added to frozen pilot results.
 
 Native FastCDC keeps its shipped Gear table, masks and cut conventions. It is
 not expected to reproduce Go FastCDC. These are comparisons of named C++
@@ -127,11 +138,13 @@ not claim to have verified full-source content in prefix mode. It neither
 converts nor decompresses packaged VMDKs. Six prefixes are not the six complete
 VMs and are not representative evidence of whole-workload dedup quality.
 
-Use `--prefix-bytes 0` for full files. This resident harness loads one file into
-memory at a time in C++; its Python quality pass also loads a whole file. Budget
-RAM for the largest file, cut lists, JSON metadata and the exact dedup map.
-The default index cap is 1,000,000 unique `(SHA256,length)` entries and aborts on
-overflow; it is not a disk-backed index or a bounded-memory streaming runner.
+Use `--prefix-bytes 0` for full files and `--reuse-inputs` to avoid copying them.
+C++ and Go oracles load one full file; Python quality maps one file and retains
+its cut list. Budget RAM for those structures and metadata. The default memory
+index is capped at 1,000,000 unique `(SHA256,length)` entries and aborts on
+overflow. New runs can select `--index-backend sqlite --max-index-entries 0`
+with an explicit `--max-index-bytes` cap. This puts the untimed dedup index on
+disk, but does not make native chunking a bounded-memory streaming runner.
 Do not use it for files larger than machine memory. The existing Go streaming
 runner is preserved but does not supply native C++ performance measurements.
 
@@ -142,12 +155,15 @@ for all four horizons. Whole-file reuse uses the same measured input bytes and
 is reported separately. No synthetic workload is used to support quality claims.
 
 The default common observed-mean target is 8,192 bytes, audited within 1% on the
-measured corpus. All tuning trials/counts are retained. A nominal-parameter
-search is followed, where needed, by explicit minimum-size refinement for native
-FastCDC/Rabin, holding their selected average/mask and maximum fixed. Search is
+measured corpus. All tuning trials/counts are retained. New runs default to
+`--calibration-policy fixed-family`, tuning the nominal scale without changing
+bound ratios or normalization. The historical minimum-size refinement for
+FastCDC/Rabin is now explicit opt-in with `--calibration-policy minimum-refinement`;
+it is excluded from the primary new session plan. Search is
 heuristic and may miss a feasible setting. Rows failing the audit are excluded
 from matched-mean conclusions. This calibration is descriptive on the same
-corpus; a later study must calibrate on separate files and audit held-out means.
+corpus unless `--calibration-manifest` supplies separate files; the new session
+always uses separate files and audits held-out means.
 Fixed-minimum sweep rows are reported separately and are not mean matched.
 
 The untimed quality pass saves every chunk length and SHA-256, population size

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "date": "2026-11-23",
+  "scope": "Local preparation validation only; no new CloudLab experiment or real-workload quality claim",
+  "tooling_commit": "2ba6fc6255116253b300e3f2a04b2a2a82b2ffa9",
+  "sources": {
+    "cpp-eval/build.py": "809fc74a87e040966a6160a3be8e499d11f1fea3900718eac32ea23b17dd9f66",
+    "cpp-eval/collect.py": "641c562ec7f3d2a583bdb42fa3c541b7ff48c5c4a0043e0aa41f65df9687b4c4",
+    "cpp-eval/audit.py": "2ee3081fc08652b5dead904e5866eddc341a7be8dcd98b51684a939266fc474c",
+    "cpp-eval/remote.py": "2d18c425bb249bfbe95d8bf05b3f07ce2aa555e3d791d635156d1df713aff36e",
+    "cpp-eval/prepare_manifest.py": "9f4d9dd85efe79ad9fad5acb7d491a5d36d0fa28850afb726b52d9cfc41e01d9",
+    "cpp-eval/session.py": "96bd527af8ac82ac4b5eca063f1c1892b75a729d34ca1b6b57f205d31dfbff00",
+    "cpp-eval/verify_export.py": "728ae8ce189572b03e6c71040c4ebd0c37f067ca1d1551a92702890c72519066",
+    "cpp-eval/storage.py": "933b58579e76644081d5b68d2668f1a8b44cbcddbf4a7091e3a9ca96bf694703",
+    "cpp-eval/deadline_report.py": "ee5d96abb6d14ab7be0c1d530ef88b9bad4e0eed0ae43bddf0149240b4476193",
+    "cpp-eval/test_preparation.py": "45e567a19fdde3c55525bf9131acbbb737cc2211749c6b0cc1ad5d225b9c65af",
+    "cpp-eval/evaluate.py": "56febe218c06cf344229a48f9fdcadccf26089e5f8731994ae3a2b43e1893c41",
+    "cpp-eval/deadline.py": "5594d3569f1003cf9e0549d165d0a29a1d3053195df687a455c6478f06431acb",
+    "cpp-eval/verify.py": "9b67d807cb92b33c56740f8ed5dced4c09912e1f32bcfb0d8b8fe1d3d618485b",
+    "cpp-eval/session_report.py": "64e742c1b0e5128171ffb83745e22fce07fea041624978b34edc84cf5152a939",
+    "cpp-eval/policies.py": "4773c3e18671bebe41f958eabbb22c1547bcf273bc16cd5655201bd1cd798fbd",
+    "cpp-eval/test_native.py": "c75db3d267b1d399f8d5ef332f0569d887ee2b5f955a42e125ea4caef649eb50",
+    "cpp-eval/report.py": "ac43fcef8137228bd42e8538971935d6f181a8c9282b63eacfec4ed4fac0b811",
+    "cpp-eval/work.hpp": "0187c5f9621647b25faf4534e94228c0155c14b3fa7d267243de275383db9937",
+    "cpp-eval/repmax.hpp": "f9fa746aee91261970b1433f1fe3851524f166d469b3897dcc8fab2459f1db38",
+    "cpp-eval/maxcdc.hpp": "6e78095d3e6ced0802f3c16a44681b36d6c3abb1bd8de13b86cd780c7b72c15b",
+    "cpp-eval/runner.cpp": "9323a18f460c995b3d25f2f3729a4817218836ec24469672ab4b2abbfc54bdbf",
+    "cpp-eval/oracle/main.go": "588946b70ed33845f0a4f2bf7010ebd15940d41f0b948365dfd21e05f85815f3"
+  },
+  "go_checks": [
+    "go test ./...: PASS",
+    "go vet ./...: PASS"
+  ],
+  "repmax": {
+    "cases": 2933,
+    "build_modes": [
+      {
+        "sanitize": false,
+        "unsigned_char": false
+      },
+      {
+        "sanitize": false,
+        "unsigned_char": true
+      },
+      {
+        "sanitize": true,
+        "unsigned_char": false
+      }
+    ],
+    "summary_sha256": "383d5edf00b92fd204b40224ddf97fe62be8cd10ab79ad66d375b6ce17d9e5d7"
+  },
+  "native": {
+    "cases_per_build": [
+      304,
+      304,
+      304
+    ],
+    "summary_sha256": "6264e5d66f0424f2b9a492b6ed74abd181eb66702249fee768ed5a16e43a4240"
+  },
+  "preparation": {
+    "tests": 14,
+    "passed": true,
+    "skipped": 0,
+    "proof_sha256": "1cc516c6726941a72489ec3c6fab549e9d5dddf88701ea5e866f6ba2493b958e",
+    "notes": "Includes MaxCDC parity against both Go ports in three compiler modes, policy caps, fixed-family calibration, disk index caps, deadlines/process cleanup and safe resume"
+  },
+  "synthetic_smoke": {
+    "audited_jobs": 19,
+    "report_render_pass": true,
+    "raw_evidence_reverified": true,
+    "scope": "Synthetic tooling fixtures only; not real workload or paper evidence"
+  },
+  "readiness": {
+    "ready": false,
+    "issues": [
+      "LNX: no dataset manifest supplied",
+      "WEB: no dataset manifest supplied",
+      "No measured pilot evidence; runtime/RSS/export budget is unproven"
+    ],
+    "warnings": [
+      "CODE currently covers one source project; report this narrower scope"
+    ],
+    "minimum_jobs": 84,
+    "all_jobs": 316
+  },
+  "artifacts": "Ignored cpp-eval/artifacts/next-session-preflight; preserve separately. Rebuild and validate on the target host; this is not host timing evidence."
+}

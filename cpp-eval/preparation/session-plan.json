@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "purpose": "Algorithm comparison; collaborator plots are unverified references",
+  "datasets": {
+    "CODE": {
+      "manifest": "../manifests/next-session/code.json"
+    },
+    "DEB": {
+      "manifest": "../manifests/next-session/deb.json"
+    },
+    "LNX": {
+      "manifest": null
+    },
+    "WEB": {
+      "manifest": null
+    }
+  },
+  "targets": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+  ],
+  "minimum_targets": [
+    512,
+    8192,
+    32768
+  ],
+  "methods": [
+    {
+      "id": "repmax-h8",
+      "algorithm": "repmax",
+      "horizon": "8n"
+    },
+    {
+      "id": "maxcdc-r2p5",
+      "algorithm": "maxcdc-reference",
+      "maxcdc_ratio": 2.5
+    },
+    {
+      "id": "ae",
+      "algorithm": "native-ae"
+    },
+    {
+      "id": "ram",
+      "algorithm": "native-ram"
+    },
+    {
+      "id": "fastcdc",
+      "algorithm": "native-fastcdc"
+    },
+    {
+      "id": "rabin",
+      "algorithm": "native-rabin"
+    },
+    {
+      "id": "fixed",
+      "algorithm": "fixed"
+    }
+  ],
+  "repeats": 5,
+  "mean_tolerance": 0.01,
+  "max_calibration_trials": 24,
+  "rolling_hash_work": true,
+  "job_order_seed": 20261123,
+  "validation": {
+    "repmax": "../artifacts/next-session-preflight/repmax/summary.json",
+    "native": "../artifacts/next-session-preflight/native/summary.json",
+    "preparation": "../artifacts/next-session-preflight/preparation-complete.json"
+  },
+  "index_backend": "sqlite",
+  "max_index_entries": 0,
+  "max_index_bytes": 8589934592,
+  "limits": {
+    "window_seconds": 21600,
+    "reserve_seconds": 5400,
+    "setup_seconds": 1800,
+    "job_timeout_seconds": 120,
+    "pilot_slowdown_factor": 2.0,
+    "ram_bytes": 103079215104,
+    "free_disk_bytes": 107374182400,
+    "refill_check_bytes": 1048576
+  },
+  "diagnostics": [
+    {
+      "id": "horizon",
+      "datasets": [
+        "CODE",
+        "DEB"
+      ],
+      "targets": [
+        2048,
+        8192
+      ],
+      "methods": [
+        {
+          "id": "h-zero",
+          "algorithm": "repmax",
+          "horizon": "zero"
+        },
+        {
+          "id": "h-n",
+          "algorithm": "repmax",
+          "horizon": "n"
+        },
+        {
+          "id": "h-sync",
+          "algorithm": "repmax",
+          "horizon": "sync"
+        },
+        {
+          "id": "h-4n",
+          "algorithm": "repmax",
+          "horizon": "4n"
+        },
+        {
+          "id": "h-8n",
+          "algorithm": "repmax",
+          "horizon": "8n"
+        },
+        {
+          "id": "h-16n",
+          "algorithm": "repmax",
+          "horizon": "16n"
+        }
+      ]
+    },
+    {
+      "id": "fixed-minimum-horizon",
+      "datasets": [
+        "CODE",
+        "DEB"
+      ],
+      "targets": [
+        2048,
+        8192
+      ],
+      "methods": [
+        {
+          "id": "h-zero",
+          "algorithm": "repmax",
+          "horizon": "zero",
+          "fixed_minimum_only": true
+        },
+        {
+          "id": "h-n",
+          "algorithm": "repmax",
+          "horizon": "n",
+          "fixed_minimum_only": true
+        },
+        {
+          "id": "h-sync",
+          "algorithm": "repmax",
+          "horizon": "sync",
+          "fixed_minimum_only": true
+        },
+        {
+          "id": "h-4n",
+          "algorithm": "repmax",
+          "horizon": "4n",
+          "fixed_minimum_only": true
+        },
+        {
+          "id": "h-8n",
+          "algorithm": "repmax",
+          "horizon": "8n",
+          "fixed_minimum_only": true
+        },
+        {
+          "id": "h-16n",
+          "algorithm": "repmax",
+          "horizon": "16n",
+          "fixed_minimum_only": true
+        }
+      ]
+    },
+    {
+      "id": "max-ratio",
+      "datasets": [
+        "CODE",
+        "DEB"
+      ],
+      "targets": [
+        2048,
+        8192
+      ],
+      "methods": [
+        {
+          "id": "r1",
+          "algorithm": "maxcdc-reference",
+          "maxcdc_ratio": 1
+        },
+        {
+          "id": "r1p5",
+          "algorithm": "maxcdc-reference",
+          "maxcdc_ratio": 1.5
+        },
+        {
+          "id": "r2",
+          "algorithm": "maxcdc-reference",
+          "maxcdc_ratio": 2
+        },
+        {
+          "id": "r2p5",
+          "algorithm": "maxcdc-reference",
+          "maxcdc_ratio": 2.5
+        },
+        {
+          "id": "r3",
+          "algorithm": "maxcdc-reference",
+          "maxcdc_ratio": 3
+        },
+        {
+          "id": "r4",
+          "algorithm": "maxcdc-reference",
+          "maxcdc_ratio": 4
+        },
+        {
+          "id": "r8",
+          "algorithm": "maxcdc-reference",
+          "maxcdc_ratio": 8
+        },
+        {
+          "id": "r16",
+          "algorithm": "maxcdc-reference",
+          "maxcdc_ratio": 16
+        }
+      ]
+    },
+    {
+      "id": "fastcdc-policy",
+      "datasets": [
+        "CODE",
+        "DEB"
+      ],
+      "targets": [
+        2048,
+        8192
+      ],
+      "methods": [
+        {
+          "id": "native",
+          "algorithm": "native-fastcdc",
+          "native_profile": "native"
+        },
+        {
+          "id": "paper-fastcdc",
+          "algorithm": "native-fastcdc",
+          "native_profile": "paper-fastcdc"
+        }
+      ]
+    },
+    {
+      "id": "repmax-implementation",
+      "datasets": [
+        "CODE",
+        "DEB",
+        "LNX",
+        "WEB"
+      ],
+      "targets": [
+        8192
+      ],
+      "methods": [
+        {
+          "id": "both",
+          "algorithm": "repmax",
+          "horizon": "8n",
+          "implementation": "both"
+        }
+      ]
+    },
+    {
+      "id": "untuned-mean",
+      "datasets": [
+        "CODE",
+        "DEB",
+        "LNX",
+        "WEB"
+      ],
+      "targets": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768
+      ],
+      "methods": [
+        {
+          "id": "parking",
+          "algorithm": "repmax",
+          "horizon": "8n",
+          "paper_prediction": true
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Stage data/adapters before the reservation; pilot on the actual host before admitting the main matrix.",
+    "paper-fastcdc aligns normalization/bounds, not native Gear/mask conventions.",
+    "The minimum package is planned coverage, not a completion guarantee."
+  ],
+  "early_configuration_jobs": [
+    "CODE-8192-horizon-h-n",
+    "CODE-8192-max-ratio-r1",
+    "CODE-8192-fastcdc-policy-paper-fastcdc",
+    "CODE-8192-fixed-minimum-horizon-h-n",
+    "CODE-8192-fixed-minimum-horizon-h-8n",
+    "DEB-8192-horizon-h-n",
+    "DEB-8192-max-ratio-r1",
+    "DEB-8192-fastcdc-policy-paper-fastcdc",
+    "DEB-8192-fixed-minimum-horizon-h-n",
+    "DEB-8192-fixed-minimum-horizon-h-8n"
+  ]
+}
