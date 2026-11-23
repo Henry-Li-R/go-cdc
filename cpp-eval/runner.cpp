@@ -1,4 +1,5 @@
 #include "repmax.hpp"
+#include "maxcdc.hpp"
 #include <chrono>
 #include <cstring>
 #include <fstream>
@@ -57,6 +58,12 @@ struct Fixed final:Method {
     void reset() override {}
     Index next(const std::uint8_t*,Index s,bool) override { return std::min(size,s); }
 };
+struct MaxPort final:Method {
+    MaxReference implementation;
+    MaxPort(Index n,Index maximum,const Gear& gear):implementation(n,maximum,gear) {}
+    void reset() override { implementation.reset(); }
+    Index next(const std::uint8_t* d,Index s,bool eof) override { return implementation.next(d,s,eof); }
+};
 #ifdef WITH_DEDUPBENCH
 struct Native final:Method {
     std::string algorithm,config_path;
@@ -81,6 +88,7 @@ struct Native final:Method {
 std::unique_ptr<Method> make_method(const std::string& algorithm,Index n,Index h,const Gear& gear,const std::string& config) {
     if (algorithm=="repmax-reference") return std::make_unique<Port<Reference>>(RepMaxParameters(n,h),gear);
     if (algorithm=="repmax-optimized") return std::make_unique<Port<Optimized>>(RepMaxParameters(n,h),gear);
+    if (algorithm=="maxcdc-reference") return std::make_unique<MaxPort>(n,h,gear);
     if (algorithm=="fixed") return std::make_unique<Fixed>(n);
 #ifdef WITH_DEDUPBENCH
     if (algorithm.rfind("native-",0)==0) return std::make_unique<Native>(algorithm,config);
@@ -103,7 +111,10 @@ template<class M> std::vector<Index> buffered(M& method,const std::vector<std::u
             std::memcpy(buffer.data()+available,data.data()+loaded,static_cast<std::size_t>(count));
             loaded+=count; available+=count;
         }
-        const Index length=method.next(buffer.data(),available,loaded==static_cast<Index>(data.size()));
+        // Physical capacity/short reads must not change the algorithm's logical
+        // search interval or masquerade as EOF before that interval is full.
+        const Index view=std::min(available,peek);
+        const Index length=method.next(buffer.data(),view,loaded==static_cast<Index>(data.size()) && available<=peek);
         if (!available) { if (length) throw std::logic_error("Nonempty cut at EOF"); break; }
         if (length<=0 || length>available || length>peek) throw std::logic_error("Invalid emitted length");
         if (std::memcmp(buffer.data(),data.data()+consumed,static_cast<std::size_t>(length))) throw std::logic_error("Reconstruction failed");
@@ -182,8 +193,10 @@ int main(int argc,char** argv) {
         if (peek<=0 || capacity<peek || block<=0 || repeats<=0) throw std::invalid_argument("Invalid runner parameters");
         const bool rep=algorithm.rfind("repmax-",0)==0;
         Gear gear{};
-        if (rep) {
-            if (peek!=RepMaxParameters(n,h).peek) throw std::invalid_argument("RepMax peek must equal 2*n+h");
+        if (rep || algorithm=="maxcdc-reference") {
+            if (rep && peek!=RepMaxParameters(n,h).peek) throw std::invalid_argument("RepMax peek must equal 2*n+h");
+            if (!rep && (h<n || h>std::numeric_limits<Index>::max()-n || peek!=n+h))
+                throw std::invalid_argument("MaxCDC peek must equal minimum+maximum");
             std::ifstream table(argv[5],std::ios::binary); gear=read_gear(table);
             if (table.peek()!=std::char_traits<char>::eof()) throw std::invalid_argument("Oversized Gear table");
         }
@@ -194,7 +207,12 @@ int main(int argc,char** argv) {
             for (auto size:cuts) write64(std::cout,static_cast<std::uint64_t>(size));
             if (!std::cout) throw std::runtime_error("Output failed");
         }
-        else if (mode=="count") {
+        else if (mode=="count" || mode=="work") {
+#ifdef CDC_COUNT_WORK
+            if (mode=="work") work::begin(data.data(),data.size());
+#else
+            if (mode=="work") throw std::invalid_argument("Work mode requires an instrumented build");
+#endif
             // Calibration needs counts, not millions of serialized lengths.
             // Use the resident view also exercised by the timed digest checks.
             Index offset=0;
@@ -208,7 +226,14 @@ int main(int argc,char** argv) {
                 offset+=size; ++count;
                 digest=digest*0x100000001b3ULL+static_cast<std::uint64_t>(offset);
             }
-            std::cout<<"{\"bytes\":"<<data.size()<<",\"chunks\":"<<count<<",\"boundary_digest\":"<<digest<<"}\n";
+            std::cout<<"{\"bytes\":"<<data.size()<<",\"chunks\":"<<count<<",\"boundary_digest\":"<<digest;
+#ifdef CDC_COUNT_WORK
+            if (mode=="work") {
+                std::cout<<",\"hash_input_updates\":"<<work::updates<<",\"hash_covered_bytes\":"<<work::covered;
+                work::active=false;
+            }
+#endif
+            std::cout<<"}\n";
         }
 #ifdef WITH_DEDUPBENCH
         else if (mode=="native-stream") {
@@ -228,6 +253,9 @@ int main(int argc,char** argv) {
         }
 #endif
         else if (mode=="bench") {
+#ifdef CDC_COUNT_WORK
+            throw std::invalid_argument("Never time an instrumented build");
+#endif
             std::uint64_t expected_digest=0,expected_count=0;
             for (Index repeat=-1;repeat<repeats;++repeat) { // One untimed warmup.
                 double accumulated=0;

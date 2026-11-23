@@ -8,6 +8,7 @@
 #include <limits>
 #include <stdexcept>
 #include <vector>
+#include "work.hpp"
 
 namespace evaluation {
 using Index = std::ptrdiff_t; // Reverse loops and offset - n must remain signed.
@@ -35,11 +36,12 @@ public:
         if (end < 2*p.n) return end;
         end -= p.n; // Reserve a full minimum-sized tail, including at EOF.
         std::uint64_t initial = 0;
-        for (Index i = p.n-64; i < p.n; ++i) initial = (initial << 1) + gear[d[i]];
+        for (Index i = p.n-64; i < p.n; ++i) { CDC_HASH_INPUT(d+i); initial = (initial << 1) + gear[d[i]]; }
         for (;;) {
             auto hash = initial, best = initial;
             Index cut = 0;
             for (Index i = 0; i < end-p.n && i < cut+p.n; ++i) {
+                CDC_HASH_INPUT(d+p.n+i);
                 hash = (hash << 1) + gear[d[p.n+i]];
                 if (best < hash) { best = hash; cut = i+1; }
             }
@@ -64,11 +66,12 @@ class Optimized {
         // Preserve Go's eight-byte unroll to avoid presenting a scalar port as
         // equivalent optimization effort. All arithmetic wraps at 64 bits.
         for (; i+8 <= length; i += 8) {
+            CDC_HASH_INPUT(d+i);
             const auto base = hash;
             auto s = gear[d[i]];
             auto h = (base << 1) + s;
             if (best < h) { best=h; incomplete.push_back(current+i+1); }
-#define REP_STEP(K) s=(s<<1)+gear[d[i+K-1]]; h=(base<<K)+s; \
+#define REP_STEP(K) CDC_HASH_INPUT(d+i+K-1); s=(s<<1)+gear[d[i+K-1]]; h=(base<<K)+s; \
             if (best<h) { best=h; incomplete.push_back(current+i+K); }
             REP_STEP(2) REP_STEP(3) REP_STEP(4) REP_STEP(5)
             REP_STEP(6) REP_STEP(7) REP_STEP(8)
@@ -76,6 +79,7 @@ class Optimized {
             hash=h;
         }
         for (; i<length; ++i) {
+            CDC_HASH_INPUT(d+i);
             hash=(hash<<1)+gear[d[i]];
             if (best<hash) { best=hash; incomplete.push_back(current+i+1); }
         }
@@ -104,7 +108,7 @@ public:
             hash=current_hash; best=best_hash;
         } else {
             incomplete.assign(1,0);
-            for (Index i=p.n-64;i<p.n;++i) hash=(hash<<1)+gear[d[i]];
+            for (Index i=p.n-64;i<p.n;++i) { CDC_HASH_INPUT(d+i); hash=(hash<<1)+gear[d[i]]; }
             best=hash;
         }
         Index pos=p.n+current;
@@ -127,7 +131,7 @@ public:
                 complete.push_back(p.n+next);
                 std::reverse(complete.begin()+previous,complete.end());
                 incomplete.resize(1); current=0;
-                hash=(hash<<1)+gear[d[pos+length]]; best=hash;
+                CDC_HASH_INPUT(d+pos+length); hash=(hash<<1)+gear[d[pos+length]]; best=hash;
                 pos+=length+1;
             } else { current+=length; pos+=length; }
         }
@@ -157,9 +161,10 @@ public:
                         // a scratch vector only on this uncommon path.
                         std::vector<Index> rebuilt{0};
                         std::uint64_t rh=0;
-                        for (Index i=p.n-64;i<p.n;++i) rh=(rh<<1)+gear[d[first+i]];
+                        for (Index i=p.n-64;i<p.n;++i) { CDC_HASH_INPUT(d+first+i); rh=(rh<<1)+gear[d[first+i]]; }
                         auto rb=rh;
                         for (Index i=0;i<offset-1;++i) {
+                            CDC_HASH_INPUT(d+first+p.n+i);
                             rh=(rh<<1)+gear[d[first+p.n+i]];
                             if (rb<rh) { rb=rh; rebuilt.push_back(i+1); }
                         }

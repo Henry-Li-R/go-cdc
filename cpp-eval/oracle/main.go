@@ -20,6 +20,8 @@ import (
 )
 
 type request struct {
+	Algorithm   string  `json:"algorithm,omitempty"`
+	MaxSize     int     `json:"maximum,omitempty"`
 	Path        string  `json:"path"`
 	N           int     `json:"n"`
 	H           int     `json:"h"`
@@ -54,6 +56,15 @@ func generate(q request) response {
 		panic("Invalid n/h")
 	}
 	peek := 2*q.N + q.H
+	if q.Algorithm != "" && q.Algorithm != "repmax" && q.Algorithm != "maxcdc" {
+		panic("Unknown oracle algorithm")
+	}
+	if q.Algorithm == "maxcdc" {
+		if q.MaxSize < q.N || q.MaxSize > int(^uint(0)>>1)-q.N {
+			panic("Invalid MaxCDC maximum")
+		}
+		peek = q.N + q.MaxSize
+	}
 	if q.Buffer == 0 {
 		q.Buffer = peek
 	}
@@ -101,6 +112,13 @@ func generate(q request) response {
 	constructors := []func(*cdc.GearTable, int, int) cdc.ContentDefinedChunker{
 		cdc.NewSimpleRepMaxContentDefinedChunker, cdc.NewRepMaxContentDefinedChunker,
 	}
+	constructorSize := q.H
+	if q.Algorithm == "maxcdc" {
+		constructors = []func(*cdc.GearTable, int, int) cdc.ContentDefinedChunker{
+			cdc.NewSimpleMaxContentDefinedChunker, cdc.NewMaxContentDefinedChunker,
+		}
+		constructorSize = q.MaxSize
+	}
 	var expected []int
 	for implementation, constructor := range constructors {
 		var lengthsHash, fingerprintsHash hash.Hash
@@ -111,7 +129,7 @@ func generate(q request) response {
 		if q.Block > 0 {
 			input = shortReader{bytes.NewReader(data), q.Block}
 		}
-		reader := constructor(gear, q.N, q.H).NewChunkReader(bufio.NewReaderSize(input, q.Buffer))
+		reader := constructor(gear, q.N, constructorSize).NewChunkReader(bufio.NewReaderSize(input, q.Buffer))
 		lengths := []int{}
 		offset := 0
 		for {
@@ -122,7 +140,11 @@ func generate(q request) response {
 			if err != nil {
 				panic(err)
 			}
-			if len(chunk) == 0 || len(chunk) >= 2*q.N || (len(data) >= q.N && len(chunk) < q.N) || offset+len(chunk) > len(data) || !bytes.Equal(chunk, data[offset:offset+len(chunk)]) {
+			upper := 2*q.N - 1
+			if q.Algorithm == "maxcdc" {
+				upper = max(q.MaxSize, upper)
+			}
+			if len(chunk) == 0 || len(chunk) > upper || (len(data) >= q.N && len(chunk) < q.N) || offset+len(chunk) > len(data) || !bytes.Equal(chunk, data[offset:offset+len(chunk)]) {
 				panic("Independent Go reconstruction/bounds check failed")
 			}
 			lengths = append(lengths, len(chunk))

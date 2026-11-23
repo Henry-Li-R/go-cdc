@@ -15,6 +15,8 @@ import sys
 import time
 
 from build import HERE, ROOT, build, sha
+from policies import ALGORITHMS, HORIZONS, parameters
+from storage import ExactIndex, mapped_input
 
 
 def unpack(data):
@@ -23,30 +25,24 @@ def unpack(data):
     return [v[0] for v in struct.iter_unpack("<Q", data)]
 
 
-def config(algorithm, parameter, horizon, target, directory, gear_path, native_min=None):
+def config(algorithm, parameter, horizon, target, directory, gear_path, native_min=None,
+           profile="native", maxcdc_ratio=2.5, legacy_lookahead=False):
     n = int(parameter)
-    h = {"zero": 0, "n": n, "sync": 2*(n-1), "4n": 4*n,
-         "8n": 8*n, "16n": 16*n}.get(horizon, 0)
+    h, peek, values = parameters(algorithm, n, horizon, target, native_min, profile,
+                                  maxcdc_ratio, legacy_lookahead)
     c = {"algorithm": algorithm, "n": n, "h": h, "horizon_policy": horizon,
-         "peek": 2*n+h if algorithm.startswith("repmax") else 4*target,
-         "config_path": str(gear_path)}
+         "peek": peek, "config_path": str(gear_path), "policy_profile": profile}
+    if algorithm == "maxcdc-reference":
+        c["maxcdc_ratio"] = maxcdc_ratio
+    if native_min is not None:
+        c["native_min_override"] = native_min
+    if legacy_lookahead:
+        c["legacy_lookahead"] = True
     if algorithm.startswith("native-"):
-        values = {"simd_mode": "none", "ae_extreme_mode": "max", "ae_avg_block_size": n,
-                  "ram_avg_block_size": n, "ram_max_block_size": 4*n,
-                  "fastcdc_min_block_size": max(1, n//4), "fastcdc_avg_block_size": n,
-                  "fastcdc_max_block_size": 4*n, "fastcdc_normalization_level": 1,
-                  "fastcdc_disable_normalization": "false", "rabinc_window_size": 64,
-                  "rabinc_min_block_size": max(1, n//4), "rabinc_avg_block_size": n,
-                  "rabinc_max_block_size": 4*n}
-        if native_min is not None:
-            prefix = "fastcdc" if algorithm == "native-fastcdc" else "rabinc"
-            values[prefix + "_min_block_size"] = native_min
-        path = directory / (f"{algorithm}-{n}" + (f"-min-{native_min}" if native_min is not None else "") + ".conf")
+        path = directory / (f"{algorithm}-{profile}-{n}" + (f"-min-{native_min}" if native_min is not None else "") + ".conf")
         path.write_text("".join(f"{k}={v}\n" for k, v in values.items()))
         c["config_path"] = str(path)
         c["native_config"] = values
-    if algorithm == "fixed":
-        c["peek"] = max(n, 4*target)
     return c
 
 
@@ -67,10 +63,19 @@ def count_chunks(binary, c, entry):
 
 
 def check_lengths(lengths, size, c):
-    if sum(lengths) != size or any(v <= 0 or v > c["peek"] for v in lengths):
+    if sum(lengths) != size:
         raise RuntimeError("Invalid coverage/length")
-    if c["algorithm"].startswith("repmax") and any(v >= 2*c["n"] or (size >= c["n"] and v < c["n"]) for v in lengths):
+    for value in lengths:
+        check_length(value, size, c)
+
+
+def check_length(value, size, c):
+    if value <= 0 or value > c["peek"]:
+        raise RuntimeError("Invalid emitted length")
+    if c["algorithm"].startswith("repmax") and (value >= 2*c["n"] or (size >= c["n"] and value < c["n"])):
         raise RuntimeError("RepMax size-bound failure")
+    if c["algorithm"] == "maxcdc-reference" and (value > max(c["h"], 2*c["n"]-1) or (size >= c["n"] and value < c["n"])):
+        raise RuntimeError("MaxCDC size-bound/tail failure")
 
 
 def boundary_digest(lengths):
@@ -81,53 +86,52 @@ def boundary_digest(lengths):
     return digest
 
 
-def quality(binary, c, inputs, output, max_entries, refill_check_bytes=0):
-    seen, histogram = set(), Counter()
+def quality(binary, c, inputs, output, max_entries, refill_check_bytes=0, index_backend="memory", max_index_bytes=0):
+    output.mkdir(exist_ok=True)
+    seen = ExactIndex(index_backend, max_entries, output / "dedup-index.sqlite3", max_index_bytes)
+    histogram = Counter()
     total, unique, chunks = 0, 0, 0
     files = []
     for i, entry in enumerate(inputs):
-        data = Path(entry["path"]).read_bytes()
-        if hashlib.sha256(data).hexdigest() != entry["sha256"]:
-            raise RuntimeError("Input changed")
-        lengths = cuts(binary, c, entry["path"])
-        check_lengths(lengths, len(data), c)
-        # Logical buffer and short-read changes must preserve cuts. Native AE's
-        # logical window stays fixed; changing that window changes the policy.
-        output.mkdir(exist_ok=True)
-        check_path, expected = entry["path"], lengths
-        prefix = output / "refill-prefix.bin"
-        if refill_check_bytes and len(data) > refill_check_bytes:
-            prefix.write_bytes(data[:refill_check_bytes])
-            check_path = prefix
-            expected = cuts(binary, c, check_path)
-        other = cuts(binary, c, check_path, block=7)
-        if other != expected:
-            raise RuntimeError("Short-read boundary mismatch")
-        if c["algorithm"].startswith("repmax"):
-            other = cuts(binary, c, check_path, capacity=2*c["peek"]+1)
+        with mapped_input(entry["path"]) as data:
+            if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+                raise RuntimeError("Input changed")
+            lengths = cuts(binary, c, entry["path"])
+            check_lengths(lengths, len(data), c)
+            # Logical buffer and short-read changes must preserve cuts. Native AE's
+            # logical window stays fixed; changing that window changes the policy.
+            output.mkdir(exist_ok=True)
+            check_path, expected = entry["path"], lengths
+            prefix = output / "refill-prefix.bin"
+            if refill_check_bytes and len(data) > refill_check_bytes:
+                prefix.write_bytes(data[:refill_check_bytes])
+                check_path = prefix
+                expected = cuts(binary, c, check_path)
+            other = cuts(binary, c, check_path, block=7)
             if other != expected:
-                raise RuntimeError("Physical buffer changed RepMax boundaries")
-        (output / f"{i}.lengths.bin").write_bytes(struct.pack(f"<{len(lengths)}Q", *lengths))
-        fingerprint_file = output / f"{i}.sha256.txt"
-        offset, added = 0, 0
-        with fingerprint_file.open("w") as fingerprints:
-            for length in lengths:
-                digest = hashlib.sha256(data[offset:offset+length]).hexdigest()
-                fingerprints.write(f"{digest},{length}\n")
-                key = (digest, length)
-                if key not in seen:
-                    if len(seen) >= max_entries:
-                        raise RuntimeError("Exact dedup index cap exceeded")
-                    seen.add(key)
-                    unique += length
-                    added += length
-                histogram[length] += 1
-                offset += length
-        total += offset
-        chunks += len(lengths)
-        files.append({"input_index": i, "bytes": offset, "chunks": len(lengths), "incremental_unique_bytes": added,
-                      "boundary_digest": boundary_digest(lengths), "lengths_sha256": sha(output / f"{i}.lengths.bin"),
-                      "fingerprints_sha256": sha(fingerprint_file)})
+                raise RuntimeError("Short-read boundary mismatch")
+            if c["algorithm"].startswith("repmax"):
+                other = cuts(binary, c, check_path, capacity=2*c["peek"]+1)
+                if other != expected:
+                    raise RuntimeError("Physical buffer changed RepMax boundaries")
+            (output / f"{i}.lengths.bin").write_bytes(struct.pack(f"<{len(lengths)}Q", *lengths))
+            fingerprint_file = output / f"{i}.sha256.txt"
+            offset, added = 0, 0
+            with fingerprint_file.open("w") as fingerprints:
+                for length in lengths:
+                    digest = hashlib.sha256(data[offset:offset+length]).hexdigest()
+                    fingerprints.write(f"{digest},{length}\n")
+                    if seen.add(digest, length):
+                        unique += length
+                        added += length
+                    histogram[length] += 1
+                    offset += length
+            total += offset
+            chunks += len(lengths)
+            files.append({"input_index": i, "bytes": offset, "chunks": len(lengths), "incremental_unique_bytes": added,
+                          "boundary_digest": boundary_digest(lengths), "lengths_sha256": sha(output / f"{i}.lengths.bin"),
+                          "fingerprints_sha256": sha(fingerprint_file)})
+    seen.close()
     mean = total/chunks if chunks else None
     variance = sum(count*(size-mean)**2 for size, count in histogram.items())/chunks if chunks else None
     stddev = math.sqrt(variance) if variance is not None else None
@@ -155,15 +159,29 @@ def main():
     p.add_argument("--horizons", default="zero,n,sync,8n", help="Comma-separated policies: zero,n,sync,4n,8n,16n")
     p.add_argument("--refill-check-bytes", type=int, default=0, help="0 checks complete files; positive limits supplemental refill checks to prefixes (full quality cuts remain complete)")
     p.add_argument("--paper-prediction", action="store_true", help="Add an untuned h=8n reference row with n=round(target * Renyi parking constant)")
+    p.add_argument("--algorithms", default="repmax,native-ae,native-ram,native-fastcdc,native-rabin,fixed")
+    p.add_argument("--skip-fixed-minimum", action="store_true", help="Separate the main comparison from diagnostic horizon jobs")
+    p.add_argument("--fixed-minimum-only", action="store_true", help="Run only the RepMax horizon diagnostic at n=3*target//4, without calibration")
+    p.add_argument("--native-profile", choices=("native", "paper-fastcdc"), default="native")
+    p.add_argument("--maxcdc-ratio", type=float, default=2.5)
+    p.add_argument("--calibration-policy", choices=("fixed-family", "minimum-refinement"), default="fixed-family")
+    p.add_argument("--max-calibration-trials", type=int, default=24, help="Hard trial budget per algorithm/horizon")
+    p.add_argument("--index-backend", choices=("memory", "sqlite"), default="memory")
+    p.add_argument("--max-index-bytes", type=int, default=0, help="SQLite byte cap; 0 disables this cap")
     args = p.parse_args()
     if args.out.exists():
         raise SystemExit("Choose a new --out directory; results are immutable")
     horizons = args.horizons.split(",")
-    if len(set(horizons)) != len(horizons) or not {"zero", "n", "sync", "8n"}.issubset(horizons) or any(h not in ("zero", "n", "sync", "4n", "8n", "16n") for h in horizons):
-        raise SystemExit("Horizons must include zero,n,sync,8n without duplicates")
+    algorithms = args.algorithms.split(",")
+    if not algorithms or len(set(algorithms)) != len(algorithms) or any(a not in ALGORITHMS for a in algorithms):
+        raise SystemExit("Unknown/duplicate algorithms")
+    if not horizons or len(set(horizons)) != len(horizons) or any(h not in HORIZONS for h in horizons):
+        raise SystemExit("Unknown/duplicate horizons")
+    if args.fixed_minimum_only and (algorithms != ["repmax"] or args.skip_fixed_minimum or args.paper_prediction):
+        raise SystemExit("Fixed-minimum-only requires RepMax alone and no conflicting series flags")
     if (args.reuse_inputs or args.calibration_manifest) and args.prefix_bytes:
         raise SystemExit("Input reuse/separate calibration requires --prefix-bytes 0")
-    if args.target < 512 or args.target > 65536 or args.prefix_bytes < 0 or args.refill_check_bytes < 0 or args.repeats < 1 or args.max_index_entries < 1 or not 0 < args.mean_tolerance < 1:
+    if args.target < 512 or args.target > 65536 or args.prefix_bytes < 0 or args.refill_check_bytes < 0 or args.repeats < 1 or args.max_index_entries < 0 or not 0 < args.mean_tolerance < 1 or not 3 <= args.max_calibration_trials <= 64 or args.max_index_bytes < 0 or not math.isfinite(args.maxcdc_ratio) or args.maxcdc_ratio < 1 or (args.index_backend == "memory" and not args.max_index_entries):
         raise SystemExit("Invalid evaluation parameters (target must be 512..65536)")
     args.out.mkdir(parents=True)
     input_dir, configs = args.out / "inputs", args.out / "configs"
@@ -199,8 +217,6 @@ def main():
         for entry in calibration_inputs:
             if Path(entry["path"]).stat().st_size != entry["size_bytes"] or sha(entry["path"]) != entry["sha256"]:
                 raise RuntimeError("Calibration input checksum/size mismatch")
-            if not any(entry["sha256"] == e["sha256"] and entry["size_bytes"] == e["size_bytes"] for e in inputs):
-                raise RuntimeError("Calibration must be a subset of evaluation inputs")
     calibration_bytes = sum(e["size_bytes"] for e in calibration_inputs)
     if not calibration_bytes:
         raise RuntimeError("Empty calibration corpus")
@@ -214,23 +230,30 @@ def main():
     gear_path.write_bytes(struct.pack("<256Q", *table))
     binary = args.runner.resolve() if args.runner else build(dedupbench=args.dedupbench)
     build_metadata = json.loads(binary.with_suffix(".build.json").read_text())
-    if build_metadata["sanitize"] or sha(binary) != build_metadata["binary_sha256"]:
+    if build_metadata["sanitize"] or build_metadata.get("instrumented") or sha(binary) != build_metadata["binary_sha256"]:
         raise RuntimeError("Runner is sanitized or differs from its build record")
     for path, checksum in build_metadata["sources"].items():
         if sha(path) != checksum:
             raise RuntimeError("Runner source changed: " + path)
     history, selected = [], []
     primary = "repmax-reference" if args.repmax_implementation == "reference" else "repmax-optimized"
-    policies = [(primary, h) for h in horizons]
-    policies += [("native-"+a, "none") for a in ("ae", "ram", "fastcdc", "rabin")]
-    policies += [("fixed", "none")]
+    policies = [(primary, h) for h in horizons] if "repmax" in algorithms else []
+    policies += [(a, "none") for a in algorithms if a != "repmax"]
+    if args.fixed_minimum_only:
+        policies = []
     for algorithm, horizon in policies:
         cache = {}
+        trial_start = len(history)
+
+        def make_config(parameter, native_min=None):
+            return config(algorithm, parameter, horizon, args.target, configs.resolve(), gear_path,
+                          native_min, args.native_profile if algorithm == "native-fastcdc" else "native",
+                          args.maxcdc_ratio)
 
         def measure(parameter):
             if parameter in cache:
                 return cache[parameter]
-            c = config(algorithm, parameter, horizon, args.target, configs.resolve(), gear_path)
+            c = make_config(parameter)
             count = 0
             for entry in calibration_inputs:
                 count += count_chunks(binary, c, entry)
@@ -242,11 +265,11 @@ def main():
 
         # Search is descriptive same-corpus normalization. Mask transitions may
         # be discontinuous: retain every trial and explicitly audit the result.
-        lower = 64 if algorithm.startswith("repmax") or algorithm == "native-rabin" else 257 if algorithm in ("native-ae", "native-ram") else 512 if algorithm == "native-fastcdc" else max(1, args.target//4)
+        lower = 64 if algorithm.startswith("repmax") or algorithm in ("native-rabin", "maxcdc-reference") else 257 if algorithm in ("native-ae", "native-ram") else 512 if algorithm == "native-fastcdc" else max(1, args.target//4)
         low, high = lower, 2*args.target
         candidates = [measure(low), measure(high), measure(args.target)]
-        for _ in range(16):
-            if low > high:
+        for _ in range(args.max_calibration_trials-3):
+            if low > high or any(pair[0] == args.target for pair in candidates):
                 break
             mid = (low+high)//2
             mean, c = measure(mid)
@@ -256,17 +279,17 @@ def main():
             else:
                 high = mid-1
         mean, c = min(candidates, key=lambda pair: abs(pair[0]/args.target-1))
-        if algorithm in ("native-fastcdc", "native-rabin") and abs(mean/args.target-1) > args.mean_tolerance:
+        if args.calibration_policy == "minimum-refinement" and algorithm in ("native-fastcdc", "native-rabin") and abs(mean/args.target-1) > args.mean_tolerance:
             # Freeze the selected average/masks and maximum. Adjust the explicit
             # minimum to bridge discontinuities in log2-based mask selection.
             average = c["n"]
             low_min, high_min = max(1, args.target//16), average
             refinements = [(mean, c)]
-            for _ in range(16):
-                if low_min > high_min:
+            for _ in range(args.max_calibration_trials):
+                if low_min > high_min or len(history)-trial_start >= args.max_calibration_trials:
                     break
                 minimum = (low_min+high_min)//2
-                trial = config(algorithm, average, horizon, args.target, configs.resolve(), gear_path, native_min=minimum)
+                trial = make_config(average, native_min=minimum)
                 count = 0
                 for entry in calibration_inputs:
                     count += count_chunks(binary, trial, entry)
@@ -288,7 +311,7 @@ def main():
         print(f"Selected {label}: mean {mean:.2f}, parameter {c['n']}", flush=True)
     # A separate fixed-minimum sweep must include h=n as well.
     minimum = 3*args.target//4
-    for policy in horizons:
+    for policy in horizons if "repmax" in algorithms and not args.skip_fixed_minimum else ():
         c = config(primary, minimum, policy, args.target, configs.resolve(), gear_path)
         selected.append({"label": "repmax-fixed-min-h-"+policy, "series": "fixed-minimum", "config": c})
     if args.paper_prediction:
@@ -299,7 +322,8 @@ def main():
     records = []
     for case in selected:
         print(f"Quality pass {case['label']}", flush=True)
-        result = quality(binary, case["config"], inputs, args.out / case["label"], args.max_index_entries, args.refill_check_bytes)
+        result = quality(binary, case["config"], inputs, args.out / case["label"], args.max_index_entries, args.refill_check_bytes,
+                         args.index_backend, args.max_index_bytes)
         if case["series"] == "matched-mean":
             case["calibration_mean_match_pass"] = case["mean_match_pass"]
             case["mean_match_pass"] = abs(result["mean_bytes"]/args.target-1) <= args.mean_tolerance
@@ -307,7 +331,7 @@ def main():
         (args.out / "quality-records.json").write_text(json.dumps(records, indent=2) + "\n")
     # Compare exact lengths and fingerprints, not just equal chunk counts.
     by_label = {r["label"]: r for r in records}
-    for policy in horizons if args.repmax_implementation == "both" else ():
+    for policy in horizons if args.repmax_implementation == "both" and "repmax" in algorithms and not args.fixed_minimum_only else ():
         a, b = (by_label[f"repmax-{method}-h-{policy}"]["quality"] for method in ("reference", "optimized"))
         if a != b:
             raise RuntimeError("Reference/optimized corpus quality disagreement")
@@ -336,12 +360,17 @@ def main():
         if entry["sha256"] not in whole_seen:
             whole_seen.add(entry["sha256"])
             whole_unique += entry["size_bytes"]
-    results = {"schema": 2, "created_unix": time.time(), "command": sys.argv, "platform": platform.platform(),
+    results = {"schema": 4, "created_unix": time.time(), "command": sys.argv, "platform": platform.platform(),
                "machine": platform.machine(), "machine_note": args.machine_note, "processor": platform.processor(), "cpu_count": __import__("os").cpu_count(),
                "python": sys.version, "build": build_metadata, "source_manifest_sha256": sha(args.manifest),
                "input_manifest_sha256": sha(args.out / "inputs.json"), "inputs": inputs,
                "target_mean_bytes": args.target, "mean_tolerance": args.mean_tolerance, "prefix_bytes": args.prefix_bytes,
                "repmax_implementation": args.repmax_implementation, "horizons": horizons,
+               "algorithms": algorithms, "fixed_minimum": "repmax" in algorithms and not args.skip_fixed_minimum,
+               "fixed_minimum_only": args.fixed_minimum_only,
+               "calibration_policy": args.calibration_policy, "max_calibration_trials": args.max_calibration_trials,
+               "native_profile": args.native_profile, "maxcdc_ratio": args.maxcdc_ratio,
+               "index_backend": args.index_backend, "max_index_bytes": args.max_index_bytes,
                "paper_prediction": args.paper_prediction,
                "expected_labels": [c["label"] for c in selected],
                "calibration_inputs": calibration_inputs,
@@ -356,7 +385,7 @@ def main():
                "cpu_affinity": sorted(__import__("os").sched_getaffinity(0)) if hasattr(__import__("os"), "sched_getaffinity") else None,
                "order_seed": 20261115, "order": order, "whole_file_unique_bytes": whole_unique,
                "whole_file_saving_fraction": 1-whole_unique/total_bytes, "records": records,
-               "source_sha256": {str(p.relative_to(ROOT)): sha(p) for p in [HERE / "evaluate.py", HERE / "repmax.hpp", HERE / "runner.cpp", HERE / "build.py", ROOT / "gear_table.go"]}}
+                "source_sha256": {str(p.relative_to(ROOT)): sha(p) for p in [HERE / "evaluate.py", HERE / "policies.py", HERE / "storage.py", HERE / "repmax.hpp", HERE / "maxcdc.hpp", HERE / "runner.cpp", HERE / "build.py", ROOT / "gear_table.go"]}}
     (args.out / "results.json").write_text(json.dumps(results, indent=2) + "\n")
     lines = ["# Native C++ evaluation", "", "Real-file prefix smoke evaluation." if args.prefix_bytes else "Full manifest evaluation.", "", f"Calibration: {results['calibration_mode']}.", "",
              f"Target mean: {args.target} B; tolerance: {args.mean_tolerance:.1%}; input bytes: {total_bytes:,}.", "",

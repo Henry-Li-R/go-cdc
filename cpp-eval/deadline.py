@@ -46,7 +46,8 @@ def main():
         if old["algorithm"] in ("native-fastcdc", "native-rabin"):
             prefix = "fastcdc" if old["algorithm"] == "native-fastcdc" else "rabinc"
             native_min = old["native_config"][prefix+"_min_block_size"]
-        c = config(old["algorithm"], old["n"], old["horizon_policy"], 8192, configs, gear, native_min)
+        c = config(old["algorithm"], old["n"], old["horizon_policy"], 8192, configs, gear, native_min,
+                   legacy_lookahead=True)
         if c["h"] != old["h"] or c.get("native_config") != old.get("native_config"):
             raise RuntimeError("Frozen pilot configuration changed")
         selected.append({"label": label, "series": "frozen-parameters", "config": c})
