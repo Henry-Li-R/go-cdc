@@ -1,0 +1,160 @@
+{
+ "rule": "existing six local OVAs plus first 25 other files in Kaggle v1 listing order; fixed 2026-11-28 before any results",
+ "files": [
+  {
+   "name": "bitnami-etcd-3.5.9-r1-debian-11-amd64.ova",
+   "total_bytes": 310915584,
+   "existing": true
+  },
+  {
+   "name": "bitnami-mariadb-10.10.5-r1-debian-11-amd64.ova",
+   "total_bytes": 358400000,
+   "existing": true
+  },
+  {
+   "name": "bitnami-memcached-1.6.21-r1-debian-11-amd64.ova",
+   "total_bytes": 290242048,
+   "existing": true
+  },
+  {
+   "name": "bitnami-nginx-1.24.0-r1-debian-11-amd64.ova",
+   "total_bytes": 551835136,
+   "existing": true
+  },
+  {
+   "name": "bitnami-postgresql-11.20.0-r1-debian-11-amd64.ova",
+   "total_bytes": 322649600,
+   "existing": true
+  },
+  {
+   "name": "bitnami-wordpress-6.2.2-r1-debian-11-amd64.ova",
+   "total_bytes": 647675392,
+   "existing": true
+  },
+  {
+   "name": "bitnami-activemq-5.18.1-r3-debian-11-amd64.ova",
+   "total_bytes": 555176448,
+   "existing": false
+  },
+  {
+   "name": "bitnami-artifactory-7.59.9-r1-debian-11-amd64.ova",
+   "total_bytes": 1443848192,
+   "existing": false
+  },
+  {
+   "name": "bitnami-cassandra-4.0.10-r1-debian-11-amd64.ova",
+   "total_bytes": 503767552,
+   "existing": false
+  },
+  {
+   "name": "bitnami-concourse-7.9.1-r0-debian-11-amd64.ova",
+   "total_bytes": 1367566336,
+   "existing": false
+  },
+  {
+   "name": "bitnami-concrete5-9.2.0-r0-debian-11-amd64.ova",
+   "total_bytes": 537667584,
+   "existing": false
+  },
+  {
+   "name": "bitnami-consul-1.16.0-r0-debian-11-amd64.ova",
+   "total_bytes": 331397632,
+   "existing": false
+  },
+  {
+   "name": "bitnami-couchdb-3.3.2-r0-debian-11-amd64.ova",
+   "total_bytes": 542119936,
+   "existing": false
+  },
+  {
+   "name": "bitnami-django-3.2.19-r1-debian-11-amd64.ova",
+   "total_bytes": 588714496,
+   "existing": false
+  },
+  {
+   "name": "bitnami-dokuwiki-20230404.1.0-r1-debian-11-amd64.ova",
+   "total_bytes": 382588928,
+   "existing": false
+  },
+  {
+   "name": "bitnami-elk-8.8.1-r1-debian-11-amd64.ova",
+   "total_bytes": 1257186816,
+   "existing": false
+  },
+  {
+   "name": "bitnami-flink-1.17.1-r0-debian-11-amd64.ova",
+   "total_bytes": 1168519680,
+   "existing": false
+  },
+  {
+   "name": "bitnami-gitea-1.19.3-r1-debian-11-amd64.ova",
+   "total_bytes": 443251712,
+   "existing": false
+  },
+  {
+   "name": "bitnami-gitlab-ce-15.11.0-ce.0-r0-debian-11-amd64.ova",
+   "total_bytes": 1795583488,
+   "existing": false
+  },
+  {
+   "name": "bitnami-guacamole-1.5.2-r1-debian-11-amd64.ova",
+   "total_bytes": 713687552,
+   "existing": false
+  },
+  {
+   "name": "bitnami-harbor-2.8.2-r1-debian-11-amd64.ova",
+   "total_bytes": 632037888,
+   "existing": false
+  },
+  {
+   "name": "bitnami-influxdb-2.7.1-r1-debian-11-amd64.ova",
+   "total_bytes": 345143296,
+   "existing": false
+  },
+  {
+   "name": "bitnami-jaeger-1.46.0-r1-debian-11-amd64.ova",
+   "total_bytes": 625749504,
+   "existing": false
+  },
+  {
+   "name": "bitnami-jasperreports-8.1.0-r37-debian-11-amd64.ova",
+   "total_bytes": 1011813376,
+   "existing": false
+  },
+  {
+   "name": "bitnami-jruby-9.4.3-0-r1-debian-11-amd64.ova",
+   "total_bytes": 930520064,
+   "existing": false
+  },
+  {
+   "name": "bitnami-jupyterhub-4.0.1-r1-debian-11-amd64.ova",
+   "total_bytes": 647486976,
+   "existing": false
+  },
+  {
+   "name": "bitnami-lamp-8.0.29-r3-debian-11-amd64.ova",
+   "total_bytes": 559589888,
+   "existing": false
+  },
+  {
+   "name": "bitnami-matomo-4.14.2-r7-debian-11-amd64.ova",
+   "total_bytes": 486494720,
+   "existing": false
+  },
+  {
+   "name": "bitnami-mean-5.0.18-r1-debian-11-amd64.ova",
+   "total_bytes": 711047168,
+   "existing": false
+  },
+  {
+   "name": "bitnami-minio-2023.6.23-r0-debian-11-amd64.ova",
+   "total_bytes": 385987072,
+   "existing": false
+  },
+  {
+   "name": "bitnami-mongodb-6.0.6-r1-debian-11-amd64.ova",
+   "total_bytes": 478177280,
+   "existing": false
+  }
+ ]
+}

@@ -14,6 +14,14 @@
 #include "rabins_chunking.hpp"
 #include "ram_chunking.hpp"
 #include "sha256_hashing.hpp"
+#ifdef SHARED_MAXCDC_PORTS
+#include "maxcdc_chunking.hpp"
+#include "repmaxcdc_chunking.hpp"
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <unistd.h>
+#endif
 bool disable_hashing=false; // Required by the linked common implementation.
 #endif
 
@@ -45,6 +53,9 @@ struct Method {
     virtual ~Method()=default;
     virtual void reset()=0;
     virtual Index next(const std::uint8_t*,Index,bool)=0;
+#ifdef WITH_DEDUPBENCH
+    virtual Chunking_Technique* technique() { return nullptr; }
+#endif
 };
 template<class T> struct Port final:Method {
     T implementation;
@@ -78,14 +89,55 @@ struct Native final:Method {
         else if (algorithm=="native-rabin") implementation=std::make_unique<Rabins_Chunking>(c);
         else throw std::invalid_argument("Unknown native method");
     }
+    Chunking_Technique* technique() override { return implementation.get(); }
     Index next(const std::uint8_t* d,Index s,bool) override {
         if (!s) return 0; // The original stream driver never calls cutpoint on empty input.
         // The native interface is mutable, but these scalar implementations only read input.
         return static_cast<Index>(implementation->find_cutpoint(reinterpret_cast<char*>(const_cast<std::uint8_t*>(d)),s));
     }
 };
+#ifdef SHARED_MAXCDC_PORTS
+// Ryan's shared DedupBench MaxCDC/RepMaxCDC classes, constructed from an
+// ordinary DedupBench config (written to a private temporary file, outside any
+// timer). They embed the Go Gear table, so the supplied table must match it.
+struct Shared final:Method {
+    std::unique_ptr<Chunking_Technique> implementation;
+    Shared(bool rep,Index n,Index h,const Gear& gear) {
+        for (std::size_t i=0;i<gear.size();++i)
+            if (gear[i]!=MaxCDC_Chunking::GEAR_TABLE[i]) throw std::invalid_argument("Shared ports require the Go default Gear table");
+        const auto peek=rep?2*n+h:n+h;
+        std::string text="simd_mode=none\nbuffer_size="+std::to_string(peek)+"\n";
+        text+=rep?"chunking_algo=repmaxcdc\nrepmaxcdc_min_block_size="+std::to_string(n)+"\nrepmaxcdc_horizon_size="+std::to_string(h)+"\n"
+                 :"chunking_algo=maxcdc\nmaxcdc_min_block_size="+std::to_string(n)+"\nmaxcdc_max_block_size="+std::to_string(h)+"\n";
+        auto path=(std::filesystem::temp_directory_path()/"cdc-shared-XXXXXX").string();
+        const int fd=mkstemp(path.data());
+        if (fd<0) throw std::runtime_error("Cannot create temporary config");
+        const bool wrote=write(fd,text.data(),text.size())==static_cast<ssize_t>(text.size());
+        close(fd);
+        try {
+            if (!wrote) throw std::runtime_error("Cannot write temporary config");
+            Config c(path);
+            if (rep) implementation=std::make_unique<RepMaxCDC_Chunking>(c);
+            else implementation=std::make_unique<MaxCDC_Chunking>(c);
+        } catch (...) { std::remove(path.c_str()); throw; }
+        std::remove(path.c_str());
+    }
+    void reset() override {} // Stateless: every cut depends only on its lookahead.
+    Chunking_Technique* technique() override { return implementation.get(); }
+    Index next(const std::uint8_t* d,Index s,bool) override {
+        if (!s) return 0;
+        return static_cast<Index>(implementation->find_cutpoint(reinterpret_cast<char*>(const_cast<std::uint8_t*>(d)),s));
+    }
+};
+#endif
 #endif
 std::unique_ptr<Method> make_method(const std::string& algorithm,Index n,Index h,const Gear& gear,const std::string& config) {
+#ifdef SHARED_MAXCDC_PORTS
+    // Shared-source build: the "reference" names denote Ryan's classes. Our
+    // independent ports remain in ordinary builds as the cross-check.
+    if (algorithm=="repmax-reference") return std::make_unique<Shared>(true,n,h,gear);
+    if (algorithm=="maxcdc-reference") return std::make_unique<Shared>(false,n,h,gear);
+#endif
     if (algorithm=="repmax-reference") return std::make_unique<Port<Reference>>(RepMaxParameters(n,h),gear);
     if (algorithm=="repmax-optimized") return std::make_unique<Port<Optimized>>(RepMaxParameters(n,h),gear);
     if (algorithm=="maxcdc-reference") return std::make_unique<MaxPort>(n,h,gear);
@@ -237,14 +289,14 @@ int main(int argc,char** argv) {
         }
 #ifdef WITH_DEDUPBENCH
         else if (mode=="native-stream") {
-            auto* native=dynamic_cast<Native*>(method.get());
-            if (!native) throw std::invalid_argument("native-stream requires a native algorithm");
-            native->implementation->stream_buffer_size=peek;
-            native->implementation->hash_method=std::make_unique<SHA256_Hashing>();
+            auto* technique=method->technique();
+            if (!technique) throw std::invalid_argument("native-stream requires a DedupBench implementation");
+            technique->stream_buffer_size=peek;
+            technique->hash_method=std::make_unique<SHA256_Hashing>();
             std::string bytes(data.begin(),data.end());
             std::istringstream input(bytes);
             std::vector<std::string> hashes;
-            native->implementation->chunk_stream(hashes,input);
+            technique->chunk_stream(hashes,input);
             for (const auto& record:hashes) {
                 const auto comma=record.find(',');
                 if (comma!=64) throw std::logic_error("Invalid native hash record");

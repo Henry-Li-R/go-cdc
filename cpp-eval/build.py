@@ -12,6 +12,16 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 
 
+# (needle, expected occurrences, injected untimed counter) per upstream source.
+SITES = {
+    "fastcdc.cpp": [("fp = (fp << 1) + GEAR_TABLE[static_cast<uint8_t>(data[i])];", 2, "CDC_HASH_INPUT(data+i); ")],
+    "rabins_chunking.cpp": [("char b = *buf++;", 1, "CDC_HASH_INPUT(buf); ")],
+    "maxcdc_chunking.cpp": [("hash = (hash << 1) + GEAR_TABLE[buff[i]];", 2, "CDC_HASH_INPUT(buff+i); ")],
+    "repmaxcdc_chunking.cpp": [("start_hash = (start_hash << 1) + table[buff[i]];", 1, "CDC_HASH_INPUT(buff+i); "),
+                               ("hash = (hash << 1) + table[buff[i]];", 1, "CDC_HASH_INPUT(buff+i); ")],
+}
+
+
 def sha(path):
     digest = hashlib.sha256()
     with Path(path).open("rb") as stream:
@@ -20,7 +30,7 @@ def sha(path):
     return digest.hexdigest()
 
 
-def build(sanitize=False, unsigned_char=False, dedupbench=None, instrumented=False):
+def build(sanitize=False, unsigned_char=False, dedupbench=None, instrumented=False, shared_ports=False):
     compiler = shlex.split(os.environ.get("CXX", "c++"))
     version = subprocess.check_output(compiler + ["--version"], text=True)
     flags = ["-std=c++17", "-O3", "-Wall", "-Wextra", "-Wpedantic",
@@ -36,6 +46,9 @@ def build(sanitize=False, unsigned_char=False, dedupbench=None, instrumented=Fal
                   else ["-fno-tree-vectorize", "-fno-tree-slp-vectorize"])
         sources += [dedupbench / "dedup/src/chunking" / (s + ".cpp") for s in
                     ("chunking_common", "avx_chunking_common", "ae_chunking", "ram_chunking", "fastcdc", "rabins_chunking")]
+        if shared_ports:
+            flags += ["-DSHARED_MAXCDC_PORTS"]
+            sources += [dedupbench / "dedup/src/chunking" / (s + ".cpp") for s in ("maxcdc_chunking", "repmaxcdc_chunking")]
         sources += sorted((dedupbench / "dedup/src/config").glob("*.cpp"))
         sources += [dedupbench / "dedup/src/hashing" / (s + ".cpp") for s in ("hash", "sha256_hashing")]
         for directory in ("chunking", "config", "hashing"):
@@ -53,22 +66,20 @@ def build(sanitize=False, unsigned_char=False, dedupbench=None, instrumented=Fal
         copies = HERE / "build/work-sources"
         copies.mkdir(parents=True, exist_ok=True)
         for i, source in enumerate(sources):
-            if source.name not in ("fastcdc.cpp", "rabins_chunking.cpp"):
+            if source.name not in SITES:
                 continue
             text = source.read_text()
-            needle = ("fp = (fp << 1) + GEAR_TABLE[static_cast<uint8_t>(data[i])];" if source.name == "fastcdc.cpp"
-                      else "char b = *buf++;")
-            count = 2 if source.name == "fastcdc.cpp" else 1
-            if text.count(needle) != count:
-                raise RuntimeError("Upstream instrumentation site changed; review before building: "+str(source))
-            event = "CDC_HASH_INPUT(data+i); " if source.name == "fastcdc.cpp" else "CDC_HASH_INPUT(buf); "
             copied = copies/source.name
-            copied.write_text('#include "work.hpp"\n'+text.replace(needle, event+needle))
+            for needle, count, event in SITES[source.name]:
+                if text.count(needle) != count:
+                    raise RuntimeError("Upstream instrumentation site changed; review before building: "+str(source))
+                text = text.replace(needle, event+needle)
+            copied.write_text('#include "work.hpp"\n'+text)
             originals.append(source)
             sources[i] = copied
     if sanitize:
         flags += ["-O1", "-g", "-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
-    name = "runner" + ("-native" if dedupbench else "") + ("-work" if instrumented else "") + ("-sanitized" if sanitize else "") + ("-unsigned" if unsigned_char else "")
+    name = "runner" + ("-native" if dedupbench else "") + ("-shared" if shared_ports and dedupbench else "") + ("-work" if instrumented else "") + ("-sanitized" if sanitize else "") + ("-unsigned" if unsigned_char else "")
     output = HERE / "build" / name
     output.parent.mkdir(exist_ok=True)
     command = compiler + flags + includes + list(map(str, sources)) + link + ["-o", str(output)]
@@ -76,7 +87,7 @@ def build(sanitize=False, unsigned_char=False, dedupbench=None, instrumented=Fal
     recorded = sources + originals + [HERE / "repmax.hpp", HERE / "maxcdc.hpp", HERE / "work.hpp", HERE / "build.py"] + native_headers
     metadata = {"command": command, "compiler": version, "sanitize": sanitize,
                 "unsigned_char": unsigned_char, "binary_sha256": sha(output),
-                "instrumented": instrumented,
+                "instrumented": instrumented, "shared_ports": bool(shared_ports and dedupbench),
                 "sources": {str(p): sha(p) for p in recorded},
                 "go_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()}
     if dedupbench:
@@ -91,6 +102,7 @@ if __name__ == "__main__":
     parser.add_argument("--sanitize", action="store_true")
     parser.add_argument("--unsigned-char", action="store_true")
     parser.add_argument("--dedupbench", type=Path)
+    parser.add_argument("--shared-ports", action="store_true", help="Map repmax-/maxcdc-reference to the shared DedupBench MaxCDC/RepMaxCDC classes")
     parser.add_argument("--instrumented", action="store_true", help="Untimed hash-input counters; bench mode is rejected")
     args = parser.parse_args()
-    print(build(args.sanitize, args.unsigned_char, args.dedupbench, args.instrumented))
+    print(build(args.sanitize, args.unsigned_char, args.dedupbench, args.instrumented, args.shared_ports))
