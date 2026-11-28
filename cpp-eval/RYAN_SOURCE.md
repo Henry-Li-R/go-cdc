@@ -2,8 +2,13 @@
 
 Reviewed 2026-11-28 in response to the user's request for more consistent and
 reproducible comparisons with their collaborator. **Use a shared, pinned source
-composition with independent validation.** The current session runner has not
-yet been migrated to those classes; see the integration checklist below.
+composition with independent validation.** As of 2026-11-28 the runner can use
+those classes: `build.py --shared-ports` defines `SHARED_MAXCDC_PORTS`, so
+`repmax-reference` and `maxcdc-reference` mean Ryan's classes in `-shared` binaries
+(independent ports remain in ordinary builds as cross-checks; `repmax-optimized`
+is ours). `test_shared.py` compared shared vs independent vs Go in three build
+modes (4,536 comparisons each, no mismatches). The 2026-11-28 CloudLab session
+used the `-shared` binaries. The checklist below is kept as the original plan.
 
 ## What this repository actually provides
 
