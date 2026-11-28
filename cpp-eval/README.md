@@ -1,5 +1,8 @@
 # Native C++ evaluation
 
+For another LLM taking over, start with [HANDOFF.md](HANDOFF.md), including the
+latest [shared collaborator source assessment](RYAN_SOURCE.md).
+
 For the next reservation, use [NEXT_SESSION.md](NEXT_SESSION.md),
 [the four-workload plan](preparation/session-plan.json) and `session.py`.
 The plan includes bounded, resumable configuration jobs, MaxCDC, fixed policy

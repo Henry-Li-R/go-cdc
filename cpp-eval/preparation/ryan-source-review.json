@@ -1,0 +1,44 @@
+{
+  "seed": 20261128,
+  "parameter_input_cases": 336,
+  "boundary_comparisons": 1344,
+  "builds": [
+    "regular O3",
+    "ASan/UBSan O1"
+  ],
+  "paths": [
+    "resident next cut",
+    "unchanged upstream chunk_stream"
+  ],
+  "gear_words_equal": 256,
+  "upstream_base": "8e2697cbf6332ac5da6dc615bfab82a720e820e4",
+  "ryan_commit": "fe9ebb8b6891743c65b2d9f86561627dea2ae549",
+  "patch_sha256": "55328962e212f3d2bf3c906f28f701d9e9efaf8faca0bc0ed6fedec74cadc314",
+  "checker_sha256": "3fb231f75d2de4cf296d4ce4b27d4e4e860084c8c32927c8aaf3de373ebcbcfd",
+  "adapter_sha256": "382410268f2a3acdf889d8c078868866b7fb1d4fd3ae5b7b4ae5c68ec10a23b0",
+  "oracle_sha256": "030a4d5b182c36a6c1cd814c46af8731d9d758dea19322f620aa9e1d2435b538",
+  "reviewed_date": "2026-11-28",
+  "repository": "https://github.com/ryanwng/dedupbench",
+  "repository_kind": "Patch bundle and four algorithm files; not a complete DedupBench source tree",
+  "patch_git_blob": "54d2750a1d614f017ce171b8b1cbc736a18ad34f",
+  "baseline_corrections": {
+    "path": "cpp-eval/preparation/ryan-baseline-corrections.patch",
+    "sha256": "d8527c9c227dc4dd4af84b485aa0c8e2d709b826caef82b8992b40a69c2c7a54",
+    "source_checkout_commit": "0f9f3bf46e604eb7c6956f46e73021e0d833f2f1",
+    "files": [
+      "dedup/src/chunking/ae_chunking.cpp",
+      "dedup/src/chunking/fastcdc.cpp",
+      "dedup/src/chunking/chunking_common.cpp"
+    ]
+  },
+  "unmodified_base": {
+    "stream_sanitizer_pass": false,
+    "observed": "ASan container-overflow in chunk_stream/create_chunk on a one-byte input; vector reserve without resize",
+    "failure_log_sha256": "092722b02641720e7fdb37c46b4463092a6ba5be326510aa8706398687d34eb7"
+  },
+  "scope": "Finite local port/stream boundary and SHA256 parity with both Go implementations. Not an official DedupBench driver build, performance measurement, real-workload audit, or wiring into session.py.",
+  "artifacts": "cpp-eval/artifacts/ryan-source-review-2026-11-28",
+  "migration_status": "Compatible candidate; prepared session runner still uses its existing independent MaxCDC/RepMax ports. Shared-source adapters and fresh preflight/pilot evidence are required before declaring migration complete.",
+  "recmax_label": "Example called recmaxcdc uses finite-horizon RepMax; do not claim general RecMax equivalence from a fixed buffer.",
+  "pass": true
+}

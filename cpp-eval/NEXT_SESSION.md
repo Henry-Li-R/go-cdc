@@ -3,6 +3,10 @@
 This is preparation, not a completed experiment or a new reservation. Use
 [the executable plan](preparation/session-plan.json) with `session.py`. Keep the
 older [REMOTE.md](REMOTE.md) and its archived results as the earlier protocol.
+For transfer to another LLM, start with [HANDOFF.md](HANDOFF.md). The November 28
+[Ryan shared-source assessment](RYAN_SOURCE.md) records the user's preference,
+verified source composition, baseline fixes and remaining adapter work. The
+current runner has not yet switched to Ryan's classes.
 Ryan's and Kamal's plots are useful references for questions and presentation;
 their implementations, input bytes and timing scopes have not been independently
 established, so they are not acceptance criteria or ground truth.

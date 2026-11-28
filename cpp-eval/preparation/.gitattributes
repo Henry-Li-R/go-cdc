@@ -1,0 +1,2 @@
+# Keep the upstream patch context byte-identical, including its whitespace.
+ryan-baseline-corrections.patch -whitespace
