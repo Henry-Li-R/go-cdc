@@ -17,11 +17,62 @@ Read these in order, then inspect the current working tree before making changes
    [CloudLab report](results/cloudlab-2026-11-23/REPORT.md): what the earlier run established and its limitations.
 6. [papers/cdc.pdf](../papers/cdc.pdf): Ed Schouten's *Content-Defined Chunking
    with tight chunk size bounds*, August 2026. Use this as the primary algorithm source.
+7. [EXPERIMENTS.md](EXPERIMENTS.md): earlier meeting requirements, figure feedback
+   and open horizon/boundary-overlap research questions. Its older pilot statements
+   describe their dated evidence; use the later deadline report for completed remote scope.
 
 Relevant commits in this checkout are `2ba6fc6` (experiment tooling) and
 `00af232` (runbook/manifests/validation). This handoff and Ryan assessment follow
 those commits; use `git log` for their current commit. Source hashes and actual
 build metadata identify experiments more precisely than commit names alone.
+
+## Coverage of the recent discussions
+
+This is a task-oriented summary and evidence index, not a verbatim meeting/chat
+transcript. It carries forward the substantive instructions and known limitations
+from the discussions available in this checkout and conversation:
+
+| Discussion | Context carried forward |
+| --- | --- |
+| What we did, how, interpretation and key files | Historical scope below; frozen report, source/raw artifacts and code paths linked throughout |
+| [n,2n) and 1.3376 validation | Independent implementation checks versus paper proof; untuned finite-horizon test versus calibrated means; theoretical-CDF work still missing |
+| Different algorithms' actual means and fairness | Per-workload/target calibration, integer/mask limits, held-out ±1% gates, visible failures and old Linux parameter-transfer confound |
+| Tight deadline and meaning of "full workload" | Full files versus full paper collection; full quality versus sampled timings; unfinished seven-target matrix; conservative next-run admission |
+| CODE/DEB/LNX/WEB and VMDK origin | Four categories, Kaggle v1 source and packaged VMDK representation, exact manifests, smaller existing subsets and missing LNX/WEB |
+| Reports that datasets are no longer downloadable | Availability is unresolved; acquisition-script review does not establish success or permanent unavailability; stage/verify bytes before booking |
+| Ryan and Kamal figures | Reference snapshots and provenance limits; neither collaborator is a gold standard; no need to avoid repeating their experiments |
+| Figure feedback | Algorithm-x throughput bars/page-3 request, repeat spread, one primary normalized CDF instead of duplicate scale-only pages |
+| Vary more than the CDF | Several means, horizons, MaxCDC ratios and FastCDC policies across quality, throughput and dispersion; fixed-n versus matched-mean separation |
+| Capture algorithms rather than implementation-version rankings | Shared validated source, full boundary policies, scalar/optimized separation, work counters and explicit timing/optimization limits |
+| Next session within approximately six hours | Audited minimum first, selected configuration checks, optional extension, actual-host pilots, immutable deadline and 90-min report/export reserve |
+| Ryan's repository for consistency/reproducibility | Pinned patch bundle plus corrected base; successful bounded checks; shared-source integration is still outstanding |
+| Prep, commits and transfer to another LLM | Completed local tooling/evidence, explicit blockers, run commands, commits and ignored-data/raw-artifact transfer requirements |
+
+The horizon question is still open: seek a workload/mean-specific quality/cost
+tradeoff rather than asserting one universal optimal h. In the fixed-n sweeps,
+analyze internal-boundary overlap/stability and marginal deduplication benefit
+from retained raw lengths, alongside measured work and timing. EOF cuts should
+not dominate overlap. Matched-mean sweeps can change n, so they cannot attribute
+all changes to h alone. See EXPERIMENTS.md for the earlier prefix-only diagnostic;
+do not promote it to full-workload evidence.
+
+### Quick reconstruction of the earlier remote run
+
+The November 23 noon deadline prevented completion of the planned two-workload,
+seven-target experiment. The [frozen report](results/cloudlab-2026-11-23/REPORT.md)
+records the achieved scope:
+
+| Workload | Completed quality coverage | Timing coverage and limitations |
+| --- | --- | --- |
+| Six packaged VMDKs, 2,481,613,312 B | 18 audited rows at target 512 B: six matched-mean RepMax horizons, four native methods, fixed, six fixed-n rows and one untuned prediction row | Full measured files, five repeats; retain mean failures and native-window limitations |
+| Four Linux source tars, 5,687,787,520 B | Nine audited configurations frozen from the earlier nominal-8-KiB VMDK-prefix pilot; full-tar quality | No Linux recalibration; five repeats on twelve 4-MiB timing crops, not full-tar timings |
+
+These were full files from two small declared collections, not all four paper
+datasets or the full paper CODE/DEB collections. Earlier local prefix pilots
+are separate evidence. The remote measurements, auditing and transfer overlapped;
+CPU frequency/SMT/cache were uncontrolled. Treat the recorded throughput as
+descriptive, not a controlled ranking across panels. Preserve the archived
+figures/raw records and apply the new figure requirements to the next report.
 
 ## User intent and decisions already made
 
