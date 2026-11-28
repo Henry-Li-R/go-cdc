@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 
 from build import sha
-from session import DATASETS, TARGETS, verified_completion
+from session import TARGETS, active_datasets, verified_completion
 
 
 def cdf_points(quality, normalized):
@@ -59,6 +59,7 @@ def main():
                              method_id=job["method"]["id"], job_id=job["id"],
                              hash_input_updates=sum(w["hash_input_updates"] for w in measurements) if measurements else None,
                              hash_covered_bytes=sum(w["hash_covered_bytes"] for w in measurements) if measurements else None))
+    DATASETS = active_datasets(plan)
     methods = [m["id"] for m in plan["methods"]]
     palette = plt.rcParams["axes.prop_cycle"].by_key()["color"]
     colors = {name: palette[i % len(palette)] for i, name in enumerate(methods)}
@@ -66,6 +67,8 @@ def main():
     matched = sum(r["mean_match_pass"] for r in core)
     minimum_done = state.get("minimum_completed", 0)
     banner = f"Audited minimum jobs: {minimum_done}/{state['minimum_expected']}; measured-mean matches: {matched}/{len(core)} core rows"
+    if plan.get("unavailable_datasets"):
+        banner += "\nNot run: " + "; ".join(sorted(plan["unavailable_datasets"]))
     plt.rcParams.update({"font.size": 8, "axes.grid": True, "grid.alpha": .2})
     pdf = PdfPages(figures/"figures.pdf")
 

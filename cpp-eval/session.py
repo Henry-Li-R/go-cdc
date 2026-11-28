@@ -31,6 +31,11 @@ CORE = [dict(id="repmax-h8", algorithm="repmax", horizon="8n"),
         dict(id="fixed", algorithm="fixed")]
 
 
+def active_datasets(plan):
+    """Workloads that will run. A missing category must be declared with a reason."""
+    return tuple(d for d in DATASETS if d not in plan.get("unavailable_datasets", {}))
+
+
 def write(path, value):
     path = Path(path)
     temporary = path.with_suffix(path.suffix+".tmp")
@@ -89,6 +94,11 @@ def load_plan(path):
     if (plan["targets"] != list(TARGETS) or not plan["minimum_targets"] or
             len(set(plan["minimum_targets"])) != len(plan["minimum_targets"]) or not set(plan["minimum_targets"]).issubset(TARGETS)):
         raise ValueError("Preserve the seven common means and declare minimum targets")
+    unavailable = plan.get("unavailable_datasets", {})
+    if (not isinstance(unavailable, dict) or not set(unavailable) <= set(DATASETS) or len(unavailable) >= len(DATASETS)
+            or any(not isinstance(v, str) or len(v) < 20 for v in unavailable.values())
+            or any(plan["datasets"][k].get("manifest") for k in unavailable)):
+        raise ValueError("unavailable_datasets must name categories with a written reason and no manifest")
     limits = plan["limits"]
     if not 0 < limits["window_seconds"] <= 21600 or not 0 < limits["reserve_seconds"] < limits["window_seconds"]:
         raise ValueError("Session/reserve exceeds the six-hour budget")
@@ -118,7 +128,7 @@ def jobs(plan):
     rng = random.Random(plan.get("job_order_seed", 20261123))
     ordered = plan["minimum_targets"] + [t for t in plan["targets"] if t not in plan["minimum_targets"]]
     for target in ordered:
-        for dataset in DATASETS:
+        for dataset in active_datasets(plan):
             methods = list(plan["methods"])
             rng.shuffle(methods)
             for method in methods:
@@ -131,6 +141,8 @@ def jobs(plan):
             for dataset in diagnostic["datasets"]:
                 if dataset not in DATASETS or target not in TARGETS:
                     raise ValueError("Invalid diagnostic workload/target")
+                if dataset not in active_datasets(plan):
+                    continue
                 for method in diagnostic["methods"]:
                     result.append(dict(id=f"{dataset}-{target}-{diagnostic['id']}-{method['id']}", dataset=dataset,
                                        target=target, minimum=False, group=diagnostic["id"], method=method))
@@ -175,7 +187,9 @@ def dataset_manifest(plan_path, spec, name, verify=True):
 
 def readiness(plan_path, plan, runner=None, pilot=None, scratch=None, work_runner=None):
     issues, datasets, warnings = [], {}, []
-    for name in DATASETS:
+    for name, reason in plan.get("unavailable_datasets", {}).items():
+        warnings.append(f"{name} declared unavailable and excluded: {reason}")
+    for name in active_datasets(plan):
         try:
             datasets[name] = dataset_manifest(plan_path, plan["datasets"][name], name)
             if name == "CODE" and len(set(datasets[name].get("families", []))) < 2:
@@ -275,7 +289,7 @@ def readiness(plan_path, plan, runner=None, pilot=None, scratch=None, work_runne
         if pilot.get("machine") != machine_identity():
             issues.append("Pilot was measured on a different machine")
         samples = pilot.get("samples", [])
-        required = {(name, method["id"]) for name in DATASETS for method in plan["methods"]}
+        required = {(name, method["id"]) for name in active_datasets(plan) for method in plan["methods"]}
         measured = {(s["dataset"], s["method_id"]) for s in samples if s["target"] == min(plan["targets"]) and s.get("audit_pass")}
         if not required.issubset(measured):
             issues.append("Pilot needs the 512 B resource-stress case for every workload/core method")
