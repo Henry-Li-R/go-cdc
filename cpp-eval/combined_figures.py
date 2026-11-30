@@ -206,47 +206,178 @@ def main():
                            "covered": " Hash-covered = throughput × distinct input bytes hashed / input bytes. AE and RAM have no counters.",
                            "updates": " Hash-update rate = throughput × hash updates (incl. rescans) / input bytes."}[kind])
 
-    # Throughput grouped by target chunk size: one panel per target, bars per workload and algorithm.
+    # ---- Complementary views: algorithms on x, workloads as adjacent bars (workload colours). ----
+    from matplotlib.patches import Patch, Rectangle
+    impl = [r for r in rows if r["group"] == "repmax-implementation"]
     targets = sorted({r["target"] for r in core})
-    fig, axes = plt.subplots(2, 4, figsize=(15, 7.5), sharey=True)
-    width = .8/len(CORE)
-    top = max(max(r["throughput_MB_s"]) for r in core)
-    for ax, t in zip(axes.flat, targets):
-        for i, m in enumerate(CORE):
+    ALGS = (("repmax-h8", "RepMaxCDC\n(direct port)"), ("opt", "RepMaxCDC\n(optimized)"), ("maxcdc-r2p5", "MaxCDC\n(r=2.5)"),
+            ("fastcdc", "FastCDC"), ("ram", "RAM"), ("ae", "AE"), ("rabin", "Rabin"))
+    ACOLOR = dict(COLOR, opt="#2a9d8f")
+    WCOLOR = {"CODE": "#1b9e77", "DEB": "#d95f02", "LNX": "#7570b3", "WEB": "#e7298a"}
+    tname = lambda t: TICKLAB[TICKS.index(t)] if t in TICKS else f"{t} B"
+
+    def pick(d, t, a):
+        if a == "opt":
+            s = [r for r in impl if r["dataset"] == d and r["target"] == t and r["label"].startswith("repmax-optimized")]
+        else:
+            s = [r for r in core if r["dataset"] == d and r["target"] == t and r["method_id"] == a]
+        return s[0] if s else None
+
+    def factor(r, kind):
+        if kind == "chunks":
+            return 1.0
+        if r["covered"] is None:
+            return None
+        return r["covered"]/(r["quality"]["mean_bytes"]*r["quality"]["chunks"])
+
+    SHORT = {"repmax-h8": "RepMax\n(direct)", "opt": "RepMax\n(optimized)", "maxcdc-r2p5": "MaxCDC"}
+
+    def grouped(ax, t, value, spread=None, algs=ALGS, labels=False, fmt="{:.0f}", short=False):
+        present = [(a, n) for a, n in algs if any(pick(d, t, a) and value(pick(d, t, a)) is not None for d in DATASETS)]
+        w = .8/len(DATASETS)
+        for i, (a, _) in enumerate(present):
             for j, d in enumerate(DATASETS):
-                s = [r for r in series(d, m) if r["target"] == t]
-                if not s:
+                r = pick(d, t, a)
+                if r is None or value(r) is None:
                     continue
-                r = s[0]
-                med, lo, hi = statistics.median(r["throughput_MB_s"]), min(r["throughput_MB_s"]), max(r["throughput_MB_s"])
-                x = j - .4 + width*(i+.5)
-                ax.bar(x, med, width, color=COLOR[m], alpha=1 if r["mean_match_pass"] else .35,
-                       hatch=None if r["mean_match_pass"] else "///", edgecolor="white" if r["mean_match_pass"] else COLOR[m], lw=.3,
-                       label=LABEL[m] if j == 0 else None)
-                ax.errorbar(x, med, yerr=[[med-lo], [hi-med]], fmt="none", ecolor="k", elinewidth=.7, capsize=1.2)
-        ax.set_xticks(range(len(DATASETS)), DATASETS)
-        ax.set_title(TICKLAB[TICKS.index(t)] + " target" if t in TICKS else f"{t} B target")
+                v, x, ok = value(r), i-.4+w*(j+.5), r["mean_match_pass"]
+                ax.bar(x, v, w, color=WCOLOR[d], alpha=1 if ok else .35, hatch=None if ok else "///",
+                       edgecolor="white" if ok else WCOLOR[d], lw=.3)
+                if spread:
+                    lo, hi = spread(r)
+                    ax.errorbar(x, v, yerr=[[v-lo], [hi-v]], fmt="none", ecolor="k", elinewidth=.7, capsize=1.2)
+                if labels:
+                    top_ = spread(r)[1] if spread else v
+                    ax.text(x, top_+15, fmt.format(v), ha="center", va="bottom", fontsize=6.5, rotation=90)
+        ax.set_xticks(range(len(present)), [SHORT.get(a, n) if short else n for a, n in present], fontsize=7)
         ax.grid(axis="x", visible=False)
-        ax.set_ylim(0, top*1.05)
-    for ax in axes[:, 0]:
-        ax.set_ylabel("Throughput (MB/s, median)")
-    for ax in axes.flat[len(targets):]:
-        ax.axis("off")
-    from matplotlib.patches import Patch
-    h, l = [Patch(facecolor=COLOR[m]) for m in CORE], [LABEL[m] for m in CORE]
-    h.append(Patch(facecolor="gray", alpha=.35, hatch="///", edgecolor="gray"))
-    l.append("outside ±1% of target mean")
-    spare = axes.flat[-1] if len(targets) < axes.size else None
-    if spare is not None:
-        spare.legend(h, l, loc="center", fontsize=9, frameon=False)
-    else:
-        fig.legend(h, l, loc="lower center", ncol=4, fontsize=8, frameon=False)
-    save(fig, "throughput-by-size", "Chunking throughput by target chunk size",
-         "\nBars = median of 5 repeats; whiskers = min–max. Rabin repeats are bimodal (~155 or ~210 MB/s). "
-         "Workload means at a target differ slightly; see throughput-chunks for observed-mean x positions.")
+
+    def wlegend(target, **kw):
+        h = [Patch(facecolor=WCOLOR[d]) for d in DATASETS] + [Patch(facecolor="gray", alpha=.35, hatch="///", edgecolor="gray")]
+        target.legend(h, [d+" prefix" for d in DATASETS]+["outside ±1% of target mean"], frameon=False, **kw)
+
+    def rate(kind):
+        def value(r):
+            f = factor(r, kind)
+            return None if f is None else f*statistics.median(r["throughput_MB_s"])
+        def spread(r):
+            f = factor(r, kind)
+            return f*min(r["throughput_MB_s"]), f*max(r["throughput_MB_s"])
+        return value, spread
+
+    for kind, ylabel, title, note in (
+            ("chunks", "Throughput (MB/s)", "Chunking throughput by target chunk size",
+             " Rabin repeats are bimodal (~155 or ~210 MB/s)."),
+            ("covered", "Hash-covered throughput (MB/s)", "Hash-covered throughput by target chunk size",
+             " Hash-covered = throughput × distinct input bytes hashed / input bytes. AE and RAM have no counters.")):
+        value, spread = rate(kind)
+        allv = [spread(r)[1] for r in core+impl if value(r) is not None]
+        fig, axes = plt.subplots(2, 4, figsize=(17, 8), sharey=True)
+        for ax, t in zip(axes.flat, targets):
+            grouped(ax, t, value, spread, short=True)
+            ax.set_title(tname(t)+" target")
+            ax.set_ylim(0, max(allv)*1.05)
+        for ax in axes[:, 0]:
+            ax.set_ylabel(ylabel)
+        axes.flat[-1].axis("off")
+        wlegend(axes.flat[-1], loc="center", fontsize=9)
+        save(fig, ("throughput" if kind == "chunks" else "covered")+"-by-size", title,
+             "\nGrouped by configured target, not observed mean. Bars = median of 5 repeats; whiskers = min–max."
+             " Optimized RepMaxCDC was run at 8 KiB only." + note)
+
+    # Poster panel: 8 KiB only, with values.
+    value, spread = rate("chunks")
+    fig, ax = plt.subplots(figsize=(11, 4.8))
+    grouped(ax, 8192, value, spread, labels=True)
+    ax.set(ylabel="Throughput (MB/s)", ylim=(0, 2250))
+    ax.set_xticks(ax.get_xticks(), [t.get_text() for t in ax.get_xticklabels()], fontsize=8)
+    wlegend(ax, loc="upper right", fontsize=8, ncol=1)
+    save(fig, "throughput-8k", "Chunking throughput at the 8 KiB target",
+         "\nBars = median of 5 repeats; whiskers = min–max. Both RepMaxCDC implementations emit identical boundaries.")
+
+    # Mean accuracy: observed mean / configured target.
+    fig, axes = plt.subplots(2, 2, figsize=(13, 8), sharey=True)
+    acc = lambda r: r["quality"]["mean_bytes"]/r["target"]
+    lo_, hi_ = min(acc(r) for r in core), max(acc(r) for r in core)
+    for ax, d in zip(axes.flat, DATASETS):
+        ax.axhspan(.99, 1.01, color="gray", alpha=.25, lw=0)
+        ax.axhline(1, color="k", lw=.6)
+        for m in CORE:
+            s = series(d, m)
+            ax.plot([r["target"] for r in s], [acc(r) for r in s], "o-", color=COLOR[m], label=LABEL[m],
+                    lw=2 if m == "repmax-h8" else 1, ms=4, zorder=3 if m == "repmax-h8" else 2)
+        size_axis(ax)
+        ax.set(title=d+" prefix", xlabel="Configured target chunk size", ylabel="Observed mean / target")
+    ax.set_ylim(min(.9, lo_-.02), max(1.1, hi_+.02))
+    h, l = axes[0, 0].get_legend_handles_labels()
+    h.append(Patch(facecolor="gray", alpha=.25)); l.append("±1% tolerance")
+    fig.legend(h, l, loc="lower center", ncol=7, fontsize=8, frameon=False)
+    save(fig, "mean-accuracy", "Observed mean chunk size relative to target",
+         "\nAll emitted chunks before deduplication, including duplicates and EOF tails.")
+
+    # CV grouped at selected targets.
+    fig, axes = plt.subplots(1, 3, figsize=(17, 4.8), sharey=True)
+    cvv = lambda r: r["quality"]["coefficient_of_variation"]
+    cv_algs = tuple(a for a in ALGS if a[0] != "opt")
+    for ax, t in zip(axes, (4096, 8192, 16384)):
+        grouped(ax, t, cvv, algs=cv_algs, short=True)
+        ax.axhline(math.sqrt(.0444), color="k", ls=":", lw=1)
+        ax.set(title=tname(t)+" target", ylim=(0, 1))
+    axes[0].set_ylabel("Coefficient of variation (CV)")
+    wlegend(fig, loc="lower center", ncol=5, fontsize=8)
+    save(fig, "cv-by-size", "Chunk-size variability at selected targets",
+         "\nDotted line: RecMaxCDC theoretical CV 0.211. Optimized RepMaxCDC omitted (identical boundaries at 8 KiB, so identical CV).")
+
+    # Heatmap: RepMaxCDC − MaxCDC savings, percentage points.
+    grid, flag = [], []
+    for d in DATASETS:
+        gr, fr = [], []
+        for t in targets:
+            a, b = pick(d, t, "repmax-h8"), pick(d, t, "maxcdc-r2p5")
+            gr.append(100*(a["quality"]["saving_fraction"]-b["quality"]["saving_fraction"]) if a and b else float("nan"))
+            fr.append(bool(a and b and a["mean_match_pass"] and b["mean_match_pass"]))
+        grid.append(gr); flag.append(fr)
+    vmax = max(abs(v) for gr, fr in zip(grid, flag) for v, f in zip(gr, fr) if f)
+    fig, ax = plt.subplots(figsize=(11, 3.8))
+    shown = [[v if f else float("nan") for v, f in zip(gr, fr)] for gr, fr in zip(grid, flag)]
+    im = ax.imshow(shown, cmap="RdBu", vmin=-vmax, vmax=vmax, aspect="auto")
+    for i in range(len(DATASETS)):
+        for j in range(len(targets)):
+            if not flag[i][j]:
+                ax.add_patch(Rectangle((j-.5, i-.5), 1, 1, facecolor="#eeeeee", hatch="///", edgecolor="#bbbbbb", lw=0))
+            v = grid[i][j]
+            ax.text(j, i, (f"{v:+.2f}" if flag[i][j] else f"({v:+.2f})"), ha="center", va="center", fontsize=8,
+                    color="white" if flag[i][j] and abs(v) > .6*vmax else "black")
+    ax.set_xticks(range(len(targets)), [tname(t) for t in targets])
+    ax.set_yticks(range(len(DATASETS)), [d+" prefix" for d in DATASETS])
+    ax.grid(False)
+    ax.set_xlabel("Configured target chunk size")
+    fig.colorbar(im, ax=ax, label="RepMaxCDC − MaxCDC savings (pp)\nblue favours RepMaxCDC")
+    save(fig, "repmax-vs-maxcdc-heatmap", "RepMaxCDC (h=8n) savings advantage over MaxCDC (r=2.5)",
+         "\nPercentage points of input bytes saved. Hatched cells, values in parentheses: one side outside ±1% of target mean; excluded from colour scale.")
+
+    # Speed–storage tradeoff at 8 KiB, one panel per workload.
+    fig, axes = plt.subplots(1, 4, figsize=(17, 4.6))
+    for ax, d in zip(axes, DATASETS):
+        for a, n in ALGS:
+            r = pick(d, 8192, a)
+            if r is None:
+                continue
+            x, y = statistics.median(r["throughput_MB_s"]), 100*r["quality"]["saving_fraction"]
+            ok = r["mean_match_pass"]
+            ax.scatter([x], [y], color=ACOLOR[a], marker="o" if ok else "x", s=45, zorder=3, label=n.replace("\n", " "))
+        ys = [100*pick(d, 8192, a)["quality"]["saving_fraction"] for a, _ in ALGS if pick(d, 8192, a)]
+        pad = (max(ys)-min(ys))*.15 or .01
+        ax.set(title=d+" prefix, 8 KiB", xlabel="Chunking throughput (MB/s, median)", ylabel="Storage savings (%)",
+               ylim=(min(ys)-pad, max(ys)+pad), xlim=(0, 2000))
+    from matplotlib.lines import Line2D
+    h = [Line2D([], [], marker="o", ls="", color=ACOLOR[a]) for a, _ in ALGS] + [Line2D([], [], marker="x", ls="", color="gray")]
+    l = [n.replace("\n", " ") for _, n in ALGS] + ["outside ±1% of target mean"]
+    fig.legend(h, l, loc="lower center", ncol=8, fontsize=8, frameon=False)
+    save(fig, "tradeoff-8k", "Speed–storage tradeoff at the 8 KiB target",
+         "\nUpper right is better. ● within ±1% of target mean; × outside (not mean-matched). The two RepMaxCDC implementations have identical savings (same boundaries).")
 
     # RepMax implementation comparison and ratio to FastCDC.
-    impl = [r for r in rows if r["group"] == "repmax-implementation"]
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.8))
     names, ref, opt, fast = [], [], [], []
     errs = {"ref": [], "opt": [], "fast": []}
@@ -271,7 +402,10 @@ def main():
     axes[0].legend(fontsize=7, loc="upper center", ncol=1)
     axes[1].axhline(1.0, color=COLOR["fastcdc"], lw=1.2, label="FastCDC = 1.0")
     for vals, lab, col in ((ref, "direct port / FastCDC", COLOR["repmax-h8"]), (opt, "optimized / FastCDC", "#2a9d8f")):
-        axes[1].bar([j+(.0 if col == COLOR["repmax-h8"] else .35) for j in x], [v/f for v, f in zip(vals, fast)], .35, label=lab, color=col)
+        bars = axes[1].bar([j+(.0 if col == COLOR["repmax-h8"] else .35) for j in x], [v/f for v, f in zip(vals, fast)], .35, label=lab, color=col)
+        axes[1].bar_label(bars, fmt="%.2f×", fontsize=7)
+    for j in x:
+        axes[0].text(j, opt[j]+40, f"{opt[j]/ref[j]:.2f}× direct", ha="center", va="bottom", fontsize=7)
     axes[1].axhspan(.70, .80, color="gray", alpha=.25, label="paper §6.6: 20–30% slower (M3 Pro, Go)")
     axes[1].set_xticks([j+.175 for j in x], names)
     axes[1].set(ylabel="Throughput relative to FastCDC", title="Relative to FastCDC", ylim=(0, 1.45))
