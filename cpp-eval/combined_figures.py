@@ -206,6 +206,45 @@ def main():
                            "covered": " Hash-covered = throughput × distinct input bytes hashed / input bytes. AE and RAM have no counters.",
                            "updates": " Hash-update rate = throughput × hash updates (incl. rescans) / input bytes."}[kind])
 
+    # Throughput grouped by target chunk size: one panel per target, bars per workload and algorithm.
+    targets = sorted({r["target"] for r in core})
+    fig, axes = plt.subplots(2, 4, figsize=(15, 7.5), sharey=True)
+    width = .8/len(CORE)
+    top = max(max(r["throughput_MB_s"]) for r in core)
+    for ax, t in zip(axes.flat, targets):
+        for i, m in enumerate(CORE):
+            for j, d in enumerate(DATASETS):
+                s = [r for r in series(d, m) if r["target"] == t]
+                if not s:
+                    continue
+                r = s[0]
+                med, lo, hi = statistics.median(r["throughput_MB_s"]), min(r["throughput_MB_s"]), max(r["throughput_MB_s"])
+                x = j - .4 + width*(i+.5)
+                ax.bar(x, med, width, color=COLOR[m], alpha=1 if r["mean_match_pass"] else .35,
+                       hatch=None if r["mean_match_pass"] else "///", edgecolor="white" if r["mean_match_pass"] else COLOR[m], lw=.3,
+                       label=LABEL[m] if j == 0 else None)
+                ax.errorbar(x, med, yerr=[[med-lo], [hi-med]], fmt="none", ecolor="k", elinewidth=.7, capsize=1.2)
+        ax.set_xticks(range(len(DATASETS)), DATASETS)
+        ax.set_title(TICKLAB[TICKS.index(t)] + " target" if t in TICKS else f"{t} B target")
+        ax.grid(axis="x", visible=False)
+        ax.set_ylim(0, top*1.05)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Throughput (MB/s, median)")
+    for ax in axes.flat[len(targets):]:
+        ax.axis("off")
+    from matplotlib.patches import Patch
+    h, l = [Patch(facecolor=COLOR[m]) for m in CORE], [LABEL[m] for m in CORE]
+    h.append(Patch(facecolor="gray", alpha=.35, hatch="///", edgecolor="gray"))
+    l.append("outside ±1% of target mean")
+    spare = axes.flat[-1] if len(targets) < axes.size else None
+    if spare is not None:
+        spare.legend(h, l, loc="center", fontsize=9, frameon=False)
+    else:
+        fig.legend(h, l, loc="lower center", ncol=4, fontsize=8, frameon=False)
+    save(fig, "throughput-by-size", "Chunking throughput by target chunk size",
+         "\nBars = median of 5 repeats; whiskers = min–max. Rabin repeats are bimodal (~155 or ~210 MB/s). "
+         "Workload means at a target differ slightly; see throughput-chunks for observed-mean x positions.")
+
     # RepMax implementation comparison and ratio to FastCDC.
     impl = [r for r in rows if r["group"] == "repmax-implementation"]
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.8))
