@@ -189,13 +189,14 @@ def main():
                 s = [r for r in series(d, m)]
                 spread = [(statistics.median(r["throughput_MB_s"]), min(r["throughput_MB_s"]), max(r["throughput_MB_s"])) for r in s]
                 if kind == "chunks":
-                    ax.fill_between([r["quality"]["mean_bytes"] for r in s], [x[1] for x in spread], [x[2] for x in spread],
-                                    color=COLOR[m], alpha=.15, lw=0)
+                    ax.errorbar([r["quality"]["mean_bytes"] for r in s], [x[0] for x in spread],
+                                yerr=[[x[0]-x[1] for x in spread], [x[2]-x[0] for x in spread]],
+                                fmt="none", ecolor=COLOR[m], elinewidth=1, capsize=2, alpha=.8, zorder=1)
             ax.set_ylabel(label)
             ax.set_ylim(0, None)
         fig_legend(fig, axes[0, 0])
         save(fig, "throughput-"+kind, title,
-             "\n" + MARK + (" Shaded band = min–max over repeats." if kind == "chunks" else ""))
+             "\n" + MARK + (" Whiskers = min–max over repeats." if kind == "chunks" else ""))
 
     # RepMax implementation comparison and ratio to FastCDC.
     impl = [r for r in rows if r["group"] == "repmax-implementation"]
