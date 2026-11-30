@@ -377,6 +377,71 @@ def main():
     save(fig, "tradeoff-8k", "Speed–storage tradeoff at the 8 KiB target",
          "\nUpper right is better. ● within ±1% of target mean; × outside (not mean-matched). The two RepMaxCDC implementations have identical savings (same boundaries).")
 
+    # CV against savings and against throughput at 8 KiB, one column per workload.
+    from matplotlib.lines import Line2D
+    fig, axes = plt.subplots(2, 4, figsize=(17, 8.4))
+    for col, d in enumerate(DATASETS):
+        for row, (yf, ylab) in enumerate(((lambda r: 100*r["quality"]["saving_fraction"], "Storage savings (%)"),
+                                          (lambda r: statistics.median(r["throughput_MB_s"]), "Chunking throughput (MB/s, median)"))):
+            ax = axes[row, col]
+            for a, n in ALGS:
+                if a == "opt" and row == 0:
+                    continue  # identical boundaries, so identical CV and savings to the direct port
+                r = pick(d, 8192, a)
+                if r is None:
+                    continue
+                ax.scatter([r["quality"]["coefficient_of_variation"]], [yf(r)], color=ACOLOR[a], s=45, zorder=3,
+                           marker="o" if r["mean_match_pass"] else "x")
+            ax.set(xlim=(0, 1), xlabel="Coefficient of variation (CV)", ylabel=ylab, title=d+" prefix, 8 KiB")
+            if row == 1:
+                ax.set_ylim(0, 2000)
+            else:
+                sec = ax.secondary_xaxis("top", functions=(lambda x: 100*x**2, lambda y: (abs(y)/100)**.5))
+                sec.set_xticks([0, 5, 25, 50, 100])
+                sec.set_xlabel("Single-byte modification overhead = CV² (%)", fontsize=7)
+    h = [Line2D([], [], marker="o", ls="", color=ACOLOR[a]) for a, _ in ALGS] + [Line2D([], [], marker="x", ls="", color="gray")]
+    fig.legend(h, [n.replace("\n", " ") for _, n in ALGS]+["outside ±1% of target mean"], loc="lower center", ncol=8, fontsize=8, frameon=False)
+    save(fig, "cv-tradeoffs-8k", "Chunk-size variability against savings and throughput at the 8 KiB target",
+         "\nTop: savings (upper left is better). Bottom: throughput (upper left is better). Overhead = μ_modified/μ − 1 = CV² (paper Eq. 4), assuming unchanged boundaries."
+         "\nOptimized RepMaxCDC appears only in the bottom row; its boundaries, CV and savings equal the direct port's.")
+
+    # Observed chunk-size range at 8 KiB: min–max line, p1–p99 bar, median dot.
+    def pct(q, p):
+        acc = 0
+        for s_, f in q["histogram"]:
+            acc += f
+            if acc >= p*q["chunks"]:
+                return s_
+    fig, axes = plt.subplots(1, 4, figsize=(17, 5), sharey=True)
+    calgs = tuple(a for a in ALGS if a[0] != "opt")
+    for ax, d in zip(axes, DATASETS):
+        for i, (a, n) in enumerate(calgs):
+            r = pick(d, 8192, a)
+            if r is None:
+                continue
+            q = r["quality"]
+            lo, hi = q["histogram"][0][0], q["histogram"][-1][0]
+            p1, p50, p99 = pct(q, .01), pct(q, .5), pct(q, .99)
+            ok = r["mean_match_pass"]
+            ax.vlines(i, lo, hi, color=ACOLOR[a], lw=1.2)
+            ax.vlines(i, p1, p99, color=ACOLOR[a], lw=7, alpha=1 if ok else .4)
+            ax.scatter([i], [p50], color="white", edgecolor="k", s=18, zorder=3)
+            ax.scatter([i], [q["mean_bytes"]], marker="_", color="k", s=120, zorder=3)
+            ax.text(i, hi*1.08, f"{hi/lo:.1f}×", ha="center", fontsize=7)
+        ax.set_yscale("log", base=2)
+        ax.set_yticks([512, 1024, 2048, 4096, 8192, 16384, 32768, 65536],
+                      ["512 B", "1 KiB", "2 KiB", "4 KiB", "8 KiB", "16 KiB", "32 KiB", "64 KiB"])
+        ax.minorticks_off()
+        ax.set_xticks(range(len(calgs)), [SHORT.get(a, n) for a, n in calgs], fontsize=7)
+        ax.grid(axis="x", visible=False)
+        ax.set(title=d+" prefix, 8 KiB", ylim=(400, 120000))
+    axes[0].set_ylabel("Chunk size")
+    h = [Line2D([], [], color="gray", lw=1.2), Line2D([], [], color="gray", lw=7), Line2D([], [], marker="o", ls="", mfc="white", mec="k"),
+         Line2D([], [], marker="_", ls="", color="k", ms=12), Patch(facecolor="gray", alpha=.4)]
+    fig.legend(h, ["min–max", "1st–99th percentile", "median", "mean", "faded: outside ±1% of target mean"], loc="lower center", ncol=5, fontsize=8, frameon=False)
+    save(fig, "size-range-8k", "Observed chunk-size range at the 8 KiB target",
+         "\nAll emitted chunks before deduplication, including duplicates and EOF tails. Number above each bar = max/min.")
+
     # RepMax implementation comparison and ratio to FastCDC.
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.8))
     names, ref, opt, fast = [], [], [], []
