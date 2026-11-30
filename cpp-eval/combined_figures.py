@@ -9,6 +9,7 @@ always the x axis; rows outside the +/-1% target tolerance are drawn as crosses.
 import argparse
 import json
 from pathlib import Path
+import math
 import statistics
 
 import matplotlib
@@ -77,11 +78,11 @@ def main():
 
     def fig_legend(fig, ax):
         handles, labels = ax.get_legend_handles_labels()
-        fig.legend(handles, labels, loc="lower center", ncol=len(labels), fontsize=8, frameon=False)
+        fig.legend(handles, labels, loc="lower center", ncol=min(len(labels), 4), fontsize=8, frameon=False)
 
     def save(fig, name, title, extra=""):
         fig.suptitle(title+"\n"+scope+extra, fontsize=9)
-        fig.tight_layout(rect=(0, .04, 1, .95))
+        fig.tight_layout(rect=(0, .07, 1, .95))
         for suffix in ("png", "svg"):
             fig.savefig(args.out/(name+"."+suffix), dpi=150)
         pdf.savefig(fig)
@@ -141,6 +142,15 @@ def main():
             ax.set_ylabel(label)
             if log:
                 ax.set_yscale("log")
+            if name == "cv":
+                # Paper-derived: S_overhead = E[S^2]/E[S]^2 - 1 = CV^2 (Eq. 4 at r=2.5; Eq. 6 for RecMax).
+                first = d == DATASETS[0]
+                ax.axhline(math.sqrt(.0444), color=COLOR["repmax-h8"], ls=":", lw=1,
+                           label="paper theory, RecMax: √0.0444 = 0.211" if first else None)
+                r_ = 2.5
+                so = (-.117-.201*r_+.240*r_**2)/(3.626+2.073*r_+r_**2)
+                ax.axhline(math.sqrt(so), color=COLOR["maxcdc-r2p5"], ls=":", lw=1,
+                           label=f"paper theory, MaxCDC r=2.5: √{so:.4f} = {math.sqrt(so):.3f}" if first else None)
         fig_legend(fig, axes[0, 0])
         save(fig, "chunk-size-"+name, "Chunk-size spread over all emitted chunks (before dedup)",
              "\nx = input bytes / all emitted chunks." + MARK + " AE/RAM can be near fixed-size (CV≈0) on DEB/LNX.")
