@@ -220,13 +220,15 @@ def main():
                     yerr=[[e[0] for e in errs[ek]], [e[1] for e in errs[ek]]], capsize=3)
     axes[0].set_xticks(list(x), names)
     axes[0].set(ylabel="Chunking throughput (MB/s)", title="Median, whiskers min–max over repeats")
-    axes[0].legend(fontsize=7)
+    axes[0].set_ylim(0, axes[0].get_ylim()[1] * 1.35)
+    axes[0].legend(fontsize=7, loc="upper center", ncol=1)
     for vals, lab, col in ((ref, "reference / FastCDC", COLOR["repmax-h8"]), (opt, "optimized / FastCDC", "#2a9d8f")):
         axes[1].bar([j+(.0 if col == COLOR["repmax-h8"] else .35) for j in x], [v/f for v, f in zip(vals, fast)], .35, label=lab, color=col)
     axes[1].axhspan(.70, .80, color="gray", alpha=.25, label="paper §6.6: 20–30% slower (M3 Pro, Go)")
     axes[1].set_xticks([j+.175 for j in x], names)
     axes[1].set(ylabel="Throughput relative to FastCDC", title="Relative to FastCDC (band: paper, Go on M3 Pro)", ylim=(0, 1.05))
-    axes[1].legend(fontsize=7)
+    axes[1].set_ylim(0, 1.3)
+    axes[1].legend(fontsize=7, loc="upper center")
     save(fig, "repmax-implementation", "RepMaxCDC optimization at the 8 KiB target",
          "\nBoundary equivalence of optimized vs reference not yet verified on these corpora.")
 
