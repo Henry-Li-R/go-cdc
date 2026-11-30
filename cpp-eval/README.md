@@ -1,5 +1,7 @@
 # Native C++ evaluation
 
+> **Status 2026-11-30:** the open work and reruns are listed in [OPEN_WORK.md](OPEN_WORK.md). The latest findings are in [ANALYSIS_2026-11-28.md](ANALYSIS_2026-11-28.md).
+
 For another LLM taking over, start with [HANDOFF.md](HANDOFF.md), including the
 latest [shared collaborator source assessment](RYAN_SOURCE.md).
 

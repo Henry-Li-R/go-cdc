@@ -1,5 +1,7 @@
 # CloudLab experiment handoff for another LLM
 
+> **Status 2026-11-30:** the 2026-11-28/29 CloudLab run is complete, and the node has expired. For what remains to do or rerun, start with [OPEN_WORK.md](OPEN_WORK.md); for findings, see [ANALYSIS_2026-11-28.md](ANALYSIS_2026-11-28.md). The text below dates from before that run. It is still valid for the rules and the runbook.
+
 Updated 2026-11-28. This document is the entry point; the experiment has been
 prepared locally and **has not been started on a new CloudLab reservation**.
 

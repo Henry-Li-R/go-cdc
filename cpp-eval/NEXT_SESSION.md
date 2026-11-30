@@ -1,5 +1,7 @@
 # Next CloudLab session: comparison first
 
+> **Status 2026-11-30:** this plan was executed on 2026-11-28/29. The remaining scope is in [OPEN_WORK.md](OPEN_WORK.md). The commands below still apply to a rerun.
+
 This is preparation, not a completed experiment or a new reservation. Use
 [the executable plan](preparation/session-plan.json) with `session.py`. Keep the
 older [REMOTE.md](REMOTE.md) and its archived results as the earlier protocol.
