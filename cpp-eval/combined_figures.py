@@ -218,8 +218,8 @@ def main():
 
     # All-chunk CDFs from exact histograms: mean-normalised and in bytes.
     for normalized in (True, False):
-        targets = (512, 2048, 8192, 32768)
-        fig, axes = plt.subplots(4, 4, figsize=(16, 13))
+        targets = (512, 1024, 2048, 4096, 8192, 16384, 32768)
+        fig, axes = plt.subplots(4, 7, figsize=(28, 13))
         for i, d in enumerate(DATASETS):
             for j, t in enumerate(targets):
                 ax = axes[i, j]
